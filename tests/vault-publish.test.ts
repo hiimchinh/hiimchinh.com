@@ -65,8 +65,10 @@ function runPublish(drafts: Record<string, string>) {
         PATH: `${bin}:${process.env.PATH}`,
         VAULT: join(root, "vault"),
         REPO: repo,
-        // Keeps the lock away from the real timer's lock on home-cook.
+        // Keeps the lock away from the real timer's lock on home-cook, and
+        // the script's mktemp worktrees inside root, which is removed below.
         XDG_RUNTIME_DIR: root,
+        TMPDIR: root,
       },
     });
     return result;
