@@ -6,6 +6,7 @@
 # merge, then write `status: published` and the URL back into the note. A draft
 # that may not publish gets `status: blocked` and the reason instead.
 # Runs from blog-vault-publish.timer on home-cook; the flow is in AGENTS.md.
+# Exits 1 after the last draft when any draft run failed (not when blocked).
 #
 # Env: VAULT (default ~/work/second-brain), REPO (default ~/work/hiimchinh.com),
 #      VAULT_PUBLISH_DRY_RUN=1 stops before anything leaves the machine,
@@ -115,8 +116,20 @@ flock -n 9 || { echo "Another run holds the lock."; exit 0; }
 git -C "$VAULT" pull -q --ff-only
 git -C "$REPO" pull -q --ff-only
 shopt -s nullglob
+done_count=0
+failed=0
 for note in "$VAULT/$DRAFTS"/*.md; do
   [ "$(node "$REPO/scripts/vault-draft.mjs" status "$note")" = "done" ] || continue
-  "$0" --one "$note" ||
+  done_count=$((done_count + 1))
+  if ! "$0" --one "$note"; then
+    failed=$((failed + 1))
     notify "Blog: lỗi khi đăng $(basename "$note" .md), xem journalctl --user -u blog-vault-publish"
+  fi
 done
+# A failed draft stays `done` and is retried on the next run. Failing the unit
+# once every draft has had its turn lets unit-health-alert report a failure
+# that keeps coming back; a draft that is only `blocked` is not a failure.
+if [ "$failed" -ge 1 ]; then
+  echo "vault-publish: $failed of $done_count done drafts failed (threshold 1)" >&2
+  exit 1
+fi
