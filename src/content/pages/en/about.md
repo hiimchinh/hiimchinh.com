@@ -1,11 +1,11 @@
 ---
 title: "About"
-description: "Chinh Hoang, a full-stack engineer in Hanoi working on Stringee and Cogover."
+description: "Chinh Hoang, a full-stack engineer in Hanoi, formerly at Stringee and Cogover."
 ---
 
 Hi, I'm Chinh (Hoàng Minh Chính), a full-stack engineer in Hanoi, Vietnam.
 
-Since 2019 I have worked at [Stringee](https://stringee.com), which offers communication APIs and the StringeeX omnichannel contact center. I work across the stack there, mostly on web apps and APIs. Since 2024 I have also worked on [Cogover](https://cogover.com), a low-code platform for running a business, where I own the billing and subscription module.
+From 2019 to November 2026 I worked at [Stringee](https://stringee.com), which offers communication APIs and the StringeeX omnichannel contact center. I worked across the stack there, mostly on web apps and APIs. From 2024 I also worked on [Cogover](https://cogover.com), a low-code platform for running a business, where I owned the billing and subscription module.
 
 ## What I write about here
 

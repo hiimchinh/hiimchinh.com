@@ -158,8 +158,8 @@ test("RSS autodiscovery points at the feed that exists", () => {
 
 test("Vietnamese project cards are written in Vietnamese", () => {
   const html = read("vi/projects/index.html");
-  assert.match(html, /2019 – nay/);
-  assert.doesNotMatch(html, /A low-code platform|2024 – now/);
+  assert.match(html, /2019 – 11\/2026/);
+  assert.doesNotMatch(html, /A low-code platform|2024 – Nov 2026/);
 });
 
 test("social link labels follow the page language", () => {
@@ -170,9 +170,17 @@ test("social link labels follow the page language", () => {
   assert.match(read("index.html"), /Chinh Hoang on X/);
 });
 
-test("the Vietnamese copy says where Chinh works, not that he builds the products", () => {
-  assert.match(descriptionOf(read("vi/index.html")) ?? "", /làm việc tại Stringee và Cogover/);
-  assert.match(descriptionOf(read("vi/about/index.html")) ?? "", /làm việc tại Stringee và Cogover/);
+test("the Vietnamese copy says where Chinh worked, not that he builds the products", () => {
+  assert.match(descriptionOf(read("vi/index.html")) ?? "", /từng làm việc tại Stringee và Cogover/);
+  assert.match(descriptionOf(read("vi/about/index.html")) ?? "", /từng làm việc tại Stringee và Cogover/);
+});
+
+test("the site no longer says Chinh works at Stringee or Cogover now", () => {
+  for (const path of ["index.html", "about/index.html", "projects/index.html"]) {
+    const html = read(path);
+    assert.doesNotMatch(html, /working on Stringee|have worked at Stringee|since 2019|– now|"worksFor"/, path);
+  }
+  assert.match(read("projects/index.html"), /2019 – Nov 2026/);
 });
 
 test("a post with two or more sections lists them in the contents", () => {

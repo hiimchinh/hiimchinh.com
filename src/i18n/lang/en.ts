@@ -72,7 +72,7 @@ export default {
   },
   meta: {
     homeDesc:
-      "Full-stack engineer in Hanoi, working on Stringee and Cogover. Notes on building software.",
+      "Full-stack engineer in Hanoi, formerly at Stringee and Cogover. Notes on building software.",
     postsDesc: "All posts by Chinh Hoang on building software, newest first.",
     tagsDesc: "Topics in Chinh Hoang's posts, grouped by tag.",
     tagDesc: 'Posts by Chinh Hoang tagged "{{tag}}".',
