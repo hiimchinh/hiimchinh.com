@@ -226,3 +226,11 @@ test("no customer is named anywhere in the built site", () => {
     assert.doesNotMatch(read(path), /Hảo Đạt|Hao Dat|chehaodat/i, path);
   }
 });
+
+test("the contact email is chinh@hclabs.co everywhere", () => {
+  for (const path of ["index.html", "cv/index.html", "about/index.html", "vi/about/index.html"]) {
+    const html = read(path);
+    assert.match(html, /mailto:chinh@hclabs\.co/, path);
+    assert.doesNotMatch(html, /chinh@hiimchinh\.com|chinhhoang1196@gmail\.com/, path);
+  }
+});

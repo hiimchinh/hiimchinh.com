@@ -17,7 +17,7 @@ React, TypeScript, Vue, PHP, Go, MySQL and PostgreSQL. Lately also a lot of AI c
 
 ## Contact
 
-- Email: [chinh@hiimchinh.com](mailto:chinh@hiimchinh.com)
+- Email: [chinh@hclabs.co](mailto:chinh@hclabs.co)
 - X: [@hiimchinh](https://x.com/hiimchinh)
 - GitHub: [hiimchinh](https://github.com/hiimchinh)
 - LinkedIn: [hiimchinh](https://www.linkedin.com/in/hiimchinh/)
