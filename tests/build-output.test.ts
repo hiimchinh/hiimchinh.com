@@ -201,3 +201,28 @@ test("a post I wrote before the agent flow carries no drafting note", () => {
   const html = read("posts/translate-file-permissions-linux/index.html");
   assert.doesNotMatch(html, /My agent drafted this post/);
 });
+
+test("the CV button and the CV page hand out the CV as a PDF that ships with the site", () => {
+  const pdf = "Chinh-Hoang-CV-AI-Backend.pdf";
+  assert.ok(exists(pdf), `dist/${pdf} is missing`);
+  assert.equal(readFileSync(new URL(pdf, OUT)).subarray(0, 5).toString(), "%PDF-");
+  for (const path of ["index.html", "vi/index.html", "cv/index.html", "vi/cv/index.html"]) {
+    assert.match(read(path), new RegExp(`href="/${pdf}"`), path);
+  }
+});
+
+test("my own work at HC Labs is shown next to Stringee and Cogover, on the home page too", () => {
+  for (const path of ["index.html", "projects/index.html", "vi/index.html", "vi/projects/index.html"]) {
+    const html = read(path);
+    for (const name of ["Colliedesk", "ERP", "Stringee", "Cogover"]) {
+      assert.match(html, new RegExp(name), `${path} lacks ${name}`);
+    }
+  }
+  assert.match(read("projects/index.html"), /github\.com\/colliedesk\/colliedesk|colliedesk\.com/);
+});
+
+test("no customer is named anywhere in the built site", () => {
+  for (const path of ["index.html", "projects/index.html", "vi/index.html", "vi/projects/index.html"]) {
+    assert.doesNotMatch(read(path), /Hảo Đạt|Hao Dat|chehaodat/i, path);
+  }
+});

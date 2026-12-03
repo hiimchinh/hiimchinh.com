@@ -3,7 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-/** `compact` leaves out the status, for a list of past employers. */
+/** `compact` leaves out the status, for the short list on the home page. */
 type Props = { project: CollectionEntry<"projects">; compact?: boolean };
 
 const { project, compact = false } = Astro.props;

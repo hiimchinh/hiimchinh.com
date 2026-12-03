@@ -6,5 +6,5 @@ period: "2024 – Nov 2026"
 status: "archived"
 url: "https://cogover.com"
 stack: ["React", "TypeScript", "Vite Module Federation", "Next.js"]
-order: 1
+order: 3
 ---

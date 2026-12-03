@@ -14,7 +14,7 @@ import { getLocalizedPosts, toLocale } from "@/utils/getLocalizedPosts";
 import { getProjects } from "@/utils/getProjects";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { contributionGrid } from "@/utils/contribution-grid";
-import { home } from "@/data/home";
+import { CV_PDF, home } from "@/data/home";
 import { contributions, receipts } from "@/data/receipts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -98,7 +98,7 @@ const projects = await getProjects(locale);
         {copy.stackLine}
       </p>
       <div class="mt-6 flex flex-wrap items-center gap-3">
-        <a href={getRelativeLocaleUrl(locale, "cv")} class="action primary">
+        <a href={CV_PDF} class="action primary">
           {copy.cv}
           <IconArrowRight class="inline-block rtl:-rotate-180" />
         </a>
@@ -125,7 +125,7 @@ const projects = await getProjects(locale);
               {copy.workTitle}
             </h2>
             <ul>
-              {projects.slice(0, 3).map(project => (
+              {projects.slice(0, 4).map(project => (
                 <ProjectCard {project} compact />
               ))}
             </ul>

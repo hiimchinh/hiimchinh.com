@@ -3,7 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
-import { home } from "@/data/home";
+import { CV_PDF, home } from "@/data/home";
 import { toLocale } from "@/utils/getLocalizedPosts";
 import config from "@/config";
 
@@ -21,6 +21,15 @@ const linkedin = config.socials.find(s => s.name === "linkedin")?.url;
   <Breadcrumb />
   <main id="main-content" class="app-layout pb-12">
     <h1 class="mt-8 text-3xl font-bold">{copy.cvPage.title}</h1>
+    <p class="mt-6">
+      <a
+        href={CV_PDF}
+        download
+        class="bg-accent text-background inline-block rounded px-4 py-2 font-medium hover:opacity-90"
+      >
+        {copy.cvPage.download}
+      </a>
+    </p>
     {copy.cvPage.body.map(text => <p class="mt-4">{text}</p>)}
     <p class="mt-6 flex flex-wrap gap-4">
       {

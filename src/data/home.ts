@@ -36,8 +36,16 @@ export type HomeCopy = {
   workTitle: string;
   fieldReports: string;
   months: string[];
-  cvPage: { title: string; description: string; body: string[] };
+  cvPage: {
+    title: string;
+    description: string;
+    download: string;
+    body: string[];
+  };
 };
+
+/** The CV the site hands out. Source and conventions live in the job-search folder. */
+export const CV_PDF = "/Chinh-Hoang-CV-AI-Backend.pdf";
 
 export const home: Record<Locale, HomeCopy> = {
   en: {
@@ -73,7 +81,7 @@ export const home: Record<Locale, HomeCopy> = {
       years: "years at Stringee, 2019 – Nov 2026",
       yearsSource: "Employment dates on LinkedIn",
     },
-    workTitle: "Where I worked",
+    workTitle: "Work",
     fieldReports: "Field reports",
     months: [
       "Jan",
@@ -91,10 +99,12 @@ export const home: Record<Locale, HomeCopy> = {
     ],
     cvPage: {
       title: "CV",
-      description: "How to get Chinh Hoang's CV for a role.",
+      description:
+        "Chinh Hoang's one-page CV for AI and backend roles, as a PDF.",
+      download: "Download CV (PDF)",
       body: [
-        "I send a one-page CV written for the role you are hiring for.",
-        "Email me the role or a link to the job post. My work history is also on LinkedIn.",
+        "A one-page CV for AI and backend roles.",
+        "Want a version written for your role? Email me the role or a link to the job post. My work history is also on LinkedIn.",
       ],
     },
   },
@@ -130,7 +140,7 @@ export const home: Record<Locale, HomeCopy> = {
       years: "năm ở Stringee, 2019 – 11/2026",
       yearsSource: "Thời gian làm việc trên LinkedIn",
     },
-    workTitle: "Nơi mình đã làm",
+    workTitle: "Công việc",
     fieldReports: "Ghi chép từ công việc thật",
     months: [
       "Th1",
@@ -148,10 +158,12 @@ export const home: Record<Locale, HomeCopy> = {
     ],
     cvPage: {
       title: "CV",
-      description: "Cách nhận CV của Hoàng Minh Chính cho một vị trí.",
+      description:
+        "CV một trang của Hoàng Minh Chính cho vị trí AI và backend, file PDF.",
+      download: "Tải CV (PDF)",
       body: [
-        "Mình gửi CV một trang, viết riêng cho vị trí bạn đang tuyển.",
-        "Bạn gửi email cho mình tên vị trí hoặc link tin tuyển dụng. Quá trình làm việc của mình cũng có trên LinkedIn.",
+        "CV một trang cho vị trí AI và backend.",
+        "Bạn muốn bản viết riêng cho vị trí của bạn? Gửi email cho mình tên vị trí hoặc link tin tuyển dụng. Quá trình làm việc của mình cũng có trên LinkedIn.",
       ],
     },
   },
