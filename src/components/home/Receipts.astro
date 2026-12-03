@@ -40,9 +40,29 @@ const { items, copy, asOf, formatNumber } = Astro.props;
               )}
             </summary>
             {item.command ? (
-              <pre class="bg-muted mt-2 overflow-x-auto rounded p-2 text-xs">
-                <code>{item.command}</code>
-              </pre>
+              <>
+                {item.commandNote && (
+                  <p class="mt-2 text-sm">{item.commandNote}</p>
+                )}
+                <pre class="bg-muted mt-2 overflow-x-auto rounded p-2 text-xs">
+                  <code>{item.command}</code>
+                </pre>
+                {item.publicCheck && (
+                  <p class="mt-3 text-sm">
+                    {item.publicCheck.label}{" "}
+                    <span class="font-mono font-bold">
+                      {formatNumber(item.publicCheck.value)}
+                    </span>{" "}
+                    ·{" "}
+                    <a
+                      href={item.publicCheck.url}
+                      class="text-accent decoration-dashed underline-offset-4 hover:underline"
+                    >
+                      {item.publicCheck.link}
+                    </a>
+                  </p>
+                )}
+              </>
             ) : (
               item.source && (
                 <a

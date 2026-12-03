@@ -3,23 +3,16 @@ import type { CollectionEntry } from "astro:content";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-/** `label` names the relationship (e.g. "Employer") above the title. */
-type Props = { project: CollectionEntry<"projects">; label?: string };
+/** `compact` leaves out the status, for a list of past employers. */
+type Props = { project: CollectionEntry<"projects">; compact?: boolean };
 
-const { project, label } = Astro.props;
+const { project, compact = false } = Astro.props;
 const { title, summary, role, period, status, url, repo, stack } = project.data;
 const t = useTranslations(Astro.currentLocale ?? config.site.lang);
 const href = url ?? repo;
 ---
 
 <li class="border-border my-6 border-b pb-6 last:border-b-0">
-  {
-    label && (
-      <p class="text-muted-foreground mb-1 font-mono text-xs tracking-wider uppercase">
-        {label}
-      </p>
-    )
-  }
   <div
     class="flex flex-col gap-y-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-4"
   >
@@ -38,7 +31,11 @@ const href = url ?? repo;
       }
     </h3>
     <span class="text-muted-foreground text-sm">
-      {role} · {period} · {t.projectStatus[status]}
+      {
+        [role, period, compact ? null : t.projectStatus[status]]
+          .filter(Boolean)
+          .join(" · ")
+      }
     </span>
   </div>
   <p class="mt-2">{summary}</p>

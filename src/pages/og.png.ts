@@ -54,6 +54,12 @@ export const GET: APIRoute = async context => {
       })),
     },
   };
+  const asOf = new Date(contributions.asOf).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: config.site.timezone,
+  });
   const text = (children: string, style: Record<string, unknown>) => ({
     type: "div",
     props: { style: { display: "flex", ...style }, children },
@@ -104,7 +110,7 @@ export const GET: APIRoute = async context => {
               },
               children: [
                 text(
-                  `${contributions.totalContributions.toLocaleString("en-US")} GitHub contributions in ${contributions.year}`,
+                  `${contributions.totalContributions.toLocaleString("en-US")} GitHub contributions · as of ${asOf}`,
                   {}
                 ),
                 text(new URL(config.site.url).hostname, { fontWeight: 700 }),

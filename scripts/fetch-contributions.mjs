@@ -60,6 +60,16 @@ const mergedPrs = Number(
   ])
 );
 
+// The same search without a login sees public repos only: anyone can re-run it.
+const publicSearch = `https://api.github.com/search/issues?q=author:${login}+is:pr+is:merged+created:%3E%3D${year}-01-01`;
+const publicResponse = await fetch(publicSearch, {
+  headers: { Accept: "application/vnd.github+json" },
+});
+if (!publicResponse.ok) {
+  throw new Error(`public PR search failed: HTTP ${publicResponse.status}`);
+}
+const publicMergedPrs = Number((await publicResponse.json()).total_count);
+
 // The calendar runs a full year from `from`; drop the days that have not happened.
 const today = new Date().toISOString().slice(0, 10);
 const days = collection.contributionCalendar.weeks
@@ -74,12 +84,13 @@ const snapshot = {
   totalContributions: collection.contributionCalendar.totalContributions,
   commitContributions: collection.totalCommitContributions,
   mergedPrs,
+  publicMergedPrs,
   days,
 };
 
 writeFileSync(out, `${JSON.stringify(snapshot)}\n`);
 process.stdout.write(
   `${out.pathname}: ${snapshot.totalContributions} contributions, ` +
-    `${snapshot.commitContributions} commits, ${mergedPrs} merged PRs, ` +
+    `${snapshot.commitContributions} commits, ${mergedPrs} merged PRs (${publicMergedPrs} public), ` +
     `${days.length} days, as of ${snapshot.asOf}\n`
 );

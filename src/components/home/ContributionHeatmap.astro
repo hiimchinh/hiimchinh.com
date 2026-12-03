@@ -2,6 +2,7 @@
 import type { ContributionGrid } from "@/utils/contribution-grid";
 import type { HomeCopy } from "@/data/home";
 import { tplStr } from "@/i18n";
+import { recentWindow } from "@/utils/contribution-grid";
 
 type Props = {
   grid: ContributionGrid;
@@ -12,6 +13,11 @@ type Props = {
 
 const { grid, copy, formatDate, formatNumber } = Astro.props;
 const columns = grid.weeks.length;
+// A phone shows the last 6 months with bigger cells; the rest hides in CSS.
+const win = recentWindow(grid, 6);
+const shownOnPhone = new Set(win.pins.map(pin => pin.number));
+const cols = (week: number) =>
+  `--c: ${week + 1}; --cm: ${week + 1 - win.startWeek}`;
 const cells = grid.weeks.flat().filter(cell => cell !== null);
 const from = cells[0]!.date;
 const to = cells[cells.length - 1]!.date;
@@ -58,11 +64,16 @@ const titleOf = (cell: { date: string; count: number }) =>
 
   <p class="sr-only">{summary}</p>
 
-  <div class="mt-6" style={`--weeks: ${columns}`}>
+  <div
+    class="mt-6"
+    style={`--weeks: ${columns}; --weeks-mobile: ${columns - win.startWeek}`}
+  >
     <div class="row months" aria-hidden="true">
       {
         grid.months.map(({ week, month }) => (
-          <span style={`grid-column: ${week + 1}`}>{copy.months[month]}</span>
+          <span class:list={{ early: week < win.startWeek }} style={cols(week)}>
+            {copy.months[month]}
+          </span>
         ))
       }
     </div>
@@ -71,8 +82,8 @@ const titleOf = (cell: { date: string; count: number }) =>
         grid.pins.map(pin => (
           <a
             href={`#ship-${pin.number}`}
-            class="pin"
-            style={`grid-column: ${pin.week + 1}`}
+            class:list={["pin", { early: !shownOnPhone.has(pin.number) }]}
+            style={cols(pin.week)}
             data-tip={pin.posts.map(p => p.title).join(" · ")}
             aria-label={`${pin.number}: ${pin.posts.map(p => p.title).join("; ")}`}
           >
@@ -83,8 +94,8 @@ const titleOf = (cell: { date: string; count: number }) =>
     </div>
     <div class="grid-days" aria-hidden="true">
       {
-        grid.weeks.map(week => (
-          <div class="week">
+        grid.weeks.map((week, index) => (
+          <div class:list={["week", { early: index < win.startWeek }]}>
             {week.map(cell =>
               cell ? (
                 <span class={`day l${cell.level}`} title={titleOf(cell)} />
@@ -98,15 +109,26 @@ const titleOf = (cell: { date: string; count: number }) =>
     </div>
   </div>
 
+  <p class="text-muted-foreground mt-3 font-mono text-xs sm:hidden">
+    {copy.heatmapWindow}
+  </p>
+  <p class="text-muted-foreground mt-3 text-sm">{copy.heatmapNote}</p>
+
   {
     grid.pins.length > 0 && (
-      <div class="mt-6">
+      <div class:list={["mt-6", { "max-sm:hidden": win.pins.length === 0 }]}>
         <h3 class="text-muted-foreground font-mono text-sm">
           {copy.pinsTitle}
         </h3>
         <ol class="mt-2 space-y-2">
           {grid.pins.map(pin => (
-            <li id={`ship-${pin.number}`} class="ship flex gap-3">
+            <li
+              id={`ship-${pin.number}`}
+              class:list={[
+                "ship flex gap-3",
+                { early: !shownOnPhone.has(pin.number) },
+              ]}
+            >
               <span class="pin static" aria-hidden="true">
                 {pin.number}
               </span>
@@ -155,6 +177,10 @@ const titleOf = (cell: { date: string; count: number }) =>
     display: grid;
     grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
     column-gap: var(--gap);
+  }
+  .months span,
+  .pins .pin {
+    grid-column: var(--c);
   }
   .months {
     font-family: var(--font-mono);
@@ -255,15 +281,21 @@ const titleOf = (cell: { date: string; count: number }) =>
     border-radius: 2px;
   }
   @media (max-width: 639px) {
-    /* A week column is about 7px wide here: pins shrink to dots and the
-       numbered list below carries the titles. */
+    /* The last 6 months fill the width: about 11px cells, and the 3 pins
+       the util picked sit at least 3 columns apart. */
+    .row,
+    .grid-days {
+      grid-template-columns: repeat(var(--weeks-mobile), minmax(0, 1fr));
+    }
+    .months span,
     .pins .pin {
-      width: 0.5rem;
-      height: 0.5rem;
-      font-size: 0;
+      grid-column: var(--cm);
+    }
+    .early {
+      display: none;
     }
     .months {
-      font-size: 0.6rem;
+      font-size: 0.65rem;
     }
   }
 </style>

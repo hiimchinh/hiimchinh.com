@@ -45,7 +45,6 @@ export default {
     recentPosts: "Bài mới",
     allPosts: "Tất cả bài viết",
     selectedProjects: "Dự án",
-    allProjects: "Tất cả dự án",
   },
   footer: {
     copyright: "Bản quyền",
@@ -72,7 +71,7 @@ export default {
   },
   meta: {
     homeDesc:
-      "Kỹ sư full-stack ở Hà Nội, từng làm việc tại Stringee và Cogover. Ghi chép về việc làm phần mềm.",
+      "Kỹ sư AI / backend ở Hà Nội, đang tìm việc remote, từng làm việc tại Stringee và Cogover; ghi chép về việc đưa AI agent vào vận hành thật.",
     postsDesc:
       "Tất cả bài viết của Chính về việc làm phần mềm, xếp từ mới đến cũ.",
     tagsDesc: "Các chủ đề Chính viết, xếp theo thẻ.",

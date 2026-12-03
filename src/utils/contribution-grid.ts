@@ -80,3 +80,52 @@ export function contributionGrid(
     activeDays: active.length,
   };
 }
+
+export type RecentWindow = {
+  /** First column shown; earlier columns are hidden on a narrow screen. */
+  startWeek: number;
+  months: ContributionGrid["months"];
+  /** At most `maxPins`, none closer than `minPinGap` columns, by column. */
+  pins: Pin[];
+};
+
+const lastDateOf = (week: (Cell | null)[]) =>
+  week.findLast(cell => cell !== null)!.date;
+
+/**
+ * The slice of the grid a phone shows: the last `monthCount` months, with
+ * the pins that fit without touching. Newest pins win, so the recent work
+ * stays visible; a pin keeps its number from the full grid.
+ */
+export function recentWindow(
+  grid: ContributionGrid,
+  monthCount: number,
+  { maxPins = 3, minPinGap = 3 } = {}
+): RecentWindow {
+  const last = new Date(
+    `${lastDateOf(grid.weeks[grid.weeks.length - 1])}T00:00:00Z`
+  );
+  const target = new Date(
+    Date.UTC(last.getUTCFullYear(), last.getUTCMonth() - monthCount, 1)
+  );
+  const daysInTargetMonth = new Date(
+    Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)
+  ).getUTCDate();
+  target.setUTCDate(Math.min(last.getUTCDate(), daysInTargetMonth));
+  const start = isoDay(target.getTime());
+  const found = grid.weeks.findIndex(week => lastDateOf(week) >= start);
+  const startWeek = Math.max(found, 0);
+
+  const kept: Pin[] = [];
+  for (const pin of grid.pins.filter(p => p.week >= startWeek).reverse()) {
+    if (kept.length === maxPins) break;
+    if (kept.every(other => Math.abs(other.week - pin.week) >= minPinGap)) {
+      kept.push(pin);
+    }
+  }
+  return {
+    startWeek,
+    months: grid.months.filter(m => m.week >= startWeek),
+    pins: kept.sort((a, b) => a.week - b.week),
+  };
+}

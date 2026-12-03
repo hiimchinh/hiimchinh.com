@@ -9,11 +9,14 @@ export type HomeCopy = {
   greeting: string;
   lead: string;
   paragraph: string;
+  stackLine: string;
   cv: string;
   email: string;
   heatmapTitle: string;
   contributionsUnit: string;
   heatmapSummary: string;
+  heatmapNote: string;
+  heatmapWindow: string;
   less: string;
   more: string;
   pinsTitle: string;
@@ -22,14 +25,15 @@ export type HomeCopy = {
   asOf: string;
   reproduce: string;
   receipts: {
-    contributions: string;
     commits: string;
     mergedPrs: string;
+    ownerOnly: string;
+    publicOnly: string;
+    publicLink: string;
     years: string;
     yearsSource: string;
   };
   workTitle: string;
-  workLabel: string;
   fieldReports: string;
   months: string[];
   cvPage: { title: string; description: string; body: string[] };
@@ -41,13 +45,17 @@ export const home: Record<Locale, HomeCopy> = {
     greeting: "Hi, I'm Chinh.",
     lead: "I put AI agents into real operations and measure what they do.",
     paragraph:
-      "Seven years at Stringee (2019 – Nov 2026), on communication APIs and the StringeeX contact center. Every number on this page comes with its source or the command that reproduces it.",
+      "Seven years at Stringee (2019 – Nov 2026), on communication APIs and the StringeeX contact center.",
+    stackLine: "Go, TypeScript, PostgreSQL · Hanoi, UTC+7",
     cv: "View CV",
     email: "Email me",
     heatmapTitle: "2026, day by day",
     contributionsUnit: "GitHub contributions",
     heatmapSummary:
       "{{total}} GitHub contributions from {{from}} to {{to}}, on {{active}} days. Busiest day: {{busiestDate}}, {{busiestCount}} contributions.",
+    heatmapNote:
+      "This activity comes from my own open-source and private projects, not from Stringee work.",
+    heatmapWindow: "Showing the last 6 months",
     less: "Less",
     more: "More",
     pinsTitle: "Posts shipped this year",
@@ -56,14 +64,16 @@ export const home: Record<Locale, HomeCopy> = {
     asOf: "as of",
     reproduce: "Reproduce",
     receipts: {
-      contributions: "GitHub contributions in 2026",
-      commits: "commits in 2026, as GitHub counts them",
-      mergedPrs: "pull requests merged in 2026",
+      commits:
+        "commits in 2026, including private repos, as GitHub counts them",
+      mergedPrs: "pull requests merged in 2026, including private repos",
+      ownerOnly: "Counts private repos, so it needs the owner's login:",
+      publicOnly: "Public repos only, no login needed:",
+      publicLink: "see the query",
       years: "years at Stringee, 2019 – Nov 2026",
       yearsSource: "Employment dates on LinkedIn",
     },
     workTitle: "Where I worked",
-    workLabel: "Employer",
     fieldReports: "Field reports",
     months: [
       "Jan",
@@ -93,13 +103,17 @@ export const home: Record<Locale, HomeCopy> = {
     greeting: "Chào bạn, mình là Chính.",
     lead: "Mình đưa AI agent vào vận hành thật và đo xem chúng làm được gì.",
     paragraph:
-      "Bảy năm ở Stringee (2019 – 11/2026), làm communication API và tổng đài StringeeX. Mỗi con số trên trang này đều có nguồn hoặc lệnh để bạn tự kiểm lại.",
+      "Bảy năm ở Stringee (2019 – 11/2026), làm communication API và tổng đài StringeeX.",
+    stackLine: "Go, TypeScript, PostgreSQL · Hà Nội, UTC+7",
     cv: "Xem CV",
     email: "Gửi email",
     heatmapTitle: "2026, từng ngày",
     contributionsUnit: "contribution trên GitHub",
     heatmapSummary:
       "{{total}} contribution trên GitHub từ {{from}} đến {{to}}, trong {{active}} ngày. Ngày nhiều nhất: {{busiestDate}}, {{busiestCount}} contribution.",
+    heatmapNote:
+      "Hoạt động này đến từ các dự án open-source và private của riêng mình, không phải công việc ở Stringee.",
+    heatmapWindow: "Đang hiển thị 6 tháng gần nhất",
     less: "Ít",
     more: "Nhiều",
     pinsTitle: "Bài đã đăng trong năm",
@@ -108,14 +122,15 @@ export const home: Record<Locale, HomeCopy> = {
     asOf: "tính đến",
     reproduce: "Cách kiểm",
     receipts: {
-      contributions: "contribution trên GitHub trong 2026",
-      commits: "commit trong 2026, theo cách GitHub đếm",
-      mergedPrs: "pull request đã merge trong 2026",
+      commits: "commit trong 2026, gồm cả repo private, theo cách GitHub đếm",
+      mergedPrs: "pull request đã merge trong 2026, gồm cả repo private",
+      ownerOnly: "Lệnh này đếm cả repo private nên cần đăng nhập của chủ site:",
+      publicOnly: "Chỉ repo public, không cần đăng nhập:",
+      publicLink: "xem truy vấn",
       years: "năm ở Stringee, 2019 – 11/2026",
       yearsSource: "Thời gian làm việc trên LinkedIn",
     },
     workTitle: "Nơi mình đã làm",
-    workLabel: "Công ty",
     fieldReports: "Ghi chép từ công việc thật",
     months: [
       "Th1",

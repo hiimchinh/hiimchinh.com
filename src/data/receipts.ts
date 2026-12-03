@@ -10,6 +10,10 @@ export type Receipt = {
   value: number;
   label: string;
   command?: string;
+  /** Says who can run `command`, shown above it. */
+  commandNote?: string;
+  /** The same count as anyone sees it without a login. */
+  publicCheck?: { label: string; value: number; link: string; url: string };
   source?: { label: string; url: string };
 };
 
@@ -20,6 +24,7 @@ export const contributions = snapshot as {
   totalContributions: number;
   commitContributions: number;
   mergedPrs: number;
+  publicMergedPrs: number;
   days: [string, number][];
 };
 
@@ -29,11 +34,6 @@ const calendarQuery = (field: string) =>
 export function receipts(copy: HomeCopy): Receipt[] {
   return [
     {
-      value: contributions.totalContributions,
-      label: copy.receipts.contributions,
-      command: calendarQuery("contributionCalendar{totalContributions}"),
-    },
-    {
       value: contributions.commitContributions,
       label: copy.receipts.commits,
       command: calendarQuery("totalCommitContributions"),
@@ -42,6 +42,13 @@ export function receipts(copy: HomeCopy): Receipt[] {
       value: contributions.mergedPrs,
       label: copy.receipts.mergedPrs,
       command: `gh api -X GET search/issues -f q='author:${contributions.login} is:pr is:merged created:>=${contributions.year}-01-01' --jq .total_count`,
+      commandNote: copy.receipts.ownerOnly,
+      publicCheck: {
+        label: copy.receipts.publicOnly,
+        value: contributions.publicMergedPrs,
+        link: copy.receipts.publicLink,
+        url: `https://api.github.com/search/issues?q=author:${contributions.login}+is:pr+is:merged+created:%3E%3D${contributions.year}-01-01`,
+      },
     },
     {
       value: 7,

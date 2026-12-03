@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { contributionGrid } from "../src/utils/contribution-grid.ts";
+import { contributionGrid, recentWindow } from "../src/utils/contribution-grid.ts";
 
 // 2026-01-01 is a Thursday, so the first column starts with four blank Sun–Wed cells.
 const days: [string, number][] = [
@@ -76,4 +76,59 @@ test("posts become pins on their week, grouped when they share one", () => {
     },
     { week: 5, number: 2, posts: [{ date: "2026-02-01", title: "C", href: "/c/" }] },
   ]);
+});
+
+// Every day from 2026-01-01 to 2026-08-15 (a Saturday): 33 columns, 0-32.
+const longDays: [string, number][] = [];
+for (let ms = Date.parse("2026-01-01T00:00:00Z"); ms <= Date.parse("2026-08-15T00:00:00Z"); ms += 86_400_000) {
+  longDays.push([new Date(ms).toISOString().slice(0, 10), 1]);
+}
+const post = (date: string, title: string) => ({ date, title, href: `/${title}/` });
+// Columns (Sunday-first, 2026-01-01 is a Thursday): Jan 12 = 2, Mar 2 = 9,
+// Mar 10 = 10, May 20 = 20, Jun 30 = 26, Jul 28 = 30, Aug 12 = 32.
+const longPosts = [
+  post("2026-01-12", "p1"),
+  post("2026-03-02", "p2"),
+  post("2026-03-10", "p3"),
+  post("2026-05-20", "p4"),
+  post("2026-06-30", "p5"),
+  post("2026-07-28", "p6"),
+  post("2026-08-12", "p7"),
+];
+
+test("the recent window starts on the column holding the day N months before the last day", () => {
+  const grid = contributionGrid(longDays, longPosts);
+  // 2026-08-15 minus 6 months is 2026-02-15, a Sunday that opens column 7.
+  const win = recentWindow(grid, 6);
+  assert.equal(win.startWeek, 7);
+  assert.deepEqual(win.months, [
+    { week: 9, month: 2 },
+    { week: 13, month: 3 },
+    { week: 17, month: 4 },
+    { week: 22, month: 5 },
+    { week: 26, month: 6 },
+    { week: 30, month: 7 },
+  ]);
+});
+
+test("a series shorter than the window starts at column 0 and keeps every month", () => {
+  const grid = contributionGrid(days, []);
+  const win = recentWindow(grid, 6);
+  assert.equal(win.startWeek, 0);
+  assert.deepEqual(win.months, grid.months);
+});
+
+test("window pins keep at most 3, newest first, none closer than 3 columns", () => {
+  const grid = contributionGrid(longDays, longPosts);
+  const win = recentWindow(grid, 6);
+  // p7 (col 32) wins, p6 (col 30) is too close to it, p5 (26) and p4 (20)
+  // fit, p3 and p2 exceed the cap, p1 is before the window.
+  assert.deepEqual(
+    win.pins.map(pin => [pin.number, pin.week]),
+    [
+      [4, 20],
+      [5, 26],
+      [7, 32],
+    ]
+  );
 });
