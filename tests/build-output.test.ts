@@ -227,10 +227,10 @@ test("no customer is named anywhere in the built site", () => {
   }
 });
 
-test("the contact email is chinh@hclabs.co everywhere", () => {
+test("the site's contact email is chinh@hiimchinh.com everywhere", () => {
   for (const path of ["index.html", "cv/index.html", "about/index.html", "vi/about/index.html"]) {
     const html = read(path);
-    assert.match(html, /mailto:chinh@hclabs\.co/, path);
-    assert.doesNotMatch(html, /chinh@hiimchinh\.com|chinhhoang1196@gmail\.com/, path);
+    assert.match(html, /mailto:chinh@hiimchinh\.com/, path);
+    assert.doesNotMatch(html, /mailto:chinh@hclabs\.co|chinhhoang1196@gmail\.com/, path);
   }
 });

@@ -19,7 +19,7 @@ React, TypeScript, Vue, PHP, Go, MySQL và PostgreSQL. Gần đây dùng nhiều
 
 ## Liên hệ
 
-- Email: [chinh@hclabs.co](mailto:chinh@hclabs.co)
+- Email: [chinh@hiimchinh.com](mailto:chinh@hiimchinh.com)
 - X: [@hiimchinh](https://x.com/hiimchinh)
 - GitHub: [hiimchinh](https://github.com/hiimchinh)
 - LinkedIn: [hiimchinh](https://www.linkedin.com/in/hiimchinh/)
