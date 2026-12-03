@@ -44,7 +44,6 @@ export interface UIStrings {
     recentPosts: string;
     allPosts: string;
     selectedProjects: string;
-    allProjects: string;
   };
   footer: {
     copyright: string;

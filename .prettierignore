@@ -15,3 +15,5 @@
 
 # Ignore MDX files
 *.mdx
+# Generated snapshot, written by scripts/fetch-contributions.mjs
+/src/data/contributions-*.json

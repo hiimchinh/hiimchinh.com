@@ -1,0 +1,49 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import { home } from "@/data/home";
+import { toLocale } from "@/utils/getLocalizedPosts";
+import config from "@/config";
+
+const copy = home[toLocale(Astro.currentLocale)];
+const email = config.socials.find(s => s.name === "mail")?.url;
+const linkedin = config.socials.find(s => s.name === "linkedin")?.url;
+---
+
+<Layout
+  title={`${copy.cvPage.title} | ${config.site.title}`}
+  description={copy.cvPage.description}
+  translated
+>
+  <Header />
+  <Breadcrumb />
+  <main id="main-content" class="app-layout pb-12">
+    <h1 class="mt-8 text-3xl font-bold">{copy.cvPage.title}</h1>
+    {copy.cvPage.body.map(text => <p class="mt-4">{text}</p>)}
+    <p class="mt-6 flex flex-wrap gap-4">
+      {
+        email && (
+          <a
+            href={email}
+            class="text-accent decoration-dashed underline-offset-4 hover:underline"
+          >
+            {email.replace("mailto:", "")}
+          </a>
+        )
+      }
+      {
+        linkedin && (
+          <a
+            href={linkedin}
+            class="text-accent decoration-dashed underline-offset-4 hover:underline"
+          >
+            LinkedIn
+          </a>
+        )
+      }
+    </p>
+  </main>
+  <Footer />
+</Layout>

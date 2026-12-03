@@ -4,6 +4,8 @@ import sharp from "sharp";
 import { fontData, experimental_getFontFileURL } from "astro:assets";
 import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
 import config from "@/config";
+import { contributionGrid } from "@/utils/contribution-grid";
+import { contributions } from "@/data/receipts";
 
 export const GET: APIRoute = async context => {
   const fonts = fontData["--font-google-sans-code"];
@@ -23,117 +25,96 @@ export const GET: APIRoute = async context => {
     ),
   ]);
 
+  // The site card: name, the role sought and the year of work as a heatmap,
+  // so a shared link shows the proof before anyone clicks.
+  const grid = contributionGrid(contributions.days, []);
+  const shades = ["#e6e6e6", "#b3d1e6", "#80b4d6", "#4090c1", "#006cac"];
+  const cell = 17;
+  const gap = 4;
+  const heatmap = {
+    type: "div",
+    props: {
+      style: { display: "flex", gap: `${gap}px` },
+      children: grid.weeks.map(week => ({
+        type: "div",
+        props: {
+          style: { display: "flex", flexDirection: "column", gap: `${gap}px` },
+          children: week.map(day => ({
+            type: "div",
+            props: {
+              style: {
+                width: `${cell}px`,
+                height: `${cell}px`,
+                borderRadius: "3px",
+                background: day ? shades[day.level] : "transparent",
+              },
+            },
+          })),
+        },
+      })),
+    },
+  };
+  const asOf = new Date(contributions.asOf).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: config.site.timezone,
+  });
+  const text = (children: string, style: Record<string, unknown>) => ({
+    type: "div",
+    props: { style: { display: "flex", ...style }, children },
+  });
+
   const svg = await satori(
     {
       type: "div",
       props: {
         style: {
-          background: "#fefbfb",
+          background: "#fdfdfd",
+          color: "#282728",
           width: "100%",
           height: "100%",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "56px 64px",
           fontFamily: "Google Sans Code",
         },
         children: [
           {
             type: "div",
             props: {
-              style: {
-                position: "absolute",
-                top: "-1px",
-                right: "-1px",
-                border: "4px solid #000",
-                background: "#ecebeb",
-                opacity: "0.9",
-                borderRadius: "4px",
-                display: "flex",
-                justifyContent: "center",
-                margin: "2.5rem",
-                width: "88%",
-                height: "80%",
-              },
+              style: { display: "flex", flexDirection: "column" },
+              children: [
+                text("Open to remote roles", {
+                  fontSize: 26,
+                  color: "#15803d",
+                }),
+                text(config.site.title, {
+                  fontSize: 76,
+                  fontWeight: 700,
+                  marginTop: 8,
+                }),
+                text("AI / backend engineer", { fontSize: 34 }),
+              ],
             },
           },
+          heatmap,
           {
             type: "div",
             props: {
               style: {
-                border: "4px solid #000",
-                background: "#fefbfb",
-                borderRadius: "4px",
                 display: "flex",
-                justifyContent: "center",
-                margin: "2rem",
-                width: "88%",
-                height: "80%",
+                justifyContent: "space-between",
+                fontSize: 26,
               },
-              children: {
-                type: "div",
-                props: {
-                  style: {
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    margin: "20px",
-                    width: "90%",
-                    height: "90%",
-                  },
-                  children: [
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          display: "flex",
-                          flexDirection: "column",
-                          justifyContent: "center",
-                          alignItems: "center",
-                          height: "90%",
-                          maxHeight: "90%",
-                          overflow: "hidden",
-                          textAlign: "center",
-                        },
-                        children: [
-                          {
-                            type: "p",
-                            props: {
-                              style: { fontSize: 72, fontWeight: "bold" },
-                              children: config.site.title,
-                            },
-                          },
-                          {
-                            type: "p",
-                            props: {
-                              style: { fontSize: 28 },
-                              children: config.site.description,
-                            },
-                          },
-                        ],
-                      },
-                    },
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          display: "flex",
-                          justifyContent: "flex-end",
-                          width: "100%",
-                          marginBottom: "8px",
-                          fontSize: 28,
-                        },
-                        children: {
-                          type: "span",
-                          props: {
-                            style: { overflow: "hidden", fontWeight: "bold" },
-                            children: new URL(config.site.url).hostname,
-                          },
-                        },
-                      },
-                    },
-                  ],
-                },
-              },
+              children: [
+                text(
+                  `${contributions.totalContributions.toLocaleString("en-US")} GitHub contributions · as of ${asOf}`,
+                  {}
+                ),
+                text(new URL(config.site.url).hostname, { fontWeight: 700 }),
+              ],
             },
           },
         ],

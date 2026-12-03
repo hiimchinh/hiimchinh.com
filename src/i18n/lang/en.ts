@@ -45,7 +45,6 @@ export default {
     recentPosts: "Recent Posts",
     allPosts: "All Posts",
     selectedProjects: "Projects",
-    allProjects: "All Projects",
   },
   footer: {
     copyright: "Copyright",
@@ -72,7 +71,7 @@ export default {
   },
   meta: {
     homeDesc:
-      "Full-stack engineer in Hanoi, formerly at Stringee and Cogover. Notes on building software.",
+      "AI / backend engineer in Hanoi, open to remote roles. Formerly at Stringee and Cogover; field reports on putting AI agents into operations.",
     postsDesc: "All posts by Chinh Hoang on building software, newest first.",
     tagsDesc: "Topics in Chinh Hoang's posts, grouped by tag.",
     tagDesc: 'Posts by Chinh Hoang tagged "{{tag}}".',

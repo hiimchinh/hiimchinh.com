@@ -3,9 +3,10 @@ import type { CollectionEntry } from "astro:content";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-type Props = { project: CollectionEntry<"projects"> };
+/** `compact` leaves out the status, for a list of past employers. */
+type Props = { project: CollectionEntry<"projects">; compact?: boolean };
 
-const { project } = Astro.props;
+const { project, compact = false } = Astro.props;
 const { title, summary, role, period, status, url, repo, stack } = project.data;
 const t = useTranslations(Astro.currentLocale ?? config.site.lang);
 const href = url ?? repo;
@@ -30,7 +31,11 @@ const href = url ?? repo;
       }
     </h3>
     <span class="text-muted-foreground text-sm">
-      {role} · {period} · {t.projectStatus[status]}
+      {
+        [role, period, compact ? null : t.projectStatus[status]]
+          .filter(Boolean)
+          .join(" · ")
+      }
     </span>
   </div>
   <p class="mt-2">{summary}</p>
