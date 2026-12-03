@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
-// The site presents Chinh's work at Stringee and Cogover only. It must not name
-// his own companies or side products, nor any customer.
+// The site shows Chinh's work at Stringee, Cogover and his own company HC Labs
+// (Colliedesk and an unnamed ERP). It must not name any customer, nor side
+// products the owner has not chosen to show.
 const NAMED =
-  /\b(HC ?Labs|hclabs|Portside|1Mạch|1Mach|Rinh|VIB|TPBank|HDBank|Hanwha Life|PTI|Be Finance|Hảo Đạt|Hao Dat|chehaodat)\b/i;
+  /\b(Portside|1Mạch|1Mach|Rinh|VIB|TPBank|HDBank|Hanwha Life|PTI|Be Finance|Hảo Đạt|Hao Dat|chehaodat)\b/i;
 
 async function collectFiles(dir: URL): Promise<URL[]> {
   const entries = await readdir(dir, { withFileTypes: true });

@@ -215,16 +215,17 @@ Rules for daily drafts:
 
 ## Non-negotiables
 
-1. **Work shown here is Stringee and Cogover only.** Never name Chinh's own
-   companies or side products (HC Labs, Portside, …) or any customer. Chinh has
-   a confidentiality duty to Stringee: describe only what the products say
-   publicly and his own role. No internal numbers, internal systems, customer
-   projects or unreleased features. `tests/restricted-references.test.ts`
-   enforces the names. One exception: the CV PDF the site hands out
-   (`public/Chinh-Hoang-CV-AI-Backend.pdf`, `CV_PDF` in `src/data/home.ts`)
-   keeps its HC Labs founder section; the owner approved publishing that file
-   on 3 December 2026. Replace it only with a newer copy of the same CV from
-   `cv-linkedin/` in the job-search folder.
+1. **Work shown here: Stringee, Cogover and HC Labs.** HC Labs is Chinh's own
+   company; show Colliedesk and the ERP it runs for a manufacturer (owner
+   decision 3 December 2026, after leaving Stringee). Never name a customer
+   (the ERP card stays unnamed) or another side product (Portside, …).
+   Chinh still owes Stringee confidentiality: describe only what its products
+   say publicly and his own role. No internal numbers, internal systems,
+   customer projects or unreleased features. `tests/restricted-references.test.ts`
+   enforces the names. The CV PDF the site hands out
+   (`public/Chinh-Hoang-CV-AI-Backend.pdf`, `CV_PDF` in `src/data/home.ts`) is
+   the owner-approved copy from `cv-linkedin/` in the job-search folder;
+   replace it only with a newer copy of that file.
 2. **No invented facts.** Achievements, numbers and project details come from the
    owner. Ask when unsure.
 3. **Keep old URLs working.** Every moved URL gets a 301 in `public/_redirects`

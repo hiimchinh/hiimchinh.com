@@ -81,7 +81,7 @@ export const home: Record<Locale, HomeCopy> = {
       years: "years at Stringee, 2019 – Nov 2026",
       yearsSource: "Employment dates on LinkedIn",
     },
-    workTitle: "Where I worked",
+    workTitle: "Work",
     fieldReports: "Field reports",
     months: [
       "Jan",
@@ -140,7 +140,7 @@ export const home: Record<Locale, HomeCopy> = {
       years: "năm ở Stringee, 2019 – 11/2026",
       yearsSource: "Thời gian làm việc trên LinkedIn",
     },
-    workTitle: "Nơi mình đã làm",
+    workTitle: "Công việc",
     fieldReports: "Ghi chép từ công việc thật",
     months: [
       "Th1",

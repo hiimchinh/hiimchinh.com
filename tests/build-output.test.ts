@@ -210,3 +210,19 @@ test("the CV button and the CV page hand out the CV as a PDF that ships with the
     assert.match(read(path), new RegExp(`href="/${pdf}"`), path);
   }
 });
+
+test("my own work at HC Labs is shown next to Stringee and Cogover, on the home page too", () => {
+  for (const path of ["index.html", "projects/index.html", "vi/index.html", "vi/projects/index.html"]) {
+    const html = read(path);
+    for (const name of ["Colliedesk", "ERP", "Stringee", "Cogover"]) {
+      assert.match(html, new RegExp(name), `${path} lacks ${name}`);
+    }
+  }
+  assert.match(read("projects/index.html"), /github\.com\/colliedesk\/colliedesk|colliedesk\.com/);
+});
+
+test("no customer is named anywhere in the built site", () => {
+  for (const path of ["index.html", "projects/index.html", "vi/index.html", "vi/projects/index.html"]) {
+    assert.doesNotMatch(read(path), /Hảo Đạt|Hao Dat|chehaodat/i, path);
+  }
+});

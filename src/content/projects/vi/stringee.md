@@ -6,5 +6,5 @@ period: "2019 – 11/2026"
 status: "archived"
 url: "https://stringee.com"
 stack: ["React", "Vue", "PHP", "Go", "MySQL"]
-order: 2
+order: 4
 ---
