@@ -5,7 +5,7 @@ export default defineAstroPaperConfig({
     url: "https://hiimchinh.com/",
     title: "Chinh Hoang",
     description:
-      "Full-stack engineer in Hanoi, working on Stringee and Cogover. Notes on building software.",
+      "Full-stack engineer in Hanoi, formerly at Stringee and Cogover. Notes on building software.",
     author: "Chinh Hoang",
     profile: "https://hiimchinh.com/about/",
     lang: "en",

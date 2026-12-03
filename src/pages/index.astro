@@ -32,11 +32,6 @@ const personJsonLd = {
   alternateName: "Hoàng Minh Chính",
   url: config.site.url,
   jobTitle: "Senior Full-stack Engineer",
-  worksFor: {
-    "@type": "Organization",
-    name: "Stringee",
-    url: "https://stringee.com",
-  },
   sameAs: config.socials.filter(s => s.name !== "mail").map(s => s.url),
 };
 const projects = await getProjects(locale);

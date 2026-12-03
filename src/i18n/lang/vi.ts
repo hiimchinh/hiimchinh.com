@@ -72,7 +72,7 @@ export default {
   },
   meta: {
     homeDesc:
-      "Kỹ sư full-stack ở Hà Nội, làm việc tại Stringee và Cogover. Ghi chép về việc làm phần mềm.",
+      "Kỹ sư full-stack ở Hà Nội, từng làm việc tại Stringee và Cogover. Ghi chép về việc làm phần mềm.",
     postsDesc:
       "Tất cả bài viết của Chính về việc làm phần mềm, xếp từ mới đến cũ.",
     tagsDesc: "Các chủ đề Chính viết, xếp theo thẻ.",
@@ -83,7 +83,7 @@ export default {
   projectStatus: {
     active: "Đang làm",
     paused: "Tạm dừng",
-    archived: "Đã đóng",
+    archived: "Đã kết thúc",
   },
   a11y: {
     skipToContent: "Bỏ qua tới nội dung",
