@@ -201,3 +201,12 @@ test("a post I wrote before the agent flow carries no drafting note", () => {
   const html = read("posts/translate-file-permissions-linux/index.html");
   assert.doesNotMatch(html, /My agent drafted this post/);
 });
+
+test("the CV button and the CV page hand out the CV as a PDF that ships with the site", () => {
+  const pdf = "Chinh-Hoang-CV-AI-Backend.pdf";
+  assert.ok(exists(pdf), `dist/${pdf} is missing`);
+  assert.equal(readFileSync(new URL(pdf, OUT)).subarray(0, 5).toString(), "%PDF-");
+  for (const path of ["index.html", "vi/index.html", "cv/index.html", "vi/cv/index.html"]) {
+    assert.match(read(path), new RegExp(`href="/${pdf}"`), path);
+  }
+});
