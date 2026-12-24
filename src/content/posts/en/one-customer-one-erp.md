@@ -22,9 +22,9 @@ Owner to confirm (OWNER rows in the ledger):
 5. The loudspeaker that announces incoming payments, and your decision of 10 September.
 -->
 
-When I started, this manufacturer had a till app for walk-in sales. Its other orders, its customers and their debts were not on record anywhere; it only wrote down what it spent. Today 22 of its staff work in the ERP built by my company, HC Labs, and a new order takes a median of 52 seconds to enter.
+When I started, this manufacturer had a till app for walk-in sales. Its other orders, its customers and their debts were not on record; it only wrote down what it spent. Today 22 of its staff work in the ERP built by my company, HC Labs, and a new order takes a median of 52 seconds to enter.
 
-I own the architecture and the releases, and I work with the customer directly. The customer is not named here.
+I own the architecture, the releases and the work with the customer, who is not named here.
 
 ## What we built
 
@@ -59,7 +59,7 @@ In September an AI summary of our own metrics said that few bank transfers were 
 ## How I measured
 
 - **22 staff:** accounts active in the 28 days to 24 December 2026, without our own accounts and shared ones. In the 28 days to 19 November it was 27.
-- **52 seconds:** the median from opening the order form to saving it, 1 to 24 December. In each month since September it was between 50 and 53. One order in ten takes more than two minutes.
+- **52 seconds:** the median from opening the order form to saving it, 1 to 24 December. Every month since September it was 50 to 53. One order in ten takes more than two minutes.
 - **Order list:** the server log of that one request, in the two windows shown.
 - **Releases:** a script that sends requests from start to end of a release; for 18 November, the web server's access log.
 - **Not measured:** how long an order took before the ERP. So I claim no time saved.
