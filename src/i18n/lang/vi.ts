@@ -19,6 +19,7 @@ export default {
       incident: "Sự cố",
       guide: "Cách làm",
     },
+    kindDesc: "{{kind}}: mấy bài Chính viết về mảng này.",
     faq: "Hỏi nhanh",
     directories: "Danh bạ",
     directoriesDesc: "Phần mềm bên mình làm, mở ra là dùng được.",

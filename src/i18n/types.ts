@@ -14,6 +14,7 @@ export interface UIStrings {
   tree: {
     label: string;
     kinds: Record<PostKind, string>;
+    kindDesc: string;
     faq: string;
     directories: string;
     directoriesDesc: string;

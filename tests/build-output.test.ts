@@ -388,3 +388,19 @@ test("the price list puts our software first and gives other vendors no search c
     if (!/hclabs\.co|colliedesk\.com/.test(url)) assert.match(link, /rel="nofollow/, url);
   }
 });
+
+test("pressing a group's name in the tree opens the list behind it", () => {
+  for (const prefix of ["", "vi/"]) {
+    const tree = read(`${prefix}index.html`).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)![0];
+    const names = [...tree.matchAll(/<summary[\s\S]*?<\/summary>/g)].map(m => m[0].match(/href="([^"]+)"/)?.[1]);
+    assert.ok(names.length >= 6, String(names.length));
+    for (const href of names) {
+      assert.ok(href, "a group has no link");
+      assert.ok(exists(`${href.replace(/^\/|\/$/g, "")}/index.html`), href);
+    }
+    assert.ok(names.some(href => /\/directories\/?$/.test(href!)));
+  }
+  const guides = read("series/guide/index.html").match(/<main[\s\S]*<\/main>/)![0];
+  assert.match(guides, /posts\/netlify-to-cloudflare-workers-keep-old-urls/);
+  assert.doesNotMatch(guides, /posts\/agent-runs-my-cloudflare-account/);
+});

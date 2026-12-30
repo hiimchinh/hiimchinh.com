@@ -26,6 +26,7 @@ const projects = await getProjects(locale);
 const groups = [
   {
     label: t.nav.projects,
+    href: url("projects"),
     items: projects.map(({ id, data }) => ({
       href: url(`projects/${splitLocale(id).slug}`),
       label: data.navTitle ?? data.title,
@@ -33,6 +34,7 @@ const groups = [
   },
   {
     label: t.tree.directories,
+    href: url("directories"),
     items: [
       ...ownSoftware.map(({ url, title }) => ({
         href: url,
@@ -46,6 +48,7 @@ const groups = [
   },
   ...groupByKind(await getLocalizedPosts(locale)).map(({ kind, posts }) => ({
     label: t.tree.kinds[kind],
+    href: url(`series/${kind}`),
     items: posts.map(({ id, data, filePath }) => ({
       href: getPostUrl(id, filePath, locale),
       label: data.navTitle ?? data.title,
@@ -100,7 +103,9 @@ const Wrapper = variant === "side" ? "aside" : "section";
       groups.map((group, index) => (
         <details open={variant === "side" || isOpen(group, index)}>
           <summary>
-            <span>{group.label}</span>
+            <a href={group.href} aria-current={current(group.href)}>
+              {group.label}
+            </a>
             <span class="count" data-count={group.items.length}>
               {group.items.length}
             </span>
@@ -151,6 +156,7 @@ const Wrapper = variant === "side" ? "aside" : "section";
   }
   summary::before,
   .leaf::before {
+    flex: none;
     width: 0.6rem;
     font-family: var(--font-mono);
     font-size: 0.7rem;
@@ -208,6 +214,13 @@ const Wrapper = variant === "side" ? "aside" : "section";
     background: var(--color-muted);
     color: var(--color-foreground);
   }
+  /* The arrow folds the group; its name opens the list. */
+  summary a:hover {
+    text-decoration: underline;
+    text-decoration-style: dashed;
+    text-underline-offset: 4px;
+  }
+  summary:has(a[aria-current="page"]),
   li a[aria-current="page"],
   .leaf[aria-current="page"] {
     background: var(--color-muted);

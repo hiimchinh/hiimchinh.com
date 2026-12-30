@@ -19,6 +19,7 @@ export default {
       incident: "Incidents",
       guide: "Guides",
     },
+    kindDesc: "{{kind}}: posts by Chinh Hoang on this kind of work.",
     faq: "Quick answers",
     directories: "Directories",
     directoriesDesc: "Software HC Labs and I made, open to use today.",

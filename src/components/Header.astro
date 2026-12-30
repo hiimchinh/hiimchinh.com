@@ -38,7 +38,7 @@ const trail = segments.map((label, index) => ({
   label: decodeURIComponent(label),
   // A tag or page number has no page of its own above it; sections do.
   href:
-    index === 0 && segments.length > 1
+    index === 0 && segments.length > 1 && label !== "series"
       ? getRelativeLocaleUrl(locale, label)
       : undefined,
 }));
