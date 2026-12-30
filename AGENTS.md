@@ -129,6 +129,9 @@ post moves.
    steps with real commands, and expected output for each check. Facts come
    from the owner or from verified sources; never invent numbers. Notes for the
    owner go in an HTML comment starting with `DRAFT NOTES`.
+   Give a post `seoTitle` (≤ 60 characters) when its title is longer, and
+   `seoDescription` (70–160) when its description is; both may only restate
+   checked facts from the post, and they change when those facts change.
 5. **Open a PR.** CI comments a preview link where the draft is visible.
 6. **Run the AI-reader check.** Spawn a fresh subagent whose only source is the preview Markdown (use `sonnet`: `haiku` graded the
    same text 3/4 and 4/4 on different runs),

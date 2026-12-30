@@ -100,7 +100,7 @@ export const home: Record<Locale, HomeCopy> = {
     cvPage: {
       title: "CV",
       description:
-        "Chinh Hoang's one-page CV for AI and backend roles, as a PDF.",
+        "Chinh Hoang's one-page CV for AI and backend roles, to read or download as a PDF file.",
       download: "Download CV (PDF)",
       body: [
         "A one-page CV for AI and backend roles.",
@@ -159,7 +159,7 @@ export const home: Record<Locale, HomeCopy> = {
     cvPage: {
       title: "CV",
       description:
-        "CV một trang của Hoàng Minh Chính cho vị trí AI và backend, file PDF.",
+        "CV một trang của Hoàng Minh Chính cho vị trí AI và backend, xem hoặc tải về bằng file PDF.",
       download: "Tải CV (PDF)",
       body: [
         "CV một trang cho vị trí AI và backend.",

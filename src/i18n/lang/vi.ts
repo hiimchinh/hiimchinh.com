@@ -80,11 +80,17 @@ export default {
     homeDesc:
       "Kỹ sư AI / backend ở Hà Nội, đang tìm việc remote, từng làm việc tại Stringee và Cogover; ghi chép về việc đưa AI agent vào vận hành thật.",
     postsDesc:
-      "Tất cả bài viết của Chính về việc làm phần mềm, xếp từ mới đến cũ.",
-    tagsDesc: "Các chủ đề Chính viết, xếp theo thẻ.",
-    tagDesc: 'Bài viết của Chính có thẻ "{{tag}}".',
-    archivesDesc: "Bài viết của Chính theo năm và tháng.",
-    searchDesc: "Tìm bài viết trên trang của Chính.",
+      "Tất cả bài viết của Chính về việc làm phần mềm và đưa AI agent vào vận hành thật, xếp từ mới đến cũ.",
+    tagsDesc:
+      "Các chủ đề Chính viết, từ AI agent, Claude Code tới Cloudflare và bảo mật, xếp theo thẻ.",
+    tagDesc:
+      'Bài viết của Chính có thẻ "{{tag}}", kèm lệnh và số liệu lấy từ việc mình làm thật.',
+    archivesDesc:
+      "Tất cả bài viết của Chính theo năm và tháng, từ bài đầu tiên năm 2021 tới bài mới nhất.",
+    searchDesc:
+      "Tìm bài viết trên trang của Chính: AI agent, Claude Code, Cloudflare, git và bảo mật.",
+    projectsDesc:
+      "Các phần mềm Chính đã và đang làm, kèm vai trò, thời gian và công nghệ dùng trong từng dự án.",
   },
   projectStatus: {
     active: "Đang làm",

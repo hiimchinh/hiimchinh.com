@@ -50,6 +50,18 @@ collections:
         widget: text
         i18n: true
         hint: One paragraph that states the result.
+      - name: seoTitle
+        label: Title in search results
+        widget: string
+        required: false
+        i18n: true
+        hint: Only when the title is over 60 characters.
+      - name: seoDescription
+        label: Description in search results
+        widget: text
+        required: false
+        i18n: true
+        hint: 70 to 160 characters, when the description is longer.
       - name: pubDatetime
         label: Published
         widget: datetime

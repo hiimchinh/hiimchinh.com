@@ -3,6 +3,11 @@ import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import config from "@/config";
 import { postStandardViolations } from "@/utils/post-standards";
+import {
+  MAX_DESCRIPTION,
+  MAX_TITLE,
+  MIN_DESCRIPTION,
+} from "@/utils/search-snippet";
 
 export const BLOG_PATH = "src/content/posts";
 
@@ -24,6 +29,13 @@ const posts = defineCollection({
         tags: z.array(z.string()).default(["others"]),
         ogImage: image().or(z.string()).optional(),
         description: z.string(),
+        /** Shorter title and description for search results; readers see the full ones. */
+        seoTitle: z.string().max(MAX_TITLE).optional(),
+        seoDescription: z
+          .string()
+          .min(MIN_DESCRIPTION)
+          .max(MAX_DESCRIPTION)
+          .optional(),
         canonicalURL: z.string().optional(),
         hideEditPost: z.boolean().optional(),
         timezone: z.string().optional(),

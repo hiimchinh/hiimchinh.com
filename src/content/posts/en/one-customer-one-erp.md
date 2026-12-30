@@ -5,6 +5,7 @@ pubDatetime: 2026-12-24T15:10:00+07:00
 tags: ["erp", "case-study", "postgres"]
 stance: "Run it, measure it, change it; do not debate it up front."
 audience: "Hiring teams for forward-deployed and customer-facing engineers who want to see one customer project end to end"
+seoDescription: "22 staff at a manufacturing business run orders, stock and delivery in an ERP that did not exist before March 2026. What we built, removed and broke."
 readerCheck:
   date: 2026-12-24
   full: 4
