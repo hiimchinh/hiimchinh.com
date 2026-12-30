@@ -1,8 +1,8 @@
 import type { Locale } from "@/utils/locale-posts";
 
 /**
- * Home page copy. The page is built around receipts: each number carries its
- * source or the command that reproduces it, so a reader can check it.
+ * Home page copy. A number earns its place when a visitor learns something from
+ * it or can open what is behind it.
  */
 export type HomeCopy = {
   status: string;
@@ -20,19 +20,9 @@ export type HomeCopy = {
   less: string;
   more: string;
   pinsTitle: string;
-  receiptsTitle: string;
-  receiptsIntro: string;
-  asOf: string;
-  reproduce: string;
-  receipts: {
-    commits: string;
-    mergedPrs: string;
-    ownerOnly: string;
-    publicOnly: string;
-    publicLink: string;
-    years: string;
-    yearsSource: string;
-  };
+  /** {{total}} counts private repositories too; {{public}} is the linked list. */
+  mergedPrs: string;
+  mergedPrsLink: string;
   workTitle: string;
   findingsTitle: string;
   months: string[];
@@ -70,20 +60,8 @@ export const home: Record<Locale, HomeCopy> = {
     less: "Less",
     more: "More",
     pinsTitle: "Posts shipped this year",
-    receiptsTitle: "Receipts",
-    receiptsIntro: "Open a number to see how to check it yourself.",
-    asOf: "as of",
-    reproduce: "Reproduce",
-    receipts: {
-      commits:
-        "commits in 2026, including private repos, as GitHub counts them",
-      mergedPrs: "pull requests merged in 2026, including private repos",
-      ownerOnly: "Counts private repos, so it needs the owner's login:",
-      publicOnly: "Public repos only, no login needed:",
-      publicLink: "see the query",
-      years: "years at Stringee, 2019 – Nov 2026",
-      yearsSource: "Employment dates on LinkedIn",
-    },
+    mergedPrs: "{{total}} pull requests merged this year.",
+    mergedPrsLink: "See the {{public}} public ones on GitHub",
     workTitle: "Work",
     findingsTitle: "What running AI agents taught me",
     months: [
@@ -130,20 +108,8 @@ export const home: Record<Locale, HomeCopy> = {
     less: "Ít",
     more: "Nhiều",
     pinsTitle: "Bài đã đăng trong năm",
-    receiptsTitle: "Số thật, tự kiểm được",
-    receiptsIntro: "Bấm vào số nào thì xem được cách kiểm số đó.",
-    asOf: "tính đến",
-    reproduce: "Cách kiểm",
-    receipts: {
-      commits: "commit trong 2026, tính cả repo private, theo GitHub đếm",
-      mergedPrs: "pull request đã merge trong 2026, tính cả repo private",
-      ownerOnly:
-        "Lệnh này đếm cả repo private nên phải là tài khoản của mình mới chạy được:",
-      publicOnly: "Chỉ tính repo public thì ai cũng xem được:",
-      publicLink: "xem truy vấn",
-      years: "năm ở Stringee, 2019 – 11/2026",
-      yearsSource: "Thời gian làm việc trên LinkedIn",
-    },
+    mergedPrs: "Năm nay mình merge {{total}} pull request.",
+    mergedPrsLink: "Xem {{public}} pull request public trên GitHub",
     workTitle: "Đã và đang làm",
     findingsTitle: "Cho AI agent làm thật thì học được gì",
     months: [

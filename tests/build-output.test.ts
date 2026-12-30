@@ -317,3 +317,12 @@ test("the home page shows my photo and names it in the Person data", () => {
   const person = jsonLdOf(read("index.html")).find(d => d["@type"] === "Person");
   assert.equal(person.image, `${SITE}/chinh-hoang.jpg`);
 });
+
+test("the home page proves the work with a link a visitor can open, not with commands", () => {
+  for (const path of ["index.html", "vi/index.html"]) {
+    const main = read(path).match(/<main[\s\S]*<\/main>/)![0];
+    assert.doesNotMatch(main, /gh api|id="receipts"/, path);
+    const heatmap = main.match(/<section[^>]*id="heatmap"[\s\S]*?<\/section>/)![0];
+    assert.match(heatmap, /href="https:\/\/github\.com\/search\?q=author%3Ahiimchinh[^"]*type=pullrequests"/, path);
+  }
+});

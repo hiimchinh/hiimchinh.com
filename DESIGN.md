@@ -33,7 +33,9 @@ dark mode, search and accessible defaults. Changed: typography, home page
 - One accent colour for links and headings. No decorative imagery.
 - Every page works with keyboard only and shows a visible focus ring.
 - Home page order: hero, findings, featured project, site tree
-  (narrow screens), projects, contributions, receipts.
+  (narrow screens), projects, contributions.
+- Write for the visitor, not to prove the work: no command to run, no log, no
+  count that repeats another. A number links to a page anyone can open.
 - Site tree (`SiteTree.astro`): everything on the site, grouped and counted. A
   column from 1024px on every page; below that, a block on the home page.
   An empty group is not shown. The contents list of a post sits in the right

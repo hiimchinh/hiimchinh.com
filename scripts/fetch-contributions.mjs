@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Snapshot the home page receipts: the GitHub contribution calendar for the
+// Snapshot the home page activity: the GitHub contribution calendar for the
 // year and the counts shown next to it. Run by hand; the build reads only the
 // committed JSON, so a build never calls GitHub.
 //

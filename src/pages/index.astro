@@ -8,13 +8,12 @@ import Findings from "@/components/home/Findings.astro";
 import SiteTree from "@/components/SiteTree.astro";
 import FeaturedProject from "@/components/home/FeaturedProject.astro";
 import ProjectRow from "@/components/home/ProjectRow.astro";
-import Receipts from "@/components/home/Receipts.astro";
 import { getLocalizedPosts, toLocale } from "@/utils/getLocalizedPosts";
 import { getProjects } from "@/utils/getProjects";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { contributionGrid } from "@/utils/contribution-grid";
 import { CV_PDF, PHOTO, home } from "@/data/home";
-import { contributions, receipts } from "@/data/receipts";
+import { contributions } from "@/data/contributions";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -31,15 +30,6 @@ const formatDate = (date: string) =>
     month: "short",
     timeZone: "UTC",
   });
-const asOf = new Date(contributions.asOf).toLocaleString(intlLocale, {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone,
-  timeZoneName: "shortOffset",
-});
 const localDay = (when: Date) =>
   new Intl.DateTimeFormat("en-CA", { timeZone }).format(when);
 
@@ -129,8 +119,6 @@ const featured = projects.find(project => project.data.cover);
       </section>
 
       <ContributionHeatmap {grid} {copy} {formatDate} {formatNumber} />
-
-      <Receipts items={receipts(copy)} {copy} {asOf} {formatNumber} />
     </div>
   </main>
   <Footer />

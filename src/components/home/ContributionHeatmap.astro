@@ -1,6 +1,7 @@
 ---
 import type { ContributionGrid } from "@/utils/contribution-grid";
 import type { HomeCopy } from "@/data/home";
+import { contributions, mergedPrsUrl } from "@/data/contributions";
 import { tplStr } from "@/i18n";
 import { recentWindow } from "@/utils/contribution-grid";
 
@@ -108,7 +109,22 @@ const titleOf = (cell: { date: string; count: number }) =>
   <p class="text-muted-foreground mt-3 font-mono text-xs sm:hidden">
     {copy.heatmapWindow}
   </p>
-  <p class="text-muted-foreground mt-3 text-sm">{copy.heatmapNote}</p>
+  <p class="mt-4 text-sm">
+    {tplStr(copy.mergedPrs, { total: formatNumber(contributions.mergedPrs) })}{
+      " "
+    }
+    <a
+      href={mergedPrsUrl}
+      class="text-accent underline decoration-dashed underline-offset-4"
+    >
+      {
+        tplStr(copy.mergedPrsLink, {
+          public: formatNumber(contributions.publicMergedPrs),
+        })
+      }
+    </a>
+  </p>
+  <p class="text-muted-foreground mt-1 text-sm">{copy.heatmapNote}</p>
 
   {
     grid.pins.length > 0 && (
