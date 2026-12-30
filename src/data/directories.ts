@@ -20,7 +20,7 @@ export const directories: {
 }[] = [
   {
     slug: "custom-software",
-    url: "https://hclabs.co/viet-phan-mem-theo-yeu-cau/",
+    url: "https://hclabs.co/",
     title: { en: "Custom software", vi: "Phần mềm làm riêng" },
     short: {
       en: "For companies on spreadsheets and Zalo",

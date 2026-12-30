@@ -352,7 +352,7 @@ test("the home page proves the work with a link a visitor can open, not with com
 });
 
 const OWN = {
-  "custom-software": "https://hclabs.co/viet-phan-mem-theo-yeu-cau/",
+  "custom-software": "https://hclabs.co/",
   "website-check": "https://hclabs.co/kiem-tra-website/",
   "helpdesk-export": "https://colliedesk.com/migrate",
   "laravel-model-sync": "https://github.com/hclabsco/laravel-model-sync",
