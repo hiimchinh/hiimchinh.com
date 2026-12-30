@@ -4,6 +4,7 @@ import { ClientRouter } from "astro:transitions";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
 import { getAssetPath, stripLocale } from "@/utils/withBase";
+import SiteTree from "@/components/SiteTree.astro";
 import config from "@/config";
 import { SITE_PREVIEW } from "astro:env/server";
 import "@/styles/global.css";
@@ -154,8 +155,9 @@ const rssURL = new URL("rss.xml", Astro.site);
     <ClientRouter />
   </head>
   <body
-    class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
+    class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col xl:ps-68"
   >
+    <SiteTree variant="side" />
     <slot />
     <script>
       import "@/scripts/theme";

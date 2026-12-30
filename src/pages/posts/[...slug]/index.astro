@@ -22,6 +22,9 @@ import BackToTopButton from "./_components/BackToTopButton.astro";
 import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
 import TableOfContents from "./_components/TableOfContents.astro";
 import { tocEntries } from "@/utils/toc";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getProjects } from "@/utils/getProjects";
+import { splitLocale } from "@/utils/locale-posts";
 import config from "@/config";
 
 export const getStaticPaths = () => getPostStaticPaths("en");
@@ -46,6 +49,10 @@ const {
   ownerDone,
 } = post.data;
 const provenance = provenanceKey({ factCheck, ownerDone });
+
+const project = (await getProjects(locale)).find(({ data }) =>
+  data.posts.includes(splitLocale(post.id).slug)
+);
 
 const { Content, headings } = await render(post);
 const toc = tocEntries(headings);
@@ -160,6 +167,23 @@ const ogImage = ogImageUrl
       isFallback && (
         <p class="border-border text-muted-foreground mt-6 border-s-4 ps-3 text-sm">
           {t.post.onlyInEnglish}
+        </p>
+      )
+    }
+
+    {
+      project && (
+        <p class="mt-4 text-sm">
+          {t.project.about}{" "}
+          <a
+            href={getRelativeLocaleUrl(
+              locale,
+              `projects/${splitLocale(project.id).slug}`
+            )}
+            class="text-accent underline decoration-dashed underline-offset-4"
+          >
+            {project.data.title}
+          </a>
         </p>
       )
     }

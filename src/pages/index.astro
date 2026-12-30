@@ -9,6 +9,8 @@ import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import ContributionHeatmap from "@/components/home/ContributionHeatmap.astro";
+import AgentLog from "@/components/home/AgentLog.astro";
+import SiteTree from "@/components/SiteTree.astro";
 import Receipts from "@/components/home/Receipts.astro";
 import { getLocalizedPosts, toLocale } from "@/utils/getLocalizedPosts";
 import { getProjects } from "@/utils/getProjects";
@@ -112,6 +114,12 @@ const projects = await getProjects(locale);
         <Socials />
       </div>
     </section>
+
+    <AgentLog {formatNumber} />
+
+    <div class="app-layout">
+      <SiteTree variant="inline" />
+    </div>
 
     <ContributionHeatmap {grid} {copy} {formatDate} {formatNumber} />
 

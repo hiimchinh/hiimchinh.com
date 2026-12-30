@@ -1,3 +1,5 @@
+import type { PostKind } from "@/utils/site-tree";
+
 export interface UIStrings {
   nav: {
     home: string;
@@ -8,6 +10,23 @@ export interface UIStrings {
     switchLanguage: string;
     archives: string;
     search: string;
+  };
+  tree: {
+    label: string;
+    kinds: Record<PostKind, string>;
+    faq: string;
+  };
+  project: {
+    status: string;
+    role: string;
+    period: string;
+    website: string;
+    code: string;
+    writing: string;
+    previous: string;
+    next: string;
+    /** On a post, above the link to the project it is about. */
+    about: string;
   };
   post: {
     publishedAt: string;

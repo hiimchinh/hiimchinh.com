@@ -11,6 +11,27 @@ export default {
     projects: "Dự án",
     switchLanguage: "English",
   },
+  tree: {
+    label: "Nội dung trang",
+    kinds: {
+      "field-report": "Chuyện vận hành",
+      eval: "Đo đạc và chi phí",
+      incident: "Sự cố",
+      guide: "Hướng dẫn",
+    },
+    faq: "Hỏi nhanh",
+  },
+  project: {
+    status: "trạng thái",
+    role: "vai trò",
+    period: "thời gian",
+    website: "website",
+    code: "code",
+    writing: "Bài viết liên quan",
+    previous: "Dự án trước",
+    next: "Dự án sau",
+    about: "Dự án:",
+  },
   post: {
     publishedAt: "Đăng lúc",
     updatedAt: "Cập nhật",

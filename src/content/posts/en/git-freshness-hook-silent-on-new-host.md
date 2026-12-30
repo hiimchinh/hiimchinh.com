@@ -1,5 +1,7 @@
 ---
 title: "My agents' git freshness hook did nothing for at least 55 days after I moved them to Linux"
+kind: incident
+navTitle: "A hook silent for 55 days"
 description: "A hook that fetches before my coding agents read git state returned 0 on every call for at least 55 days, because it looked for ~/Work on a Linux server that keeps repos in ~/work. On 9 November 2026, 29 of 47 local default branches were behind origin; after one run of the fixed hook, 19 were."
 pubDatetime: 2026-11-09T15:30:00+07:00
 readerCheck:

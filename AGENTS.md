@@ -25,6 +25,14 @@ another pnpm globally and never commit a lockfile written by another version.
   Without one, `/vi/posts/<slug>/` shows the English post with a notice and a
   canonical link to the English URL.
 - A post written only in Vietnamese lives only in `vi/` and is listed only under `/vi/`.
+- `kind` puts a post in the site tree: `field-report` (default), `eval` (also
+  cost posts), `incident` or `guide`. `navTitle` is its short name there, at
+  most 28 characters.
+- A project's `posts` lists the slugs of the posts about it; the two pages then
+  link to each other. The body of the project file is its page.
+- Quick answers (`/faq/`): `src/data/faq.ts`. Agent log: refresh with
+  `node scripts/agent-log.mjs` on the machine that runs the agents;
+  `src/utils/agent-log.ts` is the allowlist of what may be public.
 - Projects (portfolio): `src/content/projects/en/<slug>.md`, sorted by `order`.
   The Vietnamese card uses the same file name under `src/content/projects/vi/`.
 - About page: `src/content/pages/{en,vi}/about.md`. Home hero: `src/data/home.ts`.

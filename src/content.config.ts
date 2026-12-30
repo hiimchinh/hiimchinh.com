@@ -2,6 +2,7 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import config from "@/config";
+import { POST_KINDS } from "@/utils/site-tree";
 import { postStandardViolations } from "@/utils/post-standards";
 
 export const BLOG_PATH = "src/content/posts";
@@ -19,6 +20,10 @@ const posts = defineCollection({
         pubDatetime: date,
         modDatetime: date.optional().nullable(),
         title: z.string(),
+        /** Group in the site tree (src/utils/site-tree.ts). */
+        kind: z.enum(POST_KINDS).default("field-report"),
+        /** Short name for the site tree; the title is cut when it is missing. */
+        navTitle: z.string().optional(),
         featured: z.boolean().optional(),
         draft: z.boolean().optional(),
         tags: z.array(z.string()).default(["others"]),
@@ -64,6 +69,8 @@ const projects = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
+    /** Short name for the site tree. */
+    navTitle: z.string().optional(),
     summary: z.string(),
     role: z.string(),
     period: z.string(),
@@ -71,6 +78,8 @@ const projects = defineCollection({
     url: z.url().optional(),
     repo: z.url().optional(),
     stack: z.array(z.string()).default([]),
+    /** Slugs of the posts about this project. */
+    posts: z.array(z.string()).default([]),
     order: z.number().int(),
   }),
 });

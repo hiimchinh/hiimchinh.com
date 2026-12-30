@@ -9,3 +9,11 @@ repo: "https://github.com/colliedesk/colliedesk"
 stack: ["Go", "PostgreSQL", "React", "TypeScript", "MCP"]
 order: 1
 ---
+
+## Sản phẩm làm được gì
+
+- Một inbox chung cho email support, form trên web, chat trên website và Zalo OA.
+- AI viết nháp câu trả lời từ các bài hướng dẫn bạn đã đăng; con người bấm gửi từng câu, trừ khi admin bật trả lời tự động.
+- Claude Code, Codex hay Cursor làm việc với inbox qua MCP server, với đúng quyền của người đã kết nối.
+- Import từ Freshdesk và Help Scout, kèm báo cáo đối chiếu những gì đã chuyển.
+- Tự host miễn phí với đủ tính năng, và bạn export được toàn bộ dữ liệu bất cứ lúc nào.

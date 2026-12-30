@@ -1,5 +1,7 @@
 ---
 title: "One customer, one ERP: what we built, removed and broke"
+kind: field-report
+navTitle: "One customer, one ERP"
 description: "22 staff at a manufacturing business now run orders, stock and delivery in an ERP that did not exist before March 2026. A new order takes a median of 52 seconds. Three modules were deleted within a month, one migration caused 50 minutes of downtime, and a database setting with a burst of reloads made the order list take up to 67 seconds."
 pubDatetime: 2026-12-24T15:10:00+07:00
 tags: ["erp", "case-study", "postgres"]

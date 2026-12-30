@@ -8,3 +8,7 @@ url: "https://stringee.com"
 stack: ["React", "Vue", "PHP", "Go", "MySQL"]
 order: 4
 ---
+
+## Phần mình làm
+
+Mình làm full-stack, chủ yếu là web app và API.

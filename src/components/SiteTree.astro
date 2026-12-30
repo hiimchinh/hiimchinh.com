@@ -1,0 +1,162 @@
+---
+// Everything on the site, grouped and counted. `side`: fixed column on wide
+// screens, on every page. `inline`: the same tree on the home page of narrower
+// screens, where there is no room for a column.
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getLocalizedPosts } from "@/utils/getLocalizedPosts";
+import { getProjects } from "@/utils/getProjects";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { splitLocale } from "@/utils/locale-posts";
+import { groupByKind } from "@/utils/site-tree";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+type Props = { variant: "side" | "inline" };
+
+const { variant } = Astro.props;
+const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
+const url = (path: string) => getRelativeLocaleUrl(locale, path);
+
+const projects = await getProjects(locale);
+const groups = [
+  {
+    label: t.nav.projects,
+    items: projects.map(({ id, data }) => ({
+      href: url(`projects/${splitLocale(id).slug}`),
+      label: data.navTitle ?? data.title,
+    })),
+  },
+  ...groupByKind(await getLocalizedPosts(locale)).map(({ kind, posts }) => ({
+    label: t.tree.kinds[kind],
+    items: posts.map(({ id, data, filePath }) => ({
+      href: getPostUrl(id, filePath, locale),
+      label: data.navTitle ?? data.title,
+    })),
+  })),
+];
+const links = [
+  { href: url("faq"), label: t.tree.faq },
+  { href: url("about"), label: t.nav.about },
+];
+
+const trim = (path: string) => path.replace(/\/+$/, "");
+const current = (href: string) =>
+  trim(Astro.url.pathname) === trim(href) ? "page" : undefined;
+const Wrapper = variant === "side" ? "aside" : "section";
+---
+
+<Wrapper
+  id={variant === "side" ? "site-tree" : undefined}
+  data-site-tree
+  aria-label={t.tree.label}
+  class:list={[
+    "tree text-sm",
+    variant === "side"
+      ? "border-border fixed inset-y-0 start-0 hidden w-68 overflow-y-auto border-e px-5 py-7 xl:block"
+      : "border-border mt-10 border-t pt-6 xl:hidden",
+  ]}
+>
+  {
+    variant === "side" && (
+      <a
+        href={url("")}
+        aria-current={current(url(""))}
+        class="mb-6 block text-xl font-semibold"
+      >
+        {config.site.title}
+      </a>
+    )
+  }
+  <nav aria-label={t.tree.label}>
+    {
+      groups.map((group, index) => (
+        <details open={variant === "side" || index === 0}>
+          <summary>
+            <span>{group.label}</span>
+            <span class="count" data-count={group.items.length}>
+              {group.items.length}
+            </span>
+          </summary>
+          <ul>
+            {group.items.map(item => (
+              <li>
+                <a href={item.href} aria-current={current(item.href)}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))
+    }
+    {
+      links.map(link => (
+        <a class="leaf" href={link.href} aria-current={current(link.href)}>
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+</Wrapper>
+
+<style>
+  .tree {
+    --branch: color-mix(
+      in srgb,
+      var(--color-muted-foreground) 35%,
+      transparent
+    );
+  }
+  summary,
+  .leaf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.4rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .count {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--color-muted-foreground);
+  }
+  ul {
+    margin: 0 0 0.6rem 0.2rem;
+    border-inline-start: 1px solid var(--branch);
+  }
+  li a {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    padding: 0.28rem 0 0.28rem 1.1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-muted-foreground);
+  }
+  /* The branch from the group's line to the entry. */
+  li a::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 50%;
+    width: 0.7rem;
+    border-top: 1px solid var(--branch);
+  }
+  a:hover,
+  summary:hover,
+  a[aria-current="page"],
+  li a:hover,
+  li a[aria-current="page"] {
+    color: var(--color-accent);
+  }
+  li a[aria-current="page"] {
+    font-weight: 600;
+  }
+</style>

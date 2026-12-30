@@ -8,3 +8,7 @@ url: "https://stringee.com"
 stack: ["React", "Vue", "PHP", "Go", "MySQL"]
 order: 4
 ---
+
+## What I did
+
+I worked across the stack, mostly on web apps and APIs.

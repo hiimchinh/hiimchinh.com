@@ -8,3 +8,7 @@ url: "https://cogover.com"
 stack: ["React", "TypeScript", "Vite Module Federation", "Next.js"]
 order: 3
 ---
+
+## Phần mình làm
+
+Mình làm web app và phụ trách phân hệ billing và subscription.

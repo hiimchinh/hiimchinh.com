@@ -1,5 +1,7 @@
 ---
 title: "How to check that PHP is really patched for PHP2Shell when the version number does not change"
+kind: guide
+navTitle: "Check the PHP2Shell patch"
 description: "A backported PHP2Shell fix keeps the old PHP version, so php -v proves nothing. Grep the binary for a string only the fix adds, then check that no running PHP process still uses the old, deleted binary."
 pubDatetime: 2026-10-29T06:31:00+07:00
 tags: ["php", "security"]

@@ -1,5 +1,7 @@
 ---
 title: "How to make Claude Code follow a rule: a PreToolUse hook that refused git commit -a 40 times"
+kind: guide
+navTitle: "Hook that blocks git commit -a"
 description: "A 30-line PreToolUse hook refuses git commit -a and names the safe command. From 15 to 26 October 2026 agents tried it 40 times; the hook refused all 40, and 36 times the agent's next command staged named files."
 pubDatetime: 2026-10-28T10:51:00+07:00
 tags: ["claude-code", "ai-agents", "git"]

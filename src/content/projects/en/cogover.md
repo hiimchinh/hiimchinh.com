@@ -8,3 +8,7 @@ url: "https://cogover.com"
 stack: ["React", "TypeScript", "Vite Module Federation", "Next.js"]
 order: 3
 ---
+
+## What I did
+
+I worked on the web app and owned the billing and subscription module.

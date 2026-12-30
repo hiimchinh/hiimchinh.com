@@ -1,0 +1,53 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Footer from "@/components/Footer.astro";
+import { faq } from "@/data/faq";
+import { toLocale } from "@/utils/getLocalizedPosts";
+import config from "@/config";
+
+const locale = toLocale(Astro.currentLocale);
+const { title, description, items } = faq[locale];
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+---
+
+<Layout title={`${title} | ${config.site.title}`} {description}>
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(jsonLd)}
+  />
+  <Header />
+  <Breadcrumb />
+  <main id="main-content" class="app-layout pb-4">
+    <h1 class="text-2xl font-semibold sm:text-3xl">{title}</h1>
+    {
+      items.map(({ question, answer, link }) => (
+        <section class="mt-8">
+          <h2 class="text-lg font-semibold">{question}</h2>
+          <p class="mt-2">{answer}</p>
+          {link && (
+            <a
+              href={getRelativeLocaleUrl(locale, link[0])}
+              class="text-accent mt-2 inline-block underline decoration-dashed underline-offset-4"
+            >
+              {link[1]}
+            </a>
+          )}
+        </section>
+      ))
+    }
+  </main>
+  <Footer />
+</Layout>

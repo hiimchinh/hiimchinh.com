@@ -1,0 +1,47 @@
+{
+  "asOf": "2026-12-30T17:11:32.537Z",
+  "counts": {
+    "review-fail": 72,
+    "guard-unfinished": 18,
+    "review-pass": 44,
+    "guard-wording": 33,
+    "guard-permission": 17,
+    "job-recovered": 21,
+    "job-failed": 19
+  },
+  "events": [
+    {
+      "at": "2026-12-30T17:09:00.000Z",
+      "kind": "review-fail"
+    },
+    {
+      "at": "2026-12-30T17:07:00.000Z",
+      "kind": "guard-unfinished"
+    },
+    {
+      "at": "2026-12-30T17:03:00.000Z",
+      "kind": "review-fail",
+      "pr": 1031
+    },
+    {
+      "at": "2026-12-30T17:03:00.000Z",
+      "kind": "review-pass"
+    },
+    {
+      "at": "2026-12-30T17:02:00.000Z",
+      "kind": "guard-wording"
+    },
+    {
+      "at": "2026-12-30T17:00:00.000Z",
+      "kind": "guard-unfinished"
+    },
+    {
+      "at": "2026-12-30T17:00:00.000Z",
+      "kind": "guard-wording"
+    },
+    {
+      "at": "2026-12-30T16:55:00.000Z",
+      "kind": "guard-unfinished"
+    }
+  ]
+}

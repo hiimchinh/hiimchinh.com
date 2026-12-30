@@ -11,6 +11,27 @@ export default {
     archives: "Archives",
     search: "Search",
   },
+  tree: {
+    label: "Site contents",
+    kinds: {
+      "field-report": "Field reports",
+      eval: "Evals and costs",
+      incident: "Incidents",
+      guide: "Guides",
+    },
+    faq: "Quick answers",
+  },
+  project: {
+    status: "status",
+    role: "role",
+    period: "period",
+    website: "website",
+    code: "code",
+    writing: "Related writing",
+    previous: "Previous project",
+    next: "Next project",
+    about: "Project:",
+  },
   post: {
     publishedAt: "Published at",
     updatedAt: "Updated",

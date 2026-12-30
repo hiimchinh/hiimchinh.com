@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { splitLocale } from "@/utils/locale-posts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -8,8 +10,13 @@ type Props = { project: CollectionEntry<"projects">; compact?: boolean };
 
 const { project, compact = false } = Astro.props;
 const { title, summary, role, period, status, url, repo, stack } = project.data;
-const t = useTranslations(Astro.currentLocale ?? config.site.lang);
-const href = url ?? repo;
+const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
+const href = getRelativeLocaleUrl(
+  locale,
+  `projects/${splitLocale(project.id).slug}`
+);
+const external = url ?? repo;
 ---
 
 <li class="border-border my-6 border-b pb-6 last:border-b-0">
@@ -17,18 +24,12 @@ const href = url ?? repo;
     class="flex flex-col gap-y-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-4"
   >
     <h3 class="text-lg font-semibold">
-      {
-        href ? (
-          <a
-            href={href}
-            class="text-accent decoration-dashed underline-offset-4 hover:underline"
-          >
-            {title}
-          </a>
-        ) : (
-          title
-        )
-      }
+      <a
+        href={href}
+        class="text-accent decoration-dashed underline-offset-4 hover:underline"
+      >
+        {title}
+      </a>
     </h3>
     <span class="text-muted-foreground text-sm">
       {
@@ -44,6 +45,16 @@ const href = url ?? repo;
       <p class="text-muted-foreground mt-2 font-mono text-sm">
         {stack.join(" · ")}
       </p>
+    )
+  }
+  {
+    external && !compact && (
+      <a
+        href={external}
+        class="mt-2 inline-block text-sm underline decoration-dashed underline-offset-4"
+      >
+        {external.replace(/^https?:\/\//, "")}
+      </a>
     )
   }
 </li>

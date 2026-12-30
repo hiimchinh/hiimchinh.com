@@ -234,3 +234,53 @@ test("the site's contact email is chinh@hiimchinh.com everywhere", () => {
     assert.doesNotMatch(html, /mailto:chinh@hclabs\.co|chinhhoang1196@gmail\.com/, path);
   }
 });
+
+const jsonLdOf = (html: string) =>
+  [
+    ...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs),
+  ].map(m => JSON.parse(m[1]));
+
+test("every project has its own page in both languages, listed in the sitemap", () => {
+  for (const slug of ["colliedesk", "manufacturing-erp", "cogover", "stringee"]) {
+    for (const prefix of ["", "vi/"]) {
+      const path = `${prefix}projects/${slug}/`;
+      assert.equal(canonicalOf(read(`${path}index.html`)), `${SITE}/${path}`);
+      assert.ok(sitemapUrls().includes(`${SITE}/${path}`), path);
+    }
+  }
+});
+
+test("the ERP project and its case study link to each other", () => {
+  const main = (path: string) => read(path).match(/<main[\s\S]*<\/main>/)![0];
+  assert.match(main("projects/manufacturing-erp/index.html"), /href="\/posts\/one-customer-one-erp\/?"/);
+  assert.match(main("posts/one-customer-one-erp/index.html"), /href="\/projects\/manufacturing-erp\/?"/);
+});
+
+test("every page carries the site tree with a count that matches its entries", () => {
+  for (const path of ["index.html", "vi/index.html", "about/index.html", "posts/one-customer-one-erp/index.html"]) {
+    const tree = read(path).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)?.[0] ?? "";
+    const groups = [...tree.matchAll(/<details[\s\S]*?<\/details>/g)].map(m => m[0]);
+    assert.ok(groups.length >= 5, `${path}: ${groups.length} groups`);
+    for (const group of groups) {
+      const count = Number(group.match(/data-count="(\d+)"/)?.[1]);
+      assert.equal(count, [...group.matchAll(/<li/g)].length, path);
+    }
+  }
+});
+
+test("the FAQ answers who Chinh is, as text and as FAQPage data", () => {
+  const html = read("faq/index.html");
+  const faq = jsonLdOf(html).find(d => d["@type"] === "FAQPage");
+  assert.equal(faq.mainEntity[0].name, "Who is Chinh Hoang?");
+  assert.match(html, /<h2[^>]*>\s*Who is Chinh Hoang\?/);
+  assert.match(read("vi/faq/index.html"), /Hoàng Minh Chính là ai\?/);
+  assert.match(read("llms.txt"), /https:\/\/hiimchinh\.com\/faq\//);
+});
+
+test("the agent log on the home page shows real entries and when they were read", () => {
+  for (const path of ["index.html", "vi/index.html"]) {
+    const log = read(path).match(/<section[^>]*id="agent-log"[\s\S]*?<\/section>/)?.[0] ?? "";
+    assert.equal([...log.matchAll(/<li/g)].length, 8, path);
+    assert.match(log, /data-as-of="2026-/, path);
+  }
+});
