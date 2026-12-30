@@ -1,6 +1,7 @@
 ---
 title: "Stringee"
 summary: "Communication APIs for voice, video, SMS and chat, and the StringeeX omnichannel contact center. I was a full-stack engineer there from 2019 to November 2026."
+short: "Voice, video, SMS and chat APIs"
 role: "Senior Full-stack Engineer"
 period: "2019 – Nov 2026"
 status: "archived"

@@ -2,7 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
-import Datetime from "./Datetime.astro";
+import config from "@/config";
 
 type Props = {
   variant?: "h2" | "h3";
@@ -10,22 +10,39 @@ type Props = {
 
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 
-const { title, description, ...props } = data;
+const { title, description, pubDatetime, timezone } = data;
+const date = pubDatetime.toLocaleDateString(
+  Astro.currentLocale === "vi" ? "vi-VN" : "en-GB",
+  {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: timezone ?? config.site.timezone,
+  }
+);
 ---
 
-<li class="my-6">
+<li class="border-border border-b">
   <a
     href={getPostUrl(id, filePath, Astro.currentLocale)}
-    class:list={[
-      "text-accent inline-block text-lg font-medium",
-      "decoration-dashed underline-offset-4 hover:underline",
-      "focus-visible:no-underline focus-visible:underline-offset-0",
-    ]}
+    class="group hover:bg-stage grid gap-x-4 gap-y-1 px-1.5 py-4 sm:grid-cols-[7rem_minmax(0,1fr)]"
   >
-    <Heading transition:name={toTransitionName(id)}>
-      {title}
-    </Heading>
+    <time
+      datetime={pubDatetime.toISOString()}
+      class="text-muted-foreground font-mono text-xs leading-6"
+    >
+      {date}
+    </time>
+    <div>
+      <Heading
+        class="group-hover:text-accent font-semibold"
+        transition:name={toTransitionName(id)}
+      >
+        {title}
+      </Heading>
+      <p class="text-muted-foreground mt-1 line-clamp-3 text-sm">
+        {description}
+      </p>
+    </div>
   </a>
-  <Datetime {...props} />
-  <p>{description}</p>
 </li>

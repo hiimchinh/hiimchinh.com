@@ -3,11 +3,13 @@
 // screens, on every page. `inline`: the same tree on the home page of narrower
 // screens, where there is no room for a column.
 import { getRelativeLocaleUrl } from "astro:i18n";
+import Socials from "@/components/Socials.astro";
 import { getLocalizedPosts } from "@/utils/getLocalizedPosts";
 import { getProjects } from "@/utils/getProjects";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { splitLocale } from "@/utils/locale-posts";
 import { groupByKind } from "@/utils/site-tree";
+import { stripLocale } from "@/utils/withBase";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -40,9 +42,13 @@ const links = [
   { href: url("about"), label: t.nav.about },
 ];
 
-const trim = (path: string) => path.replace(/\/+$/, "");
+// Fallback pages under /vi/ render with the English path, so compare without it.
+const bare = (path: string) =>
+  stripLocale(path, "vi").replace(/^\/+|\/+$/g, "");
 const current = (href: string) =>
-  trim(Astro.url.pathname) === trim(href) ? "page" : undefined;
+  bare(Astro.url.pathname) === bare(href) ? "page" : undefined;
+const isOpen = (group: (typeof groups)[number], index: number) =>
+  index === 0 || group.items.some(item => current(item.href));
 const Wrapper = variant === "side" ? "aside" : "section";
 ---
 
@@ -53,8 +59,8 @@ const Wrapper = variant === "side" ? "aside" : "section";
   class:list={[
     "tree text-sm",
     variant === "side"
-      ? "border-border fixed inset-y-0 start-0 hidden w-68 overflow-y-auto border-e px-5 py-7 xl:block"
-      : "border-border mt-10 border-t pt-6 xl:hidden",
+      ? "sticky top-0 hidden h-svh flex-col px-3 pt-4 pb-3 lg:flex"
+      : "border-border mt-10 border-t pt-6 lg:hidden",
   ]}
 >
   {
@@ -62,16 +68,20 @@ const Wrapper = variant === "side" ? "aside" : "section";
       <a
         href={url("")}
         aria-current={current(url(""))}
-        class="mb-6 block text-xl font-semibold"
+        class="mb-3 flex items-center gap-2.5 px-2 font-semibold"
       >
+        <img src="/favicon.svg" alt="" width="26" height="26" />
         {config.site.title}
       </a>
     )
   }
-  <nav aria-label={t.tree.label}>
+  <nav
+    aria-label={t.tree.label}
+    class:list={{ "min-h-0 flex-1 overflow-y-auto": variant === "side" }}
+  >
     {
       groups.map((group, index) => (
-        <details open={variant === "side" || index === 0}>
+        <details open={variant === "side" || isOpen(group, index)}>
           <summary>
             <span>{group.label}</span>
             <span class="count" data-count={group.items.length}>
@@ -98,65 +108,93 @@ const Wrapper = variant === "side" ? "aside" : "section";
       ))
     }
   </nav>
+  {
+    variant === "side" && (
+      <div class="border-border text-muted-foreground -mx-3 border-t px-3 pt-2">
+        <Socials />
+      </div>
+    )
+  }
 </Wrapper>
 
 <style>
-  .tree {
-    --branch: color-mix(
-      in srgb,
-      var(--color-muted-foreground) 35%,
-      transparent
-    );
-  }
   summary,
   .leaf {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding-block: 0.4rem;
-    font-weight: 600;
+    gap: 0.5rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+    font-weight: 500;
     cursor: pointer;
     list-style: none;
   }
   summary::-webkit-details-marker {
     display: none;
   }
-  .count {
+  summary::before,
+  .leaf::before {
+    width: 0.6rem;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 400;
+    font-size: 0.7rem;
+    color: var(--color-muted-foreground);
+    content: "▸";
+  }
+  details[open] > summary::before {
+    content: "▾";
+  }
+  .leaf::before {
+    content: "·";
+  }
+  .count {
+    margin-inline-start: auto;
+    padding: 0 0.4rem;
+    border-radius: 5px;
+    background: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.15rem;
     color: var(--color-muted-foreground);
   }
   ul {
-    margin: 0 0 0.6rem 0.2rem;
-    border-inline-start: 1px solid var(--branch);
+    margin: 0 0 0.35rem 0.85rem;
+  }
+  li {
+    display: flex;
+    align-items: center;
+  }
+  li::before {
+    flex: none;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: color-mix(in srgb, var(--color-muted-foreground) 55%, transparent);
+    content: "├─";
+  }
+  li:last-child::before {
+    content: "└─";
   }
   li a {
-    position: relative;
-    display: block;
+    min-width: 0;
+    flex: 1;
     overflow: hidden;
-    padding: 0.28rem 0 0.28rem 1.1rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
     text-overflow: ellipsis;
     white-space: nowrap;
     color: var(--color-muted-foreground);
   }
-  /* The branch from the group's line to the entry. */
-  li a::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: 0;
-    top: 50%;
-    width: 0.7rem;
-    border-top: 1px solid var(--branch);
-  }
-  a:hover,
-  summary:hover,
-  a[aria-current="page"],
   li a:hover,
-  li a[aria-current="page"] {
-    color: var(--color-accent);
+  summary:hover,
+  .leaf:hover {
+    background: var(--color-muted);
+    color: var(--color-foreground);
   }
-  li a[aria-current="page"] {
-    font-weight: 600;
+  li a[aria-current="page"],
+  .leaf[aria-current="page"] {
+    background: var(--color-muted);
+    color: var(--color-foreground);
+    font-weight: 500;
   }
 </style>

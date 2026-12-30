@@ -22,11 +22,16 @@ export interface UIStrings {
     period: string;
     website: string;
     code: string;
-    writing: string;
     previous: string;
     next: string;
-    /** On a post, above the link to the project it is about. */
-    about: string;
+    simulated: string;
+    open: string;
+  };
+  pins: {
+    title: string;
+    hire: string;
+    hireText: string;
+    latest: string;
   };
   post: {
     publishedAt: string;

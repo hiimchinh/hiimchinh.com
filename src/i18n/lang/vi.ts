@@ -27,10 +27,16 @@ export default {
     period: "thời gian",
     website: "website",
     code: "code",
-    writing: "Bài viết liên quan",
     previous: "Dự án trước",
     next: "Dự án sau",
-    about: "Dự án:",
+    simulated: "Số liệu giả lập",
+    open: "Xem dự án",
+  },
+  pins: {
+    title: "Ghim",
+    hire: "Làm việc cùng mình",
+    hireText: "Mình đang tìm việc remote về AI hoặc backend.",
+    latest: "Bài mới nhất",
   },
   post: {
     publishedAt: "Đăng lúc",

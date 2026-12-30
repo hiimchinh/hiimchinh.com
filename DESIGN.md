@@ -17,6 +17,12 @@ dark mode, search and accessible defaults. Changed: typography, home page
 
 - Text: IBM Plex Sans (400–700, Latin + Vietnamese subsets). Code and OG
   images: Google Sans Code. Be Vietnam Pro is banned.
+- Frame: a white sheet with a hairline border on a warm grey stage, the site
+  tree on the left and a narrow column on the right (pinned cards, or the
+  contents of a post).
+- Lists are hairline rows under a small mono label (`.sec`); buttons are dashed
+  mono (`.btn`). Headings stay ink; the terracotta accent marks one line per
+  view, the heatmap and hover.
 - Colours: `src/styles/theme.css`. Light and dark values must both pass WCAG AA
   for body text and links.
 - Reading width: AstroPaper's `max-w-app`.
@@ -26,10 +32,11 @@ dark mode, search and accessible defaults. Changed: typography, home page
 - Dark mode follows the system on the first visit; the reader's choice is stored.
 - One accent colour for links and headings. No decorative imagery.
 - Every page works with keyboard only and shows a visible focus ring.
-- Home page order: hero, agent log, site tree (narrow screens), contributions,
-  receipts, projects, field reports.
+- Home page order: hero, agent log, featured project, site tree (narrow
+  screens), projects, field reports, contributions, receipts.
 - Site tree (`SiteTree.astro`): everything on the site, grouped and counted. A
-  fixed column from 1280px on every page; below that, a block on the home page.
-  An empty group is not shown. The contents list of a post sits on the right.
+  column from 1024px on every page; below that, a block on the home page.
+  An empty group is not shown. The contents list of a post sits in the right
+  column from 1280px.
 - Agent log: only real entries from `scripts/agent-log.mjs`, with the time they
   were read. Never generate, repeat or animate entries to look live.

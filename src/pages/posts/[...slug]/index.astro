@@ -22,9 +22,6 @@ import BackToTopButton from "./_components/BackToTopButton.astro";
 import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
 import TableOfContents from "./_components/TableOfContents.astro";
 import { tocEntries } from "@/utils/toc";
-import { getRelativeLocaleUrl } from "astro:i18n";
-import { getProjects } from "@/utils/getProjects";
-import { splitLocale } from "@/utils/locale-posts";
 import config from "@/config";
 
 export const getStaticPaths = () => getPostStaticPaths("en");
@@ -49,10 +46,6 @@ const {
   ownerDone,
 } = post.data;
 const provenance = provenanceKey({ factCheck, ownerDone });
-
-const project = (await getProjects(locale)).find(({ data }) =>
-  data.posts.includes(splitLocale(post.id).slug)
-);
 
 const { Content, headings } = await render(post);
 const toc = tocEntries(headings);
@@ -92,6 +85,16 @@ const ogImage = ogImageUrl
   pubDatetime={pubDatetime}
   modDatetime={modDatetime}
 >
+  {
+    toc.length > 0 && (
+      <TableOfContents
+        slot="rail"
+        entries={toc}
+        label={t.post.contents}
+        variant="rail"
+      />
+    )
+  }
   <Header />
 
   <BackButton />
@@ -104,11 +107,9 @@ const ogImage = ogImageUrl
     ]}
     data-pagefind-body
   >
-    <TableOfContents entries={toc} label={t.post.contents} variant="rail" />
-
     <h1
       style={{ viewTransitionName: toTransitionName(post.id) }}
-      class="text-accent inline-block text-2xl font-bold sm:text-3xl"
+      class="inline-block text-2xl font-bold tracking-tight sm:text-3xl"
     >
       {title}
     </h1>
@@ -171,23 +172,6 @@ const ogImage = ogImageUrl
       )
     }
 
-    {
-      project && (
-        <p class="mt-4 text-sm">
-          {t.project.about}{" "}
-          <a
-            href={getRelativeLocaleUrl(
-              locale,
-              `projects/${splitLocale(project.id).slug}`
-            )}
-            class="text-accent underline decoration-dashed underline-offset-4"
-          >
-            {project.data.title}
-          </a>
-        </p>
-      )
-    }
-
     <TableOfContents entries={toc} label={t.post.contents} variant="inline" />
 
     <article
@@ -231,10 +215,10 @@ const ogImage = ogImageUrl
   function createProgressBar() {
     const progressContainer = document.createElement("div");
     progressContainer.className =
-      "progress-container fixed top-0 z-10 h-1 w-full bg-background";
+      "progress-container fixed top-0 z-20 h-0.5 w-full";
 
     const progressBar = document.createElement("div");
-    progressBar.className = "progress-bar h-1 w-0 bg-accent";
+    progressBar.className = "progress-bar h-0.5 w-0 bg-accent";
     progressBar.id = "myBar";
 
     progressContainer.appendChild(progressBar);

@@ -27,10 +27,16 @@ export default {
     period: "period",
     website: "website",
     code: "code",
-    writing: "Related writing",
     previous: "Previous project",
     next: "Next project",
-    about: "Project:",
+    simulated: "Simulated data",
+    open: "See the project",
+  },
+  pins: {
+    title: "Pinned",
+    hire: "Work with me",
+    hireText: "Open to remote roles as an AI or backend engineer.",
+    latest: "Latest report",
   },
   post: {
     publishedAt: "Published at",

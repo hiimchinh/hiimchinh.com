@@ -221,12 +221,6 @@ test("my own work at HC Labs is shown next to Stringee and Cogover, on the home 
   assert.match(read("projects/index.html"), /github\.com\/colliedesk\/colliedesk|colliedesk\.com/);
 });
 
-test("no customer is named anywhere in the built site", () => {
-  for (const path of ["index.html", "projects/index.html", "vi/index.html", "vi/projects/index.html"]) {
-    assert.doesNotMatch(read(path), /Hảo Đạt|Hao Dat|chehaodat/i, path);
-  }
-});
-
 test("the site's contact email is chinh@hiimchinh.com everywhere", () => {
   for (const path of ["index.html", "cv/index.html", "about/index.html", "vi/about/index.html"]) {
     const html = read(path);
@@ -241,7 +235,7 @@ const jsonLdOf = (html: string) =>
   ].map(m => JSON.parse(m[1]));
 
 test("every project has its own page in both languages, listed in the sitemap", () => {
-  for (const slug of ["colliedesk", "manufacturing-erp", "cogover", "stringee"]) {
+  for (const slug of ["colliedesk", "hao-dat-erp", "cogover", "stringee"]) {
     for (const prefix of ["", "vi/"]) {
       const path = `${prefix}projects/${slug}/`;
       assert.equal(canonicalOf(read(`${path}index.html`)), `${SITE}/${path}`);
@@ -250,10 +244,35 @@ test("every project has its own page in both languages, listed in the sitemap", 
   }
 });
 
-test("the ERP project and its case study link to each other", () => {
-  const main = (path: string) => read(path).match(/<main[\s\S]*<\/main>/)![0];
-  assert.match(main("projects/manufacturing-erp/index.html"), /href="\/posts\/one-customer-one-erp\/?"/);
-  assert.match(main("posts/one-customer-one-erp/index.html"), /href="\/projects\/manufacturing-erp\/?"/);
+test("the home page features the Hảo Đạt ERP with a screen marked as simulated", () => {
+  for (const [path, label] of [
+    ["index.html", /Simulated data/],
+    ["vi/index.html", /Số liệu giả lập/],
+  ] as const) {
+    const feature = read(path).match(/<section[^>]*id="featured"[\s\S]*?<\/section>/)?.[0] ?? "";
+    assert.match(feature, /Hảo Đạt/, path);
+    assert.match(feature, /<img[^>]+alt="[^"]+"/, path);
+    assert.match(feature, label, path);
+    assert.match(feature, /projects\/hao-dat-erp/, path);
+  }
+  assert.ok(exists("projects/hao-dat-erp.webp"));
+});
+
+test("the tree marks the open page and the pinned project is never the one on screen", () => {
+  for (const path of ["projects/hao-dat-erp/index.html", "vi/projects/hao-dat-erp/index.html", "vi/faq/index.html"]) {
+    const tree = read(path).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)![0];
+    assert.equal([...tree.matchAll(/aria-current="page"/g)].length, 1, path);
+  }
+  for (const path of ["index.html", "vi/index.html", "projects/hao-dat-erp/index.html", "vi/projects/hao-dat-erp/index.html"]) {
+    const pins = read(path).match(/<aside aria-label="(?:Pinned|Ghim)"[\s\S]*?<\/aside>/)![0];
+    assert.match(pins, /projects\/colliedesk/, path);
+  }
+});
+
+test("the anonymous ERP case study is not tied to Hảo Đạt", () => {
+  assert.doesNotMatch(read("projects/hao-dat-erp/index.html").match(/<main[\s\S]*<\/main>/)![0], /one-customer-one-erp/);
+  const post = read("posts/one-customer-one-erp/index.html").match(/<main[\s\S]*<\/main>/)![0];
+  assert.doesNotMatch(post, /Hảo Đạt|hao-dat/);
 });
 
 test("every page carries the site tree with a count that matches its entries", () => {

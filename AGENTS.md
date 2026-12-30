@@ -28,8 +28,8 @@ another pnpm globally and never commit a lockfile written by another version.
 - `kind` puts a post in the site tree: `field-report` (default), `eval` (also
   cost posts), `incident` or `guide`. `navTitle` is its short name there, at
   most 28 characters.
-- A project's `posts` lists the slugs of the posts about it; the two pages then
-  link to each other. The body of the project file is its page.
+- The body of a project file is its page. `cover` is a screen with simulated
+  data only; the first project with one is featured on the home page.
 - Quick answers (`/faq/`): `src/data/faq.ts`. Agent log: refresh with
   `node scripts/agent-log.mjs` on the machine that runs the agents;
   `src/utils/agent-log.ts` is the allowlist of what may be public.
@@ -225,8 +225,11 @@ Rules for daily drafts:
 
 1. **Work shown here: Stringee, Cogover and HC Labs.** HC Labs is Chinh's own
    company; show Colliedesk and the ERP it runs for a manufacturer (owner
-   decision 3 December 2026, after leaving Stringee). Never name a customer
-   (the ERP card stays unnamed) or another side product (Portside, …).
+   decision 3 December 2026, after leaving Stringee). The Hảo Đạt tea
+   cooperative is the one customer named here (owner, 31 December 2026): use
+   only facts and screens already on hclabs.co, never its money or staff
+   figures, and never tie it to the anonymous post `one-customer-one-erp`.
+   Name no other customer or side product (Portside, …).
    Chinh still owes Stringee confidentiality: describe only what its products
    say publicly and his own role. No internal numbers, internal systems,
    customer projects or unreleased features. `tests/restricted-references.test.ts`

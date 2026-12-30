@@ -1,6 +1,7 @@
 ---
 title: "Cogover"
 summary: "A low-code platform for running a business, where people and AI work together. I worked on its web app and owned the billing and subscription module."
+short: "Low-code platform for running a business"
 role: "Front-end Engineer"
 period: "2024 – Nov 2026"
 status: "archived"

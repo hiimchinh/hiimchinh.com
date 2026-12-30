@@ -27,7 +27,7 @@
 }
 
 @utility app-layout {
-  @apply max-w-app mx-auto w-full px-4;
+  @apply max-w-app mx-auto w-full px-4 lg:px-8;
 }
 
 @utility active-nav {
@@ -69,4 +69,102 @@
 .toc-list .toc-sub a {
   padding-inline-start: 1.375rem;
   font-size: 0.8125rem;
+}
+
+/* Frame: the page is a sheet between the site tree and the right column. */
+.frame {
+  min-height: 100svh;
+}
+.sheet {
+  display: flex;
+  min-width: 0;
+  min-height: 100svh;
+  flex-direction: column;
+  background: var(--color-background);
+}
+.rail {
+  display: none;
+}
+.rail-title {
+  display: flex;
+  height: 3rem;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+@media (min-width: 1024px) {
+  .frame {
+    display: grid;
+    max-width: 100rem;
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    margin-inline: auto;
+  }
+  .sheet {
+    min-height: calc(100svh - 1rem);
+    margin: 0.5rem 0.5rem 0.5rem 0;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.04),
+      0 12px 32px rgb(0 0 0 / 0.04);
+  }
+}
+@media (min-width: 1280px) {
+  .frame {
+    grid-template-columns: 16.5rem minmax(0, 1fr) 18.5rem;
+  }
+  .sheet {
+    margin-inline-end: 0;
+  }
+  .rail {
+    position: sticky;
+    top: 0.5rem;
+    display: block;
+    height: calc(100svh - 1rem);
+    overflow-y: auto;
+    padding-inline: 1rem;
+  }
+}
+
+/* Label row above a list: small mono name, hairline, link on the right. */
+.sec {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-muted-foreground);
+}
+.sec h2 {
+  font-weight: 500;
+}
+.sec a:hover {
+  color: var(--color-foreground);
+}
+.btn {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 1rem;
+  border: 1px dashed var(--color-muted-foreground);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+.btn:hover {
+  border-style: solid;
+  border-color: var(--color-foreground);
+}
+.btn.solid {
+  border: 1px solid var(--color-foreground);
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+.btn.solid:hover {
+  opacity: 0.88;
 }

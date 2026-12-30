@@ -21,7 +21,7 @@ export const faq: Record<Locale, Faq> = {
       {
         question: "What is he building now?",
         answer:
-          "Colliedesk, an open-source help desk for small support teams, and an ERP that a manufacturer runs on every day. HC Labs builds and runs both.",
+          "Colliedesk, an open-source help desk for small support teams, and the ERP that the Hảo Đạt tea cooperative runs on. HC Labs builds and runs both.",
         link: ["projects", "See the projects"],
       },
       {
@@ -56,7 +56,7 @@ export const faq: Record<Locale, Faq> = {
       {
         question: "Chính đang làm gì?",
         answer:
-          "Colliedesk, một help desk open-source cho các team support nhỏ, và một ERP mà một doanh nghiệp sản xuất dùng hằng ngày. Cả hai do HC Labs xây và vận hành.",
+          "Colliedesk, một help desk open-source cho các team support nhỏ, và ERP mà HTX Chè Hảo Đạt đang dùng. Cả hai do HC Labs xây và vận hành.",
         link: ["projects", "Xem các dự án"],
       },
       {

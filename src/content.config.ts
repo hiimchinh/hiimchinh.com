@@ -78,8 +78,11 @@ const projects = defineCollection({
     url: z.url().optional(),
     repo: z.url().optional(),
     stack: z.array(z.string()).default([]),
-    /** Slugs of the posts about this project. */
-    posts: z.array(z.string()).default([]),
+    /** One line for the list on the home page. */
+    short: z.string(),
+    /** A screen with simulated data; the first project with one is featured. */
+    cover: z.object({ src: z.string(), alt: z.string() }).optional(),
+    points: z.array(z.string()).default([]),
     order: z.number().int(),
   }),
 });

@@ -1,0 +1,99 @@
+---
+// Right column of every page except posts, which show their contents there.
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getLocalizedPosts } from "@/utils/getLocalizedPosts";
+import { getProjects } from "@/utils/getProjects";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { splitLocale } from "@/utils/locale-posts";
+import { stripLocale } from "@/utils/withBase";
+import { useTranslations } from "@/i18n";
+import { CV_PDF, home } from "@/data/home";
+import { toLocale } from "@/utils/getLocalizedPosts";
+import config from "@/config";
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
+const copy = home[toLocale(locale)];
+
+// Pin a project the page does not show already: the home page features the first.
+const path = stripLocale(Astro.url.pathname, "vi").replace(/\/+$/, "");
+const slugOf = (entry: { id: string }) => splitLocale(entry.id).slug;
+const [first, second] = await getProjects(locale);
+const project =
+  path === "" || path === `/projects/${slugOf(first)}` ? second : first;
+const [latest] = await getLocalizedPosts(locale);
+const email = config.socials.find(s => s.name === "mail")?.url;
+---
+
+<aside aria-label={t.pins.title}>
+  <p class="rail-title">{t.pins.title}</p>
+  <section class="pin">
+    <h2>{project.data.navTitle ?? project.data.title}</h2>
+    <p>{project.data.short}.</p>
+    <a
+      class="btn"
+      href={getRelativeLocaleUrl(locale, `projects/${slugOf(project)}`)}
+    >
+      {t.project.open}
+    </a>
+  </section>
+  {
+    latest && (
+      <section class="pin">
+        <h2>{t.pins.latest}</h2>
+        <p>
+          <a
+            class="underline decoration-dashed underline-offset-4"
+            href={getPostUrl(latest.id, latest.filePath, locale)}
+          >
+            {latest.data.title}
+          </a>
+        </p>
+      </section>
+    )
+  }
+  <section class="pin">
+    <h2>{t.pins.hire}</h2>
+    <p>{t.pins.hireText}</p>
+    <div class="flex gap-2">
+      <a class="btn" href={CV_PDF}>{copy.cv}</a>
+      {
+        email && (
+          <a class="btn" href={email}>
+            {copy.email}
+          </a>
+        )
+      }
+    </div>
+  </section>
+</aside>
+
+<style>
+  .pin {
+    margin-top: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-background);
+  }
+  .pin h2 {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .pin p {
+    margin: 0.5rem 0 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--color-muted-foreground);
+  }
+  .pin section:last-child p,
+  .pin p:last-child {
+    margin-bottom: 0;
+  }
+  .pin .btn {
+    min-height: 2.25rem;
+    padding-inline: 0.75rem;
+    font-size: 0.75rem;
+  }
+</style>

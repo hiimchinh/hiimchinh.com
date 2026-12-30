@@ -5,10 +5,9 @@ import { splitLocale } from "@/utils/locale-posts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-/** `compact` leaves out the status, for the short list on the home page. */
-type Props = { project: CollectionEntry<"projects">; compact?: boolean };
+type Props = { project: CollectionEntry<"projects"> };
 
-const { project, compact = false } = Astro.props;
+const { project } = Astro.props;
 const { title, summary, role, period, status, url, repo, stack } = project.data;
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
@@ -19,41 +18,28 @@ const href = getRelativeLocaleUrl(
 const external = url ?? repo;
 ---
 
-<li class="border-border my-6 border-b pb-6 last:border-b-0">
+<li class="border-border border-b py-5">
   <div
     class="flex flex-col gap-y-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-4"
   >
-    <h3 class="text-lg font-semibold">
-      <a
-        href={href}
-        class="text-accent decoration-dashed underline-offset-4 hover:underline"
-      >
-        {title}
-      </a>
-    </h3>
-    <span class="text-muted-foreground text-sm">
-      {
-        [role, period, compact ? null : t.projectStatus[status]]
-          .filter(Boolean)
-          .join(" · ")
-      }
+    <h2 class="font-semibold">
+      <a href={href} class="hover:text-accent">{title}</a>
+    </h2>
+    <span class="text-muted-foreground font-mono text-xs">
+      {[period, t.projectStatus[status]].join(" · ")}
     </span>
   </div>
-  <p class="mt-2">{summary}</p>
+  <p class="text-muted-foreground mt-2 text-sm">{summary}</p>
+  <p class="text-muted-foreground mt-3 font-mono text-xs">
+    {[role, ...stack].join(" · ")}
+  </p>
   {
-    stack.length > 0 && (
-      <p class="text-muted-foreground mt-2 font-mono text-sm">
-        {stack.join(" · ")}
-      </p>
-    )
-  }
-  {
-    external && !compact && (
+    external && (
       <a
         href={external}
         class="mt-2 inline-block text-sm underline decoration-dashed underline-offset-4"
       >
-        {external.replace(/^https?:\/\//, "")}
+        {external.replace(/^https?:\/\/|\/$/g, "")}
       </a>
     )
   }

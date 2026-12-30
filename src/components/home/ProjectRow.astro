@@ -1,0 +1,73 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { splitLocale } from "@/utils/locale-posts";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+type Props = { project: CollectionEntry<"projects"> };
+
+const { project } = Astro.props;
+const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
+const { title, navTitle, short, status } = project.data;
+const live = status === "active";
+---
+
+<li class="border-border border-b">
+  <a
+    href={getRelativeLocaleUrl(
+      locale,
+      `projects/${splitLocale(project.id).slug}`
+    )}
+    class="row hover:bg-stage"
+  >
+    <span class:list={["dot", { live }]} aria-hidden="true"></span>
+    <span class="font-mono text-sm font-medium">{navTitle ?? title}</span>
+    <span class="short text-muted-foreground text-sm">{short}</span>
+    <span
+      class:list={[
+        "text-end font-mono text-xs",
+        live ? "text-good" : "text-muted-foreground",
+      ]}
+    >
+      {t.projectStatus[status]}
+    </span>
+  </a>
+</li>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 0.6rem minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.7rem 0.35rem;
+  }
+  .short {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+  @media (min-width: 640px) {
+    .row {
+      grid-template-columns: 0.6rem 10.5rem minmax(0, 1fr) auto;
+    }
+    .short {
+      grid-column: auto;
+      grid-row: auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1.5px solid var(--color-muted-foreground);
+    border-radius: 999px;
+  }
+  .dot.live {
+    border-color: var(--color-good);
+    background: var(--color-good);
+  }
+</style>

@@ -1,16 +1,14 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
-import LinkButton from "@/components/LinkButton.astro";
-import ProjectCard from "@/components/ProjectCard.astro";
 import ContributionHeatmap from "@/components/home/ContributionHeatmap.astro";
 import AgentLog from "@/components/home/AgentLog.astro";
 import SiteTree from "@/components/SiteTree.astro";
+import FeaturedProject from "@/components/home/FeaturedProject.astro";
+import ProjectRow from "@/components/home/ProjectRow.astro";
 import Receipts from "@/components/home/Receipts.astro";
 import { getLocalizedPosts, toLocale } from "@/utils/getLocalizedPosts";
 import { getProjects } from "@/utils/getProjects";
@@ -68,6 +66,7 @@ const personJsonLd = {
   sameAs: config.socials.filter(s => s.name !== "mail").map(s => s.url),
 };
 const projects = await getProjects(locale);
+const featured = projects.find(project => project.data.cover);
 ---
 
 <Layout description={t.meta.homeDesc}>
@@ -84,118 +83,81 @@ const projects = await getProjects(locale);
     data-home-path={homePath}
     class="my-1"
   >
-    <section id="hero" class="app-layout pt-8 pb-2">
-      <p
-        class="status text-muted-foreground mt-4 inline-flex items-center gap-2 font-mono text-sm"
-      >
-        <span class="dot" aria-hidden="true"></span>
-        {copy.status}
-      </p>
-      <h1 class="mt-4 text-4xl font-bold sm:text-5xl">
-        {copy.greeting}
-      </h1>
-      <p class="mt-4 text-xl font-medium sm:text-2xl">{copy.lead}</p>
-      <p class="mt-3">{copy.paragraph}</p>
-      <p class="text-muted-foreground mt-2 font-mono text-sm">
-        {copy.stackLine}
-      </p>
-      <div class="mt-6 flex flex-wrap items-center gap-3">
-        <a href={CV_PDF} class="action primary">
-          {copy.cv}
-          <IconArrowRight class="inline-block rtl:-rotate-180" />
-        </a>
-        {
-          email && (
-            <a href={email} class="action">
-              {copy.email}
-            </a>
-          )
-        }
-        <Socials />
-      </div>
-    </section>
+    <div class="app-layout pt-8 pb-14 lg:pt-10">
+      <section id="hero">
+        <h1 class="text-3xl font-semibold tracking-tight">{copy.greeting}</h1>
+        <p class="text-accent mt-3 font-mono">{copy.lead}</p>
+        <p class="mt-4">{copy.paragraph}</p>
+        <p class="text-muted-foreground mt-1">{copy.stackLine}</p>
+        <div class="mt-6 flex flex-wrap items-center gap-2.5">
+          <a href={CV_PDF} class="btn solid">{copy.cv}</a>
+          {
+            email && (
+              <a href={email} class="btn">
+                {copy.email}
+              </a>
+            )
+          }
+          <span class="status text-good ms-1 inline-flex items-center gap-2">
+            <span class="dot" aria-hidden="true"></span>
+            {copy.status}
+          </span>
+        </div>
+      </section>
 
-    <AgentLog {formatNumber} />
+      <AgentLog {formatNumber} />
 
-    <div class="app-layout">
+      {featured && <FeaturedProject project={featured} />}
+
       <SiteTree variant="inline" />
-    </div>
 
-    <ContributionHeatmap {grid} {copy} {formatDate} {formatNumber} />
+      <section id="projects" class="mt-14">
+        <div class="sec">
+          <h2>{copy.workTitle}</h2>
+          <a href={getRelativeLocaleUrl(locale, "projects")}>
+            {t.pages.projectsTitle} ({projects.length})
+          </a>
+        </div>
+        <ul>
+          {projects.map(project => <ProjectRow {project} />)}
+        </ul>
+      </section>
 
-    <div class="app-layout">
+      <section id="recent-posts" class="mt-14">
+        <div class="sec">
+          <h2>{copy.fieldReports}</h2>
+          <a href={getRelativeLocaleUrl(locale, "posts")}>
+            {t.home.allPosts} ({sortedPosts.length})
+          </a>
+        </div>
+        <ul>
+          {
+            sortedPosts
+              .slice(0, postsConfig.perIndex)
+              .map(data => <Card variant="h3" {...data} />)
+          }
+        </ul>
+      </section>
+
+      <ContributionHeatmap {grid} {copy} {formatDate} {formatNumber} />
+
       <Receipts items={receipts(copy)} {copy} {asOf} {formatNumber} />
-
-      {
-        projects.length > 0 && (
-          <section id="projects" class="border-border border-b pt-10 pb-6">
-            <h2 class="text-2xl font-semibold tracking-wide">
-              {copy.workTitle}
-            </h2>
-            <ul>
-              {projects.slice(0, 4).map(project => (
-                <ProjectCard {project} compact />
-              ))}
-            </ul>
-          </section>
-        )
-      }
-
-      {
-        sortedPosts.length > 0 && (
-          <section id="recent-posts" class="pt-10 pb-6">
-            <h2 class="text-2xl font-semibold tracking-wide">
-              {copy.fieldReports}
-            </h2>
-            <ul>
-              {sortedPosts.slice(0, postsConfig.perIndex).map(data => (
-                <Card variant="h3" {...data} />
-              ))}
-            </ul>
-          </section>
-        )
-      }
-
-      <div class="my-8 text-center">
-        <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
-          {t.home.allPosts}
-          <IconArrowRight class="inline-block rtl:-rotate-180" />
-        </LinkButton>
-      </div>
     </div>
   </main>
   <Footer />
 </Layout>
 
 <style>
+  .status {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
   .dot {
-    width: 0.55rem;
-    height: 0.55rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: none;
     border-radius: 999px;
-    background: #16a34a;
-    box-shadow: 0 0 0 3px color-mix(in srgb, #16a34a 25%, transparent);
-  }
-  .action {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.5rem 0.9rem;
-    border: 2px solid var(--color-foreground);
-    border-radius: 4px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .action:hover {
-    color: var(--color-accent);
-    border-color: var(--color-accent);
-  }
-  .action.primary {
-    background: var(--color-foreground);
-    color: var(--color-background);
-  }
-  .action.primary:hover {
-    background: var(--color-accent);
-    color: var(--color-accent-foreground);
+    background: var(--color-good);
   }
 </style>
 

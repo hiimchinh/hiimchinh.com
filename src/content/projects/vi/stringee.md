@@ -1,6 +1,7 @@
 ---
 title: "Stringee"
 summary: "Communication API cho voice, video, SMS và chat, cùng tổng đài đa kênh StringeeX. Mình là kỹ sư full-stack ở đây từ 2019 đến tháng 11/2026."
+short: "API voice, video, SMS và chat"
 role: "Senior Full-stack Engineer"
 period: "2019 – 11/2026"
 status: "archived"

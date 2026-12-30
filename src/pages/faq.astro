@@ -30,13 +30,13 @@ const jsonLd = {
   />
   <Header />
   <Breadcrumb />
-  <main id="main-content" class="app-layout pb-4">
-    <h1 class="text-2xl font-semibold sm:text-3xl">{title}</h1>
+  <main id="main-content" class="app-layout pb-10 lg:pt-10">
+    <h1 class="text-2xl font-semibold tracking-tight">{title}</h1>
     {
       items.map(({ question, answer, link }) => (
         <section class="mt-8">
           <h2 class="text-lg font-semibold">{question}</h2>
-          <p class="mt-2">{answer}</p>
+          <p class="text-muted-foreground mt-2">{answer}</p>
           {link && (
             <a
               href={getRelativeLocaleUrl(locale, link[0])}

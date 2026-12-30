@@ -13,6 +13,10 @@
       @apply text-foreground mb-3;
     }
 
+    h2 {
+      @apply mt-10 text-xl font-semibold tracking-tight;
+    }
+
     h3 {
       @apply italic;
     }
