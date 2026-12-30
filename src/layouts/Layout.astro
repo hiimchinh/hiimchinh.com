@@ -8,6 +8,7 @@ import Pins from "@/components/Pins.astro";
 import SiteTree from "@/components/SiteTree.astro";
 import config from "@/config";
 import { SITE_PREVIEW } from "astro:env/server";
+import ConsentBanner from "@/components/ConsentBanner.astro";
 import "@/styles/global.css";
 
 type Props = {
@@ -166,6 +167,7 @@ const rssURL = new URL("rss.xml", Astro.site);
         <slot name="rail"><Pins /></slot>
       </div>
     </div>
+    <ConsentBanner />
     <script>
       import "@/scripts/theme";
     </script>

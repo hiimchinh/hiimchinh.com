@@ -247,6 +247,16 @@ Rules for daily drafts:
 5. Behaviour changes are test-first: unit tests in `tests/*.test.ts` for logic,
    `tests/build-output.test.ts` for what the built site must contain.
 
+## Visitor numbers
+
+Google Analytics (`G-GY7RZMGB8Y`) loads only on `hiimchinh.com` and only after
+the visitor says yes in `ConsentBanner.astro`; the footer link "Cookies" reopens
+the question. Previews and local builds never report. Code:
+`src/scripts/analytics.ts`, rules: `src/utils/analytics.ts`. Key event:
+`contact_click` with `cta_channel`. Because many visitors say no or ignore the
+question, these numbers show trends, not totals. Search data: Search Console
+`sc-domain:hiimchinh.com`. Both are connected to OpenSEO (seo.hclabs.co).
+
 ## Deploy
 
 Push to `main` → GitHub Actions runs lint, tests, build, then `wrangler deploy`

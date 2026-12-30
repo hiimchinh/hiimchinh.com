@@ -80,6 +80,14 @@ export interface UIStrings {
   footer: {
     copyright: string;
     allRightsReserved: string;
+    /** Reopens the question about counting visits. */
+    cookies: string;
+  };
+  consent: {
+    label: string;
+    text: string;
+    accept: string;
+    decline: string;
   };
   pages: {
     tagTitle: string;
