@@ -113,11 +113,18 @@ export default {
   meta: {
     homeDesc:
       "Chinh Hoang builds software for companies that still run on spreadsheets and chat, like the Hảo Đạt tea cooperative. Formerly at Stringee and Cogover.",
-    postsDesc: "All posts by Chinh Hoang on building software, newest first.",
-    tagsDesc: "Topics in Chinh Hoang's posts, grouped by tag.",
-    tagDesc: 'Posts by Chinh Hoang tagged "{{tag}}".',
-    archivesDesc: "Chinh Hoang's posts by year and month.",
-    searchDesc: "Search the posts on Chinh Hoang's site.",
+    postsDesc:
+      "All posts by Chinh Hoang on building software and running AI agents in real operations, newest first.",
+    tagsDesc:
+      "Topics in Chinh Hoang's posts, from AI agents and Claude Code to Cloudflare and security, grouped by tag.",
+    tagDesc:
+      'Posts by Chinh Hoang tagged "{{tag}}", with commands and numbers from his own work.',
+    archivesDesc:
+      "Every post by Chinh Hoang by year and month, from the first one in 2021 to the latest.",
+    searchDesc:
+      "Search the posts on Chinh Hoang's site: AI agents, Claude Code, Cloudflare, git and security.",
+    projectsDesc:
+      "Software Chinh Hoang has built or is building, with his role, the period and the stack of each project.",
   },
   projectStatus: {
     active: "Active",

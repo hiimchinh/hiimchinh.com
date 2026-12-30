@@ -22,6 +22,7 @@ import BackToTopButton from "./_components/BackToTopButton.astro";
 import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
 import TableOfContents from "./_components/TableOfContents.astro";
 import { tocEntries } from "@/utils/toc";
+import { searchTitle } from "@/utils/search-snippet";
 import config from "@/config";
 
 export const getStaticPaths = () => getPostStaticPaths("en");
@@ -44,6 +45,8 @@ const {
   hideEditPost,
   factCheck,
   ownerDone,
+  seoTitle,
+  seoDescription,
 } = post.data;
 const provenance = provenanceKey({ factCheck, ownerDone });
 
@@ -77,8 +80,8 @@ const ogImage = ogImageUrl
 ---
 
 <PostLayout
-  title={`${title} | ${config.site.title}`}
-  description={description}
+  title={searchTitle(seoTitle ?? title, config.site.title)}
+  description={seoDescription ?? description}
   ogImage={ogImage}
   canonicalURL={pageCanonicalURL}
   translated={translations.includes("en") && translations.includes("vi")}

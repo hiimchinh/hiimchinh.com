@@ -137,6 +137,9 @@ post moves.
    steps with real commands, and expected output for each check. Facts come
    from the owner or from verified sources; never invent numbers. Notes for the
    owner go in an HTML comment starting with `DRAFT NOTES`.
+   Give a post `seoTitle` (≤ 60 characters) when its title is longer, and
+   `seoDescription` (70–160) when its description is; both may only restate
+   checked facts from the post, and they change when those facts change.
 5. **Open a PR.** CI comments a preview link where the draft is visible.
 6. **Run the AI-reader check.** Spawn a fresh subagent whose only source is the preview Markdown (use `sonnet`: `haiku` graded the
    same text 3/4 and 4/4 on different runs),
@@ -200,8 +203,9 @@ the owner's own words are final. The page says which parts he wrote
    post" steps 1–3 and 6–7 and "Quality gates" 0–4 (the reader check reads the
    draft with the callouts removed), choosing the format the mix is shortest
    of. Owner requirement: short, concise, exact, to the point. One task, at
-   most 600 words, real commands and real output. Leave the opening and the
-   opinion as `[!todo]` slots. Write it to `HC/blog-drafts/<slug>.md` with
+   most 600 words, real commands and real output. Add `seoTitle` and
+   `seoDescription` when needed ("Writing a post", step 4). Leave the opening
+   and the opinion as `[!todo]` slots. Write it to `HC/blog-drafts/<slug>.md` with
    `status: draft`, commit only that path, and push. No pull request.
 5. **Report** in Vietnamese, at most 80 words: the drafts that wait, each
    with its note path `HC/blog-drafts/<slug>.md` in its own fenced code

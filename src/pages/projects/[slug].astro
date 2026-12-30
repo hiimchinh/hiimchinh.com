@@ -9,6 +9,7 @@ import { getProjects } from "@/utils/getProjects";
 import { getProjectItems } from "@/utils/getItems";
 import { splitLocale } from "@/utils/locale-posts";
 import { useTranslations } from "@/i18n";
+import { metaText } from "@/utils/meta-text";
 import config from "@/config";
 
 export async function getStaticPaths() {
@@ -32,7 +33,10 @@ const items = await getProjectItems(locale);
 const item = items.find(i => i.slug === slug)!;
 ---
 
-<Layout title={`${title} | ${config.site.title}`} description={summary}>
+<Layout
+  title={`${title} | ${config.site.title}`}
+  description={metaText(summary)}
+>
   <Header />
   <Breadcrumb />
   <main id="main-content" class="app-layout pb-10 lg:pt-10">

@@ -4,6 +4,8 @@ description: "A 30-line PreToolUse hook refuses git commit -a and names the safe
 pubDatetime: 2026-10-28T10:51:00+07:00
 tags: ["claude-code", "ai-agents", "git"]
 audience: "Developers who use Claude Code or another coding agent every day and keep repeating the same instructions"
+seoTitle: "Make Claude Code follow a rule with a PreToolUse hook"
+seoDescription: "A PreToolUse hook refuses git commit -a and names the safe command. From 15 to 26 October 2026 it refused all 40 tries by my agents."
 readerQuestions:
   - "Why does my agent ignore the rules in CLAUDE.md?"
   - "How do I write a hook that blocks a wrong command, with a working example?"

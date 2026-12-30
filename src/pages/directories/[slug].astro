@@ -8,7 +8,7 @@ import { directories } from "@/data/directories";
 import { getDirectoryItems } from "@/utils/getItems";
 import { toLocale } from "@/utils/getLocalizedPosts";
 import { useTranslations } from "@/i18n";
-import config from "@/config";
+import { metaText } from "@/utils/meta-text";
 
 export function getStaticPaths() {
   return directories.map(({ slug }) => ({ params: { slug } }));
@@ -26,8 +26,8 @@ const item = items.find(i => i.slug === slug)!;
 ---
 
 <Layout
-  title={`${item.name}: ${item.short} | ${config.site.title}`}
-  description={entry.about[locale]}
+  title={`${item.name}: ${item.short}`}
+  description={metaText(entry.about[locale])}
 >
   <Header />
   <Breadcrumb />

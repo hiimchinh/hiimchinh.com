@@ -24,7 +24,7 @@ export const directories: {
     title: { en: "Custom software", vi: "Phần mềm làm riêng" },
     short: {
       en: "For companies on spreadsheets and Zalo",
-      vi: "Cho công ty đang chạy bằng Excel với Zalo",
+      vi: "Cho công ty còn chạy bằng Excel, Zalo",
     },
     type: { en: "Service", vi: "Dịch vụ" },
     about: {
@@ -100,8 +100,8 @@ export const directories: {
     url: "https://github.com/hclabsco/laravel-model-sync",
     title: { en: "Laravel Model Sync", vi: "Laravel Model Sync" },
     short: {
-      en: "Laravel Go models that match the database",
-      vi: "Model Laravel Go luôn khớp với database",
+      en: "Go models that match the database",
+      vi: "Model Go luôn khớp với database",
     },
     type: { en: "Open source", vi: "Open-source" },
     about: {
