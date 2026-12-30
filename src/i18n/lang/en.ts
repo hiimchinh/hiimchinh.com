@@ -38,7 +38,7 @@ export default {
     title: "Pinned",
     project: "Work with me on a project",
     projectText:
-      "Orders in one file, payments in another, and nobody sure who still owes you? Tell me where it hurts. If ready-made software is enough, I will say so.",
+      "Orders in one file, payments in another, and nobody sure who still owes you? Tell me where it hurts.",
     hire: "Hire me",
     hireText: "I also take remote roles as an AI or backend engineer.",
     openList: "Open the list",

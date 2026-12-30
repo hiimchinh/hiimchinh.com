@@ -27,7 +27,7 @@ export const faq: Record<Locale, Faq> = {
       {
         question: "Which projects does he take?",
         answer:
-          "Companies that run on spreadsheets and Zalo and have outgrown them: orders, stock, deliveries, payments and debts. He starts with one small part at a fixed price. If ready-made software is enough, he says so.",
+          "Companies that run on spreadsheets and Zalo and have outgrown them: orders, stock, deliveries, payments and debts. He starts with one small part at a fixed price.",
         link: ["projects/hao-dat-erp", "See the Hảo Đạt project"],
       },
       {
@@ -68,7 +68,7 @@ export const faq: Record<Locale, Faq> = {
       {
         question: "Mình hợp làm với công ty nào?",
         answer:
-          "Công ty đang chạy bằng Excel với Zalo mà theo không kịp nữa: đơn, kho, giao hàng, tiền về, công nợ. Mình làm một phần nhỏ trước, giá chốt sẵn, dùng được rồi mới tính tiếp. Phần mềm bán sẵn mà đủ dùng thì mình khuyên mua luôn.",
+          "Công ty đang chạy bằng Excel với Zalo mà theo không kịp nữa: đơn, kho, giao hàng, tiền về, công nợ. Mình làm một phần nhỏ trước, giá chốt sẵn, dùng được rồi mới tính tiếp.",
         link: ["projects/hao-dat-erp", "Xem dự án Hảo Đạt"],
       },
       {

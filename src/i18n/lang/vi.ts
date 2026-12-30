@@ -38,7 +38,7 @@ export default {
     title: "Ghim",
     project: "Có dự án hợp thì làm cùng mình",
     projectText:
-      "Đơn một file, tiền về một file, khách nào còn nợ thì phải ngồi cộng lại? Kể mình nghe đang vướng chỗ nào. Phần mềm bán sẵn mà đủ dùng thì mình bảo mua luôn.",
+      "Đơn một file, tiền về một file, khách nào còn nợ thì phải ngồi cộng lại? Kể mình nghe đang vướng chỗ nào.",
     hire: "Mình cũng nhận việc",
     hireText:
       "Việc remote mảng AI hoặc backend. Bên bạn cần thì nhắn mình nha.",
