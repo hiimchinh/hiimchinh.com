@@ -9,7 +9,7 @@ Từ 2019 tới tháng 11/2026 mình làm ở [Stringee](https://stringee.com), 
 
 ## Mình viết gì ở đây
 
-Chuyện làm phần mềm thật thôi. Sao mình lại chọn cách này, làm sai chỗ nào, học được gì từ khách với mấy anh em kỹ sư khác. Mình cũng đang tập viết ra cho mọi người xem.
+Chuyện làm phần mềm thật thôi. Sao mình lại chọn cách này, làm sai chỗ nào, học được gì từ khách với các kỹ sư khác. Mình cũng đang tập viết ra cho mọi người xem.
 
 Bài thì phần lớn mình viết tiếng Anh. Bài nào chưa có tiếng Việt thì nó hiện bản tiếng Anh nhé.
 

@@ -125,8 +125,8 @@ export const home: Record<Locale, HomeCopy> = {
     heatmapSummary:
       "{{total}} contribution trên GitHub từ {{from}} đến {{to}}, trong {{active}} ngày. Ngày nhiều nhất: {{busiestDate}}, {{busiestCount}} contribution.",
     heatmapNote:
-      "Đây là đồ mình tự làm, cả open-source lẫn private, không tính việc ở Stringee.",
-    heatmapWindow: "6 tháng gần nhất thôi nhé",
+      "Tính cả dự án open-source với dự án riêng của mình, không tính việc ở Stringee.",
+    heatmapWindow: "6 tháng gần nhất",
     less: "Ít",
     more: "Nhiều",
     pinsTitle: "Bài đã đăng trong năm",

@@ -12,4 +12,4 @@ order: 4
 
 ## Phần mình làm
 
-Cái gì cũng làm một ít, nhưng chủ yếu là web app với API.
+Mình làm full-stack, chủ yếu là web app với API.

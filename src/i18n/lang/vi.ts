@@ -86,7 +86,7 @@ export default {
     tagsDesc: "Tất cả thẻ dùng trong bài viết.",
 
     postsTitle: "Bài viết",
-    postsDesc: "Mình viết được bao nhiêu thì ở đây hết.",
+    postsDesc: "Tất cả bài mình đã viết.",
 
     archivesTitle: "Lưu trữ",
     archivesDesc: "Tất cả bài viết theo thời gian.",
@@ -95,7 +95,7 @@ export default {
     searchDesc: "Tìm bài viết ...",
 
     projectsTitle: "Dự án",
-    projectsDesc: "Mấy thứ mình đã và đang làm.",
+    projectsDesc: "Các dự án mình đã và đang làm.",
   },
   meta: {
     homeDesc:
