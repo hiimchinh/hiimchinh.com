@@ -103,7 +103,7 @@ export const home: Record<Locale, HomeCopy> = {
     contact: "Nhắn Zalo cho mình",
     contactUrl: ZALO,
     how: "Xem cách mình làm",
-    howUrl: "https://hclabs.co/viet-phan-mem-theo-yeu-cau/",
+    howUrl: "https://hclabs.co/#cach-lam",
     greeting: "Chào bạn, mình là Chính.",
     lead: "Công ty còn chạy bằng Excel với Zalo mà bắt đầu rối rồi thì mình làm phần mềm riêng cho.",
     paragraph:
