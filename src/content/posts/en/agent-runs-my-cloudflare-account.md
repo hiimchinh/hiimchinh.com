@@ -8,6 +8,8 @@ readerCheck:
   total: 5
 tags: ["ai-agents", "cloudflare", "opentofu", "security"]
 audience: "Engineers who let a coding agent change their DNS and Cloudflare settings and want guardrails that hold"
+seoTitle: "An AI agent ran my Cloudflare account for five weeks"
+seoDescription: "In five weeks a coding agent ran 184 logged actions on my Cloudflare account. The guardrails, the audit log, and the exposed token I had to replace."
 readerQuestions:
   - "Is it safe to give an AI agent a Cloudflare token with almost full account access?"
   - "What stops the agent from deleting a zone or turning off the proxy?"

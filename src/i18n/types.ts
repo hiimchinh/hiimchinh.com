@@ -78,6 +78,7 @@ export interface UIStrings {
   };
   /** Meta descriptions for listing pages; each must be unique on the site. */
   meta: {
+    projectsDesc: string;
     homeDesc: string;
     postsDesc: string;
     tagsDesc: string;
