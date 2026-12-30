@@ -49,6 +49,13 @@ export default {
   footer: {
     copyright: "Bản quyền",
     allRightsReserved: "Đã đăng ký bản quyền.",
+    cookies: "Cookie",
+  },
+  consent: {
+    label: "Cookie",
+    text: "Cho mình đếm lượt xem nhé? Nếu bạn đồng ý, Google Analytics sẽ lưu một cookie, để mình biết trang nào được đọc nhiều.",
+    accept: "Đồng ý",
+    decline: "Không",
   },
   pages: {
     tagTitle: "Thẻ",

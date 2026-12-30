@@ -234,3 +234,21 @@ test("the site's contact email is chinh@hiimchinh.com everywhere", () => {
     assert.doesNotMatch(html, /mailto:chinh@hclabs\.co|chinhhoang1196@gmail\.com/, path);
   }
 });
+
+test("every page asks before counting visits, in the page language", () => {
+  for (const path of ["index.html", "posts/translate-file-permissions-linux/index.html", "404.html"]) {
+    const html = read(path);
+    assert.match(html, /id="consent-banner"[^>]*hidden/, path);
+    assert.match(html, /Can I count this visit\?/, path);
+    assert.match(html, /data-consent="granted"/, path);
+    assert.match(html, /data-consent="denied"/, path);
+    assert.match(html, /data-consent-open/, path);
+  }
+  assert.match(read("vi/index.html"), /Cho mình đếm lượt xem nhé\?/);
+});
+
+test("no page loads Google Analytics from its HTML", () => {
+  for (const path of ["index.html", "vi/index.html"]) {
+    assert.doesNotMatch(read(path), /<script[^>]*googletagmanager\.com/, path);
+  }
+});

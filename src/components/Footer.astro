@@ -25,6 +25,14 @@ const currentYear = new Date().getFullYear();
       <span>{t.footer.copyright} &#169; {currentYear}</span>
       <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
       <span>{t.footer.allRightsReserved}</span>
+      <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
+      <button
+        type="button"
+        data-consent-open
+        class="hover:text-accent cursor-pointer"
+      >
+        {t.footer.cookies}
+      </button>
     </div>
   </div>
 </footer>
