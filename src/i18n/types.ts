@@ -9,6 +9,38 @@ export interface UIStrings {
     archives: string;
     search: string;
   };
+  tree: {
+    label: string;
+    faq: string;
+    directories: string;
+    directoriesDesc: string;
+    moreDirectories: string;
+    moreProjects: string;
+  };
+  project: {
+    status: string;
+    role: string;
+    period: string;
+    website: string;
+    code: string;
+    previous: string;
+    next: string;
+    type: string;
+    maker: string;
+    live: string;
+    simulated: string;
+    open: string;
+  };
+  pins: {
+    title: string;
+    project: string;
+    projectText: string;
+    hire: string;
+    hireText: string;
+    list: string;
+    listText: string;
+    openList: string;
+  };
   post: {
     publishedAt: string;
     updatedAt: string;

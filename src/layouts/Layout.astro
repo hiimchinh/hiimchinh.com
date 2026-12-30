@@ -4,6 +4,8 @@ import { ClientRouter } from "astro:transitions";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
 import { getAssetPath, stripLocale } from "@/utils/withBase";
+import Pins from "@/components/Pins.astro";
+import SiteTree from "@/components/SiteTree.astro";
 import config from "@/config";
 import { SITE_PREVIEW } from "astro:env/server";
 import ConsentBanner from "@/components/ConsentBanner.astro";
@@ -71,7 +73,6 @@ const rssURL = new URL("rss.xml", Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={getAssetPath("favicon.svg")} />
-    <link rel="icon" href={getAssetPath("favicon.ico")} />
     <link rel="canonical" href={canonicalURL} />
     {robots && <meta name="robots" content={robots} />}
     {
@@ -155,9 +156,17 @@ const rssURL = new URL("rss.xml", Astro.site);
     <ClientRouter />
   </head>
   <body
-    class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
+    class="bg-stage font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground"
   >
-    <slot />
+    <div class="frame">
+      <SiteTree variant="side" />
+      <div class="sheet">
+        <slot />
+      </div>
+      <div class="rail">
+        <slot name="rail"><Pins /></slot>
+      </div>
+    </div>
     <ConsentBanner />
     <script>
       import "@/scripts/theme";

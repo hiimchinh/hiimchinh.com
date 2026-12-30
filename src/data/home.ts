@@ -1,11 +1,15 @@
 import type { Locale } from "@/utils/locale-posts";
 
 /**
- * Home page copy. The page is built around receipts: each number carries its
- * source or the command that reproduces it, so a reader can check it.
+ * Home page copy. A number earns its place when a visitor learns something from
+ * it or can open what is behind it.
  */
 export type HomeCopy = {
-  status: string;
+  /** The first thing to press: Zalo in Vietnamese, email in English. */
+  contact: string;
+  contactUrl: string;
+  how: string;
+  howUrl: string;
   greeting: string;
   lead: string;
   paragraph: string;
@@ -20,21 +24,11 @@ export type HomeCopy = {
   less: string;
   more: string;
   pinsTitle: string;
-  receiptsTitle: string;
-  receiptsIntro: string;
-  asOf: string;
-  reproduce: string;
-  receipts: {
-    commits: string;
-    mergedPrs: string;
-    ownerOnly: string;
-    publicOnly: string;
-    publicLink: string;
-    years: string;
-    yearsSource: string;
-  };
+  /** {{total}} counts private repositories too; {{public}} is the linked list. */
+  mergedPrs: string;
+  mergedPrsLink: string;
   workTitle: string;
-  fieldReports: string;
+  findingsTitle: string;
   months: string[];
   cvPage: {
     title: string;
@@ -44,17 +38,26 @@ export type HomeCopy = {
   };
 };
 
+/** HC Labs on Zalo, the same address as on hclabs.co. */
+const ZALO = "https://zalo.me/486963102711723289";
+
 /** The CV the site hands out. Source and conventions live in the job-search folder. */
 export const CV_PDF = "/Chinh-Hoang-CV-AI-Backend.pdf";
 
+/** The owner's GitHub profile photo. */
+export const PHOTO = "/chinh-hoang.jpg";
+
 export const home: Record<Locale, HomeCopy> = {
   en: {
-    status: "Open to remote roles: AI / backend engineer",
+    contact: "Tell me about it",
+    contactUrl: "mailto:chinh@hiimchinh.com",
+    how: "See what I built for Hảo Đạt",
+    howUrl: "/projects/hao-dat-erp/",
     greeting: "Hi, I'm Chinh.",
-    lead: "I put AI agents into real operations and measure what they do.",
+    lead: "Your company still runs on spreadsheets and chat, and it is getting messy? I build the software that takes over.",
     paragraph:
-      "Seven years at Stringee (2019 – Nov 2026), on communication APIs and the StringeeX contact center.",
-    stackLine: "Go, TypeScript, PostgreSQL · Hanoi, UTC+7",
+      "The Hảo Đạt tea cooperative runs on a system my company, HC Labs, built: orders, stock, deliveries and payments in one place.",
+    stackLine: "Before HC Labs I spent seven years at Stringee. Hanoi, UTC+7.",
     cv: "View CV",
     email: "Email me",
     heatmapTitle: "2026, day by day",
@@ -67,22 +70,10 @@ export const home: Record<Locale, HomeCopy> = {
     less: "Less",
     more: "More",
     pinsTitle: "Posts shipped this year",
-    receiptsTitle: "Receipts",
-    receiptsIntro: "Open a number to see how to check it yourself.",
-    asOf: "as of",
-    reproduce: "Reproduce",
-    receipts: {
-      commits:
-        "commits in 2026, including private repos, as GitHub counts them",
-      mergedPrs: "pull requests merged in 2026, including private repos",
-      ownerOnly: "Counts private repos, so it needs the owner's login:",
-      publicOnly: "Public repos only, no login needed:",
-      publicLink: "see the query",
-      years: "years at Stringee, 2019 – Nov 2026",
-      yearsSource: "Employment dates on LinkedIn",
-    },
+    mergedPrs: "{{total}} pull requests merged this year.",
+    mergedPrsLink: "See the {{public}} public ones on GitHub",
     workTitle: "Work",
-    fieldReports: "Field reports",
+    findingsTitle: "What running AI agents taught me",
     months: [
       "Jan",
       "Feb",
@@ -109,12 +100,15 @@ export const home: Record<Locale, HomeCopy> = {
     },
   },
   vi: {
-    status: "Đang tìm việc remote: AI / backend engineer",
+    contact: "Nhắn Zalo cho mình",
+    contactUrl: ZALO,
+    how: "Xem cách mình làm",
+    howUrl: "https://hclabs.co/#cach-lam",
     greeting: "Chào bạn, mình là Chính.",
-    lead: "Mình đưa AI agent vào vận hành thật và đo xem chúng làm được gì.",
+    lead: "Công ty còn chạy bằng Excel với Zalo mà bắt đầu rối rồi thì mình làm phần mềm riêng cho.",
     paragraph:
-      "Bảy năm ở Stringee (2019 – 11/2026), làm communication API và tổng đài StringeeX.",
-    stackLine: "Go, TypeScript, PostgreSQL · Hà Nội, UTC+7",
+      "HTX Chè Hảo Đạt đang chạy trên hệ thống HC Labs, công ty của mình, làm: đơn, kho, giao hàng với tiền về nằm chung một chỗ.",
+    stackLine: "Trước đó mình làm ở Stringee 7 năm. Hiện ở Hà Nội.",
     cv: "Xem CV",
     email: "Gửi email",
     heatmapTitle: "2026, từng ngày",
@@ -122,26 +116,15 @@ export const home: Record<Locale, HomeCopy> = {
     heatmapSummary:
       "{{total}} contribution trên GitHub từ {{from}} đến {{to}}, trong {{active}} ngày. Ngày nhiều nhất: {{busiestDate}}, {{busiestCount}} contribution.",
     heatmapNote:
-      "Hoạt động này đến từ các dự án open-source và private của riêng mình, không phải công việc ở Stringee.",
-    heatmapWindow: "Đang hiển thị 6 tháng gần nhất",
+      "Tính cả dự án open-source với dự án riêng của mình, không tính việc ở Stringee.",
+    heatmapWindow: "6 tháng gần nhất",
     less: "Ít",
     more: "Nhiều",
     pinsTitle: "Bài đã đăng trong năm",
-    receiptsTitle: "Số liệu có nguồn",
-    receiptsIntro: "Mở một con số để xem cách tự kiểm lại.",
-    asOf: "tính đến",
-    reproduce: "Cách kiểm",
-    receipts: {
-      commits: "commit trong 2026, gồm cả repo private, theo cách GitHub đếm",
-      mergedPrs: "pull request đã merge trong 2026, gồm cả repo private",
-      ownerOnly: "Lệnh này đếm cả repo private nên cần đăng nhập của chủ site:",
-      publicOnly: "Chỉ repo public, không cần đăng nhập:",
-      publicLink: "xem truy vấn",
-      years: "năm ở Stringee, 2019 – 11/2026",
-      yearsSource: "Thời gian làm việc trên LinkedIn",
-    },
-    workTitle: "Công việc",
-    fieldReports: "Ghi chép từ công việc thật",
+    mergedPrs: "Năm nay mình merge {{total}} pull request.",
+    mergedPrsLink: "Xem {{public}} pull request public trên GitHub",
+    workTitle: "Đã và đang làm",
+    findingsTitle: "Cho AI agent làm thật thì học được gì",
     months: [
       "Th1",
       "Th2",
@@ -163,7 +146,7 @@ export const home: Record<Locale, HomeCopy> = {
       download: "Tải CV (PDF)",
       body: [
         "CV một trang cho vị trí AI và backend.",
-        "Bạn muốn bản viết riêng cho vị trí của bạn? Gửi email cho mình tên vị trí hoặc link tin tuyển dụng. Quá trình làm việc của mình cũng có trên LinkedIn.",
+        "Cần bản viết riêng cho vị trí bên bạn thì cứ email cho mình tên vị trí hoặc link tuyển dụng nhé. Quá trình làm việc thì trên LinkedIn cũng có.",
       ],
     },
   },

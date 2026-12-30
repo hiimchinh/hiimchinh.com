@@ -88,6 +88,16 @@ const ogImage = ogImageUrl
   pubDatetime={pubDatetime}
   modDatetime={modDatetime}
 >
+  {
+    toc.length > 0 && (
+      <TableOfContents
+        slot="rail"
+        entries={toc}
+        label={t.post.contents}
+        variant="rail"
+      />
+    )
+  }
   <Header />
 
   <BackButton />
@@ -100,11 +110,9 @@ const ogImage = ogImageUrl
     ]}
     data-pagefind-body
   >
-    <TableOfContents entries={toc} label={t.post.contents} variant="rail" />
-
     <h1
       style={{ viewTransitionName: toTransitionName(post.id) }}
-      class="text-accent inline-block text-2xl font-bold sm:text-3xl"
+      class="inline-block text-2xl font-bold tracking-tight sm:text-3xl"
     >
       {title}
     </h1>
@@ -210,10 +218,10 @@ const ogImage = ogImageUrl
   function createProgressBar() {
     const progressContainer = document.createElement("div");
     progressContainer.className =
-      "progress-container fixed top-0 z-10 h-1 w-full bg-background";
+      "progress-container fixed top-0 z-20 h-0.5 w-full";
 
     const progressBar = document.createElement("div");
-    progressBar.className = "progress-bar h-1 w-0 bg-accent";
+    progressBar.className = "progress-bar h-0.5 w-0 bg-accent";
     progressBar.id = "myBar";
 
     progressContainer.appendChild(progressBar);

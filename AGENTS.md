@@ -25,6 +25,14 @@ another pnpm globally and never commit a lockfile written by another version.
   Without one, `/vi/posts/<slug>/` shows the English post with a notice and a
   canonical link to the English URL.
 - A post written only in Vietnamese lives only in `vi/` and is listed only under `/vi/`.
+- The body of a project file is its page. `cover` is a screen with simulated
+  data only; the first project with one is featured on the home page.
+- Directories (`src/data/directories.ts`): our own public tools (owner, 31 December
+  2026: they are there to send people and links to us). Each has its page at
+  `/directories/<slug>/` with one plain link out. The OCOP score, Thuế Hộ
+  and software prices belong to hclabs.co, not here. Marks in front of a name: `src/data/logos.ts`.
+- Quick answers (`/faq/`): `src/data/faq.ts`. Findings on the
+  home page: `src/data/findings.ts`; each number must appear in its post.
 - Projects (portfolio): `src/content/projects/en/<slug>.md`, sorted by `order`.
   The Vietnamese card uses the same file name under `src/content/projects/vi/`.
 - About page: `src/content/pages/{en,vi}/about.md`. Home hero: `src/data/home.ts`.
@@ -221,8 +229,13 @@ Rules for daily drafts:
 
 1. **Work shown here: Stringee, Cogover and HC Labs.** HC Labs is Chinh's own
    company; show Colliedesk and the ERP it runs for a manufacturer (owner
-   decision 3 December 2026, after leaving Stringee). Never name a customer
-   (the ERP card stays unnamed) or another side product (Portside, …).
+   decision 3 December 2026, after leaving Stringee). The Hảo Đạt tea
+   cooperative is the one customer named here (owner, 31 December 2026): use
+   only facts and screens already on hclabs.co, never its money or staff
+   figures. A post never names a customer, and because the site names this one,
+   a post gives no internal figure of it either: `one-customer-one-erp` went
+   back to draft for that reason (owner, 31 December 2026).
+   Name no other customer or side product (Portside, …).
    Chinh still owes Stringee confidentiality: describe only what its products
    say publicly and his own role. No internal numbers, internal systems,
    customer projects or unreleased features. `tests/restricted-references.test.ts`

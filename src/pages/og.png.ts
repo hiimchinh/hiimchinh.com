@@ -5,7 +5,7 @@ import { fontData, experimental_getFontFileURL } from "astro:assets";
 import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
 import config from "@/config";
 import { contributionGrid } from "@/utils/contribution-grid";
-import { contributions } from "@/data/receipts";
+import { contributions } from "@/data/contributions";
 
 export const GET: APIRoute = async context => {
   const fonts = fontData["--font-google-sans-code"];

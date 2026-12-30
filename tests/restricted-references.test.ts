@@ -3,10 +3,12 @@ import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
 // The site shows Chinh's work at Stringee, Cogover and his own company HC Labs
-// (Colliedesk and an unnamed ERP). It must not name any customer, nor side
-// products the owner has not chosen to show.
+// (Colliedesk and the ERP for the Hảo Đạt tea cooperative, which the owner chose
+// to name on 31 December 2026; hclabs.co names it too). It must not name any
+// other customer, nor side products the owner has not chosen to show.
 const NAMED =
-  /\b(Portside|1Mạch|1Mach|Rinh|VIB|TPBank|HDBank|Hanwha Life|PTI|Be Finance|Hảo Đạt|Hao Dat|chehaodat)\b/i;
+  /\b(Portside|1Mạch|1Mach|Rinh|VIB|TPBank|HDBank|Hanwha Life|PTI|Be Finance|chehaodat)\b/i;
+const HAO_DAT = /Hảo Đạt|Hao Dat/i;
 
 async function collectFiles(dir: URL): Promise<URL[]> {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -36,4 +38,13 @@ async function offendersFor(pattern: RegExp) {
 
 test("public copy does not name own companies, side products or customers", async () => {
   assert.deepEqual(await offendersFor(NAMED), []);
+});
+
+test("a customer is named as a project, never in a post", async () => {
+  const files = await offendersFor(HAO_DAT);
+  assert.ok(files.some(file => file.endsWith("projects/en/hao-dat-erp.md")));
+  assert.deepEqual(
+    files.filter(file => file.includes("content/posts/")),
+    []
+  );
 });

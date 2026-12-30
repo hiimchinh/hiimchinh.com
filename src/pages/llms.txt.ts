@@ -1,7 +1,9 @@
 import type { APIRoute } from "astro";
 import config from "@/config";
+import { directories } from "@/data/directories";
 import { getLocalizedPosts } from "@/utils/getLocalizedPosts";
 import { getProjects } from "@/utils/getProjects";
+import { splitLocale } from "@/utils/locale-posts";
 import { postMarkdownUrl } from "@/utils/agentText";
 
 // llmstxt.org format: a short index of the site for language models.
@@ -27,12 +29,17 @@ export const GET: APIRoute = async () => {
     "",
     ...projects.map(
       p =>
-        `- [${p.data.title}](${p.data.url ?? new URL("projects/", site).href}): ${p.data.summary}`
+        `- [${p.data.title}](${new URL(`projects/${splitLocale(p.id).slug}/`, site).href}): ${p.data.summary}`
     ),
+    "",
+    "## Directories",
+    "",
+    ...directories.map(d => `- [${d.title.en}](${d.url}): ${d.short.en}`),
     "",
     "## Optional",
     "",
     `- [About](${new URL("about/", site).href}): who I am and how to reach me`,
+    `- [Quick answers](${new URL("faq/", site).href}): who Chinh Hoang is and what he does`,
     `- [Full text of every post](${new URL("llms-full.txt", site).href})`,
     `- [RSS](${new URL("rss.xml", site).href})`,
     "",

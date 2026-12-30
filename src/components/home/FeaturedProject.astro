@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { splitLocale } from "@/utils/locale-posts";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+type Props = { project: CollectionEntry<"projects"> };
+
+const { project } = Astro.props;
+const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
+const { title, summary, period, cover, points } = project.data;
+const href = getRelativeLocaleUrl(
+  locale,
+  `projects/${splitLocale(project.id).slug}`
+);
+---
+
+<section id="featured" class="mt-14" aria-labelledby="featured-title">
+  {
+    cover && (
+      <a href={href} class="shot" tabindex="-1">
+        <img src={cover.src} alt={cover.alt} width="1440" height="900" />
+        <span class="tag">{t.project.simulated}</span>
+      </a>
+    )
+  }
+  <div class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4">
+    <h2 id="featured-title" class="text-xl font-semibold tracking-tight">
+      <a href={href} class="hover:text-accent">{title}</a>
+    </h2>
+    <p class="text-good font-mono text-xs">{period}</p>
+  </div>
+  <p class="text-muted-foreground mt-2">{summary}</p>
+  <ul class="mt-4 space-y-1.5">
+    {points.map(point => <li>{point}</li>)}
+  </ul>
+  <a href={href} class="btn mt-5">{t.project.open}</a>
+</section>
+
+<style>
+  .shot {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.08);
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .tag {
+    position: absolute;
+    inset-inline-end: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 5px;
+    background: rgb(29 28 26 / 0.85);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+  }
+  li {
+    padding-inline-start: 0.85rem;
+    border-inline-start: 2px solid var(--color-foreground);
+  }
+</style>

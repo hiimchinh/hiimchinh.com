@@ -11,6 +11,40 @@ export default {
     archives: "Archives",
     search: "Search",
   },
+  tree: {
+    label: "Site contents",
+    faq: "Quick answers",
+    directories: "Directories",
+    directoriesDesc:
+      "Small tools for one job each, made by HC Labs and me. Most are free. Open one to see what it does.",
+    moreDirectories: "More tools",
+    moreProjects: "More projects",
+  },
+  project: {
+    status: "status",
+    role: "role",
+    period: "period",
+    website: "website",
+    code: "code",
+    previous: "Previous",
+    next: "Next",
+    type: "type",
+    maker: "maker",
+    live: "live",
+    simulated: "Simulated data",
+    open: "See the project",
+  },
+  pins: {
+    title: "Pinned",
+    project: "Work with me on a project",
+    projectText:
+      "Orders in one file, payments in another, and nobody sure who still owes you? Tell me where it hurts.",
+    hire: "Hire me",
+    hireText: "I also take remote roles as an AI or backend engineer.",
+    list: "Software we made",
+    listText: "Some of it is free, open it and use it.",
+    openList: "Open the list",
+  },
   post: {
     publishedAt: "Published at",
     updatedAt: "Updated",
@@ -78,7 +112,7 @@ export default {
   },
   meta: {
     homeDesc:
-      "AI / backend engineer in Hanoi, open to remote roles. Formerly at Stringee and Cogover; field reports on putting AI agents into operations.",
+      "Chinh Hoang builds software for companies that still run on spreadsheets and chat, like the Hảo Đạt tea cooperative. Formerly at Stringee and Cogover.",
     postsDesc:
       "All posts by Chinh Hoang on building software and running AI agents in real operations, newest first.",
     tagsDesc:

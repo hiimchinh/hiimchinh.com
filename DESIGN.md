@@ -17,6 +17,12 @@ dark mode, search and accessible defaults. Changed: typography, home page
 
 - Text: IBM Plex Sans (400–700, Latin + Vietnamese subsets). Code and OG
   images: Google Sans Code. Be Vietnam Pro is banned.
+- Frame: a white sheet with a hairline border on a warm grey stage, the site
+  tree on the left and a narrow column on the right (pinned cards, or the
+  contents of a post).
+- Lists are hairline rows under a small mono label (`.sec`); buttons are dashed
+  mono (`.btn`). Headings stay ink; the terracotta accent marks one line per
+  view, the heatmap and hover.
 - Colours: `src/styles/theme.css`. Light and dark values must both pass WCAG AA
   for body text and links.
 - Reading width: AstroPaper's `max-w-app`.
@@ -26,4 +32,19 @@ dark mode, search and accessible defaults. Changed: typography, home page
 - Dark mode follows the system on the first visit; the reader's choice is stored.
 - One accent colour for links and headings. No decorative imagery.
 - Every page works with keyboard only and shows a visible focus ring.
-- Home page order: hero, projects (up to three), recent posts.
+- The first screen speaks to the owner of a company that runs on spreadsheets and
+  Zalo (owner, 31 December 2026); Hảo Đạt is the proof. Jobs stay as the second
+  pinned card.
+- Home page order: hero, featured project, pinned cards (narrow screens),
+  findings, site tree (narrow screens), projects, contributions.
+- Write for the visitor, not to prove the work: no command to run, no log, no
+  count that repeats another. A number links to a page anyone can open.
+- Site tree (`SiteTree.astro`): projects, directories, posts, each with a count. It
+  links only to pages of this site; the way out is the button on the item's page.
+  The arrow folds a group, its name opens the list. Only the first group and the
+  one being read are open. A column from 1024px, a block on the home page below.
+- A list row (`ItemRow.astro`) is one line: state, logo, name, what it is, where it
+  lives. An item page (`ItemPage.astro`): logo, one line, the button out, facts,
+  text, neighbours, the rest of the list.
+- Findings: one number, what happened, and the post behind it. No activity feed:
+  the owner found that a log without content tells a reader nothing.

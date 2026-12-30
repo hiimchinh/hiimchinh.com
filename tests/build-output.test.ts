@@ -221,17 +221,201 @@ test("my own work at HC Labs is shown next to Stringee and Cogover, on the home 
   assert.match(read("projects/index.html"), /github\.com\/colliedesk\/colliedesk|colliedesk\.com/);
 });
 
-test("no customer is named anywhere in the built site", () => {
-  for (const path of ["index.html", "projects/index.html", "vi/index.html", "vi/projects/index.html"]) {
-    assert.doesNotMatch(read(path), /Hảo Đạt|Hao Dat|chehaodat/i, path);
-  }
-});
-
 test("the site's contact email is chinh@hiimchinh.com everywhere", () => {
   for (const path of ["index.html", "cv/index.html", "about/index.html", "vi/about/index.html"]) {
     const html = read(path);
     assert.match(html, /mailto:chinh@hiimchinh\.com/, path);
     assert.doesNotMatch(html, /mailto:chinh@hclabs\.co|chinhhoang1196@gmail\.com/, path);
+  }
+});
+
+const jsonLdOf = (html: string) =>
+  [
+    ...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs),
+  ].map(m => JSON.parse(m[1]));
+
+test("every project has its own page in both languages, listed in the sitemap", () => {
+  for (const slug of ["colliedesk", "hao-dat-erp", "cogover", "stringee"]) {
+    for (const prefix of ["", "vi/"]) {
+      const path = `${prefix}projects/${slug}/`;
+      assert.equal(canonicalOf(read(`${path}index.html`)), `${SITE}/${path}`);
+      assert.ok(sitemapUrls().includes(`${SITE}/${path}`), path);
+    }
+  }
+});
+
+test("the home page features the Hảo Đạt ERP with a screen marked as simulated", () => {
+  for (const [path, label] of [
+    ["index.html", /Simulated data/],
+    ["vi/index.html", /Số liệu giả lập/],
+  ] as const) {
+    const feature = read(path).match(/<section[^>]*id="featured"[\s\S]*?<\/section>/)?.[0] ?? "";
+    assert.match(feature, /Hảo Đạt/, path);
+    assert.match(feature, /<img[^>]+alt="[^"]+"/, path);
+    assert.match(feature, label, path);
+    assert.match(feature, /projects\/hao-dat-erp/, path);
+  }
+  assert.ok(exists("projects/hao-dat-erp.webp"));
+});
+
+test("the tree marks the open page", () => {
+  for (const path of ["projects/hao-dat-erp/index.html", "vi/projects/hao-dat-erp/index.html", "vi/faq/index.html", "vi/directories/custom-software/index.html"]) {
+    const tree = read(path).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)![0];
+    assert.equal([...tree.matchAll(/aria-current="page"/g)].length, 1, path);
+  }
+});
+
+test("the first screen speaks to a company that runs on Excel and Zalo, with Hảo Đạt as the proof", () => {
+  const hero = read("vi/index.html").match(/<section[^>]*id="hero"[\s\S]*?<\/section>/)![0];
+  assert.match(hero, /Excel với Zalo/);
+  assert.match(hero, /Hảo Đạt/);
+  assert.match(hero, /href="https:\/\/zalo\.me\/486963102711723289"/);
+  const main = read("vi/index.html").match(/<main[\s\S]*<\/main>/)![0];
+  assert.ok(main.indexOf('id="featured"') < main.indexOf('id="findings"'));
+});
+
+test("pinned: one card for projects, one for jobs, each with an icon", () => {
+  for (const path of ["index.html", "vi/index.html", "vi/projects/hao-dat-erp/index.html"]) {
+    const pins = read(path).match(/<aside aria-label="(?:Pinned|Ghim)"[\s\S]*?<\/aside>/)![0];
+    const cards = [...pins.matchAll(/<section[\s\S]*?<\/section>/g)].map(m => m[0]);
+    assert.equal(cards.length, 3, path);
+    for (const card of cards) assert.match(card, /<svg/, path);
+    assert.match(cards[1], /Chinh-Hoang-CV-AI-Backend\.pdf/, path);
+  }
+});
+
+test("no post names a customer", () => {
+  for (const url of sitemapUrls().filter(url => /\/posts\/./.test(url))) {
+    const post = read(`${new URL(url).pathname.slice(1)}index.html`).match(/<main[\s\S]*<\/main>/)![0];
+    assert.doesNotMatch(post, /Hảo Đạt|hao-dat/, url);
+  }
+});
+
+test("the post with a customer's internal figures is off the site, and its address leads to the posts", () => {
+  const slug = "one-customer-one-erp";
+  assert.ok(!exists(`posts/${slug}/index.html`) && !exists(`vi/posts/${slug}/index.html`) && !exists(`posts/${slug}.md`));
+  for (const path of ["index.html", "vi/index.html", "posts/index.html", "rss.xml", "llms.txt", "llms-full.txt", "sitemap-0.xml"]) {
+    assert.doesNotMatch(read(path), new RegExp(slug), path);
+  }
+  assert.match(read("_redirects"), new RegExp(`^/posts/${slug}/ /posts/ 302$`, "m"));
+});
+
+test("every page carries the site tree with a count that matches its entries", () => {
+  for (const path of ["index.html", "vi/index.html", "about/index.html", "posts/claude-code-prompt-cache-ttl-cost/index.html"]) {
+    const tree = read(path).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)?.[0] ?? "";
+    const groups = [...tree.matchAll(/<details[\s\S]*?<\/details>/g)].map(m => m[0]);
+    assert.equal(groups.length, 3, path);
+    for (const group of groups) {
+      const count = Number(group.match(/data-count="(\d+)"/)?.[1]);
+      assert.equal(count, [...group.matchAll(/<li/g)].length, path);
+    }
+  }
+});
+
+test("the FAQ answers who Chinh is, as text and as FAQPage data", () => {
+  const html = read("faq/index.html");
+  const faq = jsonLdOf(html).find(d => d["@type"] === "FAQPage");
+  assert.equal(faq.mainEntity[0].name, "Who is Chinh Hoang?");
+  assert.match(html, /<h2[^>]*>\s*Who is Chinh Hoang\?/);
+  assert.match(read("vi/faq/index.html"), /Hoàng Minh Chính là ai\?/);
+  assert.match(read("llms.txt"), /https:\/\/hiimchinh\.com\/faq\//);
+});
+
+test("each finding on the home page opens a post that contains its number", () => {
+  for (const path of ["index.html", "vi/index.html"]) {
+    const block = read(path).match(/<section[^>]*id="findings"[\s\S]*?<\/section>/)?.[0] ?? "";
+    const rows = [...block.matchAll(/<li[\s\S]*?href="\/(?:vi\/)?posts\/([^"/]+)\/?"[\s\S]*?data-value="([^"]+)"/g)];
+    assert.equal(rows.length, 4, path);
+    for (const [, slug, value] of rows) {
+      assert.ok(read(`posts/${slug}.md`).includes(value), `${slug} lacks ${value}`);
+    }
+  }
+});
+
+test("the home page shows my photo and names it in the Person data", () => {
+  assert.ok(exists("chinh-hoang.jpg"));
+  for (const path of ["index.html", "vi/index.html"]) {
+    const hero = read(path).match(/<section[^>]*id="hero"[\s\S]*?<\/section>/)![0];
+    assert.match(hero, /<img[^>]+src="\/chinh-hoang\.jpg"[^>]+alt="[^"]+"/, path);
+  }
+  const person = jsonLdOf(read("index.html")).find(d => d["@type"] === "Person");
+  assert.equal(person.image, `${SITE}/chinh-hoang.jpg`);
+});
+
+test("the home page proves the work with a link a visitor can open, not with commands", () => {
+  for (const path of ["index.html", "vi/index.html"]) {
+    const main = read(path).match(/<main[\s\S]*<\/main>/)![0];
+    assert.doesNotMatch(main, /gh api|id="receipts"/, path);
+    const heatmap = main.match(/<section[^>]*id="heatmap"[\s\S]*?<\/section>/)![0];
+    assert.match(heatmap, /href="https:\/\/github\.com\/search\?q=author%3Ahiimchinh[^"]*type=pullrequests"/, path);
+  }
+});
+
+const OWN = {
+  "custom-software": "https://hclabs.co/",
+  "website-check": "https://hclabs.co/kiem-tra-website/",
+  "helpdesk-export": "https://colliedesk.com/migrate",
+  "laravel-model-sync": "https://github.com/hclabsco/laravel-model-sync",
+};
+const linkTo = (html: string, url: string) =>
+  [...html.matchAll(/<a\s[^>]*>/g)].map(m => m[0]).find(a => a.includes(`href="${url}"`));
+
+test("each tool of ours has its own page with one plain link out to it", () => {
+  for (const prefix of ["", "vi/"]) {
+    for (const [slug, url] of Object.entries(OWN)) {
+      const html = read(`${prefix}directories/${slug}/index.html`);
+      const main = html.match(/<main[\s\S]*<\/main>/)![0];
+      const link = linkTo(main, url);
+      assert.ok(link, `${prefix}${slug}`);
+      assert.doesNotMatch(link, /nofollow/, slug);
+      assert.ok(sitemapUrls().includes(`${SITE}/${prefix}directories/${slug}/`), slug);
+    }
+  }
+  assert.doesNotMatch(read("vi/directories/index.html"), /goixenang/);
+  // These belong to hclabs.co (owner, 31 December 2026).
+  for (const slug of ["ocop-score", "thue-ho", "business-software-vietnam"]) {
+    assert.ok(!exists(`directories/${slug}/index.html`) && !exists(`vi/directories/${slug}/index.html`), slug);
+  }
+});
+
+test("the tree opens pages of this site; a group's name opens its list", () => {
+  for (const prefix of ["", "vi/"]) {
+    const tree = read(`${prefix}index.html`).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)![0];
+    const nav = tree.match(/<nav[\s\S]*?<\/nav>/)![0];
+    const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    assert.ok(hrefs.length > 20);
+    for (const href of hrefs) {
+      assert.match(href, /^\//, href);
+      assert.ok(exists(`${href.replace(/^\/|\/$/g, "")}/index.html`), href);
+    }
+    for (const list of ["projects", "directories", "posts"]) assert.ok(hrefs.some(h => h.replace(/\/$/, "").endsWith(`/${list}`)), list);
+  }
+});
+
+test("the whole row of a group opens its list, the count included", () => {
+  for (const path of ["index.html", "vi/index.html"]) {
+    const summaries = [...read(path).matchAll(/<summary[\s\S]*?<\/summary>/g)].map(m => m[0]);
+    assert.ok(summaries.length >= 3, path);
+    for (const summary of summaries) assert.match(summary, /<a [^>]*>[\s\S]*data-count=[\s\S]*<\/a>/, path);
+  }
+});
+
+test("only the first group and the group being read are open in the tree", () => {
+  const open = (path: string) =>
+    [...read(path).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)![0].matchAll(/<details([^>]*)>/g)].map(m => /\bopen\b/.test(m[1]));
+  assert.deepEqual(open("vi/index.html"), [true, false, false]);
+  assert.deepEqual(open("vi/directories/index.html"), [true, true, false]);
+  assert.deepEqual(open("posts/claude-code-prompt-cache-ttl-cost/index.html"), [true, false, true]);
+});
+
+test("a list row shows a logo, a name, a state and where it lives", () => {
+  const main = read("vi/directories/index.html").match(/<main[\s\S]*<\/main>/)![0];
+  const rows = [...main.matchAll(/<li[\s\S]*?<\/li>/g)].map(m => m[0]);
+  assert.equal(rows.length, 4);
+  for (const row of rows) {
+    assert.match(row, /data-logo/);
+    assert.match(row, /đang chạy/);
+    assert.match(row, /class="[^"]*host[^"]*"[^>]*>\s*[a-z.]+/);
   }
 });
 

@@ -11,6 +11,41 @@ export default {
     projects: "Dự án",
     switchLanguage: "English",
   },
+  tree: {
+    label: "Nội dung trang",
+    faq: "Hỏi nhanh",
+    directories: "Danh bạ",
+    directoriesDesc:
+      "Mấy công cụ bên mình làm, mỗi cái lo một việc, phần lớn là miễn phí. Bấm vào từng cái để xem nó làm được gì.",
+    moreDirectories: "Công cụ khác",
+    moreProjects: "Dự án khác",
+  },
+  project: {
+    status: "trạng thái",
+    role: "vai trò",
+    period: "thời gian",
+    website: "website",
+    code: "code",
+    previous: "Trước",
+    next: "Tiếp theo",
+    type: "loại",
+    maker: "ai làm",
+    live: "đang chạy",
+    simulated: "Số liệu giả lập",
+    open: "Xem dự án",
+  },
+  pins: {
+    title: "Ghim",
+    project: "Có dự án hợp thì làm cùng mình",
+    projectText:
+      "Đơn một file, tiền về một file, khách nào còn nợ thì phải ngồi cộng lại? Kể mình nghe đang vướng chỗ nào.",
+    hire: "Mình cũng nhận việc",
+    hireText:
+      "Việc remote mảng AI hoặc backend. Bên bạn cần thì nhắn mình nha.",
+    list: "Phần mềm bên mình làm",
+    listText: "Có cái miễn phí, mở ra là dùng được luôn.",
+    openList: "Xem danh sách",
+  },
   post: {
     publishedAt: "Đăng lúc",
     updatedAt: "Cập nhật",
@@ -74,11 +109,11 @@ export default {
     searchDesc: "Tìm bài viết ...",
 
     projectsTitle: "Dự án",
-    projectsDesc: "Những thứ mình đã và đang làm.",
+    projectsDesc: "Các dự án mình đã và đang làm.",
   },
   meta: {
     homeDesc:
-      "Kỹ sư AI / backend ở Hà Nội, đang tìm việc remote, từng làm việc tại Stringee và Cogover; ghi chép về việc đưa AI agent vào vận hành thật.",
+      "Hoàng Minh Chính làm phần mềm riêng cho công ty còn chạy bằng Excel với Zalo, như HTX Chè Hảo Đạt. Trước đó từng làm việc tại Stringee và Cogover.",
     postsDesc:
       "Tất cả bài viết của Chính về việc làm phần mềm và đưa AI agent vào vận hành thật, xếp từ mới đến cũ.",
     tagsDesc:

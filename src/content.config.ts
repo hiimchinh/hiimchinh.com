@@ -76,6 +76,8 @@ const projects = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
+    /** Short name for the site tree. */
+    navTitle: z.string().optional(),
     summary: z.string(),
     role: z.string(),
     period: z.string(),
@@ -83,6 +85,11 @@ const projects = defineCollection({
     url: z.url().optional(),
     repo: z.url().optional(),
     stack: z.array(z.string()).default([]),
+    /** One line for the list on the home page. */
+    short: z.string(),
+    /** A screen with simulated data; the first project with one is featured. */
+    cover: z.object({ src: z.string(), alt: z.string() }).optional(),
+    points: z.array(z.string()).default([]),
     order: z.number().int(),
   }),
 });

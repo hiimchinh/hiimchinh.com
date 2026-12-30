@@ -33,6 +33,16 @@ const switchLanguageHref = getRelativeLocaleUrl(
   currentPath.replace(/^\//, "")
 );
 
+const segments = currentPath.split("/").filter(Boolean);
+const trail = segments.map((label, index) => ({
+  label: decodeURIComponent(label),
+  // A tag or page number has no page of its own above it; sections do.
+  href:
+    index === 0 && segments.length > 1
+      ? getRelativeLocaleUrl(locale, label)
+      : undefined,
+}));
+
 const isActive = (path: string) => {
   const currentPathArray = currentPath.split("/").filter(p => p.trim());
   const pathArray = path.split("/").filter(p => p.trim());
@@ -49,20 +59,41 @@ const isActive = (path: string) => {
 </a>
 
 <header
-  class="app-layout flex flex-col items-center justify-between sm:flex-row"
+  class="max-w-app lg:border-border lg:bg-background/90 mx-auto w-full px-4 lg:sticky lg:top-0 lg:z-10 lg:max-w-none lg:rounded-t-[13px] lg:border-b lg:px-5 lg:backdrop-blur"
 >
   <div
-    class="border-border bg-background relative flex w-full items-baseline justify-between border-b py-4 sm:items-center sm:py-6"
+    class="border-border bg-background relative flex w-full items-baseline justify-between border-b py-4 sm:items-center sm:py-6 lg:h-12 lg:border-0 lg:bg-transparent lg:py-0"
   >
     <a
       href={getRelativeLocaleUrl(locale, "")}
-      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
+      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none lg:hidden"
     >
       {site.title}
     </a>
+    <p
+      class="text-muted-foreground hidden min-w-0 truncate font-mono text-xs lg:block"
+    >
+      <a href={getRelativeLocaleUrl(locale, "")} class="hover:text-foreground">
+        {new URL(site.url).host}
+      </a>
+      {
+        trail.map(({ label, href }) => (
+          <>
+            <span class="px-1 opacity-50">/</span>
+            {href ? (
+              <a href={href} class="hover:text-foreground">
+                {label}
+              </a>
+            ) : (
+              label
+            )}
+          </>
+        ))
+      }
+    </p>
     <nav
       id="nav-menu"
-      class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"
+      class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0 lg:hidden lg:w-auto lg:flex-none lg:text-sm"
     >
       <button
         id="menu-btn"
@@ -80,7 +111,7 @@ const isActive = (path: string) => {
         id="menu-items"
         class="[&>li>a]:hover:text-accent mt-4 hidden w-44 grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0 sm:[&>li]:h-8 [&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium sm:[&>li>a]:px-2 sm:[&>li>a]:py-1"
       >
-        <li class="col-span-2">
+        <li class="col-span-2 lg:hidden">
           <a
             href={getRelativeLocaleUrl(locale, "posts")}
             class:list={{ "active-nav": isActive("/posts") }}
@@ -88,7 +119,7 @@ const isActive = (path: string) => {
             {t.nav.posts}
           </a>
         </li>
-        <li class="col-span-2">
+        <li class="col-span-2 lg:hidden">
           <a
             href={getRelativeLocaleUrl(locale, "projects")}
             class:list={{ "active-nav": isActive("/projects") }}
@@ -96,7 +127,7 @@ const isActive = (path: string) => {
             {t.nav.projects}
           </a>
         </li>
-        <li class="col-span-2">
+        <li class="col-span-2 lg:hidden">
           <a
             href={getRelativeLocaleUrl(locale, "about")}
             class:list={{ "active-nav": isActive("/about") }}
@@ -126,7 +157,7 @@ const isActive = (path: string) => {
                 title={t.nav.archives}
                 aria-label={t.nav.archives}
               >
-                <IconArchive class="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:block sm:size-6 sm:-translate-x-1/2 sm:-translate-y-1/2" />
+                <IconArchive class="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:block sm:size-6 sm:-translate-x-1/2 sm:-translate-y-1/2 lg:size-[1.15rem]" />
                 <span class="sm:sr-only">{t.nav.archives}</span>
                 {isActive("/archives") && (
                   <IconUnderline
@@ -147,7 +178,7 @@ const isActive = (path: string) => {
                 title={t.nav.search}
                 aria-label={t.nav.search}
               >
-                <IconSearch class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2" />
+                <IconSearch class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2 lg:size-[1.15rem]" />
                 <span class="sr-only">{t.nav.search}</span>
                 {isActive("/search") && (
                   <IconUnderline
@@ -163,14 +194,14 @@ const isActive = (path: string) => {
           features.lightAndDarkMode && (
             <li class="col-span-1 flex items-center justify-center">
               <button
-                id="theme-btn"
+                data-theme-btn
                 class="focus-outline hover:[&>svg]:stroke-accent relative size-12 p-4 sm:size-8"
                 title={t.a11y.toggleTheme}
                 aria-label="auto"
                 aria-live="polite"
               >
-                <IconMoon class="absolute top-[50%] left-[50%] translate-[-50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-                <IconSunHigh class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+                <IconMoon class="absolute top-[50%] left-[50%] translate-[-50%] scale-100 rotate-0 transition-all lg:size-[1.15rem] dark:scale-0 dark:-rotate-90" />
+                <IconSunHigh class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 rotate-90 transition-all lg:size-[1.15rem] dark:scale-100 dark:rotate-0" />
               </button>
             </li>
           )

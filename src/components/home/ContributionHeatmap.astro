@@ -1,6 +1,7 @@
 ---
 import type { ContributionGrid } from "@/utils/contribution-grid";
 import type { HomeCopy } from "@/data/home";
+import { contributions, mergedPrsUrl } from "@/data/contributions";
 import { tplStr } from "@/i18n";
 import { recentWindow } from "@/utils/contribution-grid";
 
@@ -33,20 +34,16 @@ const titleOf = (cell: { date: string; count: number }) =>
   `${formatDate(cell.date)}: ${formatNumber(cell.count)}`;
 ---
 
-<section
-  id="heatmap"
-  class="heatmap mx-auto w-full max-w-5xl px-4 pt-10 pb-8"
-  aria-labelledby="heatmap-title"
->
+<section id="heatmap" class="heatmap mt-14" aria-labelledby="heatmap-title">
   <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
     <div>
       <h2 id="heatmap-title" class="text-muted-foreground font-mono text-sm">
         {copy.heatmapTitle}
       </h2>
-      <p class="mt-1 text-4xl font-bold tracking-tight sm:text-6xl">
+      <p class="mt-1 text-2xl font-semibold tracking-tight">
         <span class="font-mono">{formatNumber(grid.total)}</span>
         <span
-          class="text-muted-foreground block text-base font-normal tracking-normal sm:ms-2 sm:inline"
+          class="text-muted-foreground ms-1 text-sm font-normal tracking-normal"
         >
           {copy.contributionsUnit}
         </span>
@@ -65,7 +62,7 @@ const titleOf = (cell: { date: string; count: number }) =>
   <p class="sr-only">{summary}</p>
 
   <div
-    class="mt-6"
+    class="mt-4"
     style={`--weeks: ${columns}; --weeks-mobile: ${columns - win.startWeek}`}
   >
     <div class="row months" aria-hidden="true">
@@ -112,7 +109,22 @@ const titleOf = (cell: { date: string; count: number }) =>
   <p class="text-muted-foreground mt-3 font-mono text-xs sm:hidden">
     {copy.heatmapWindow}
   </p>
-  <p class="text-muted-foreground mt-3 text-sm">{copy.heatmapNote}</p>
+  <p class="mt-4 text-sm">
+    {tplStr(copy.mergedPrs, { total: formatNumber(contributions.mergedPrs) })}{
+      " "
+    }
+    <a
+      href={mergedPrsUrl}
+      class="text-accent underline decoration-dashed underline-offset-4"
+    >
+      {
+        tplStr(copy.mergedPrsLink, {
+          public: formatNumber(contributions.publicMergedPrs),
+        })
+      }
+    </a>
+  </p>
+  <p class="text-muted-foreground mt-1 text-sm">{copy.heatmapNote}</p>
 
   {
     grid.pins.length > 0 && (
@@ -141,10 +153,7 @@ const titleOf = (cell: { date: string; count: number }) =>
                     >
                       {formatDate(post.date)}
                     </time>{" "}
-                    <a
-                      href={post.href}
-                      class="text-accent decoration-dashed underline-offset-4 hover:underline"
-                    >
+                    <a href={post.href} class="hover:text-accent text-sm">
                       {post.title}
                     </a>
                   </li>
@@ -169,7 +178,7 @@ const titleOf = (cell: { date: string; count: number }) =>
   }
   @media (min-width: 640px) {
     .heatmap {
-      --gap: 3px;
+      --gap: 2px;
     }
   }
   .row,
