@@ -1,7 +1,5 @@
 ---
 title: "An AI agent ran my Cloudflare account for five weeks: 184 actions, 23 approved by me"
-kind: field-report
-navTitle: "Agent on my Cloudflare"
 description: "From 27 September to 1 November 2026 a coding agent ran 184 logged actions on my Cloudflare account; 23 of them carried one of 13 distinct approval quotes. The guardrails, the audit log, and the token exposure that forced a roll."
 pubDatetime: 2026-11-08T09:13:00+07:00
 readerCheck:

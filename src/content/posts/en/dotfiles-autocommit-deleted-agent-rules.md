@@ -1,7 +1,5 @@
 ---
 title: "How a dotfiles auto-commit deleted three of my coding agents' rules, and the guard that blocks it now"
-kind: incident
-navTitle: "Auto-commit deleted rules"
 description: "On 23 September 2026 a 15-minute auto-commit pushed a stale copy of my agents' rule folder: 3 of 28 rules deleted, 12 rolled back. A guard now runs before every auto-commit; a replay of the failure prints BLOCKED and exits 1."
 pubDatetime: 2026-10-31T23:25:00+07:00
 readerCheck:

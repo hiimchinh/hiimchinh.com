@@ -39,9 +39,12 @@ dark mode, search and accessible defaults. Changed: typography, home page
   findings, site tree (narrow screens), projects, contributions.
 - Write for the visitor, not to prove the work: no command to run, no log, no
   count that repeats another. A number links to a page anyone can open.
-- Site tree (`SiteTree.astro`): everything on the site, grouped and counted. A
-  column from 1024px on every page; below that, a block on the home page.
-  An empty group is not shown. The contents list of a post sits in the right
-  column from 1280px.
+- Site tree (`SiteTree.astro`): projects, directories, posts, each with a count. It
+  links only to pages of this site; the way out is the button on the item's page.
+  The arrow folds a group, its name opens the list. Only the first group and the
+  one being read are open. A column from 1024px, a block on the home page below.
+- A list row (`ItemRow.astro`) is one line: state, logo, name, what it is, where it
+  lives. An item page (`ItemPage.astro`): logo, one line, the button out, facts,
+  text, neighbours, the rest of the list.
 - Findings: one number, what happened, and the post behind it. No activity feed:
   the owner found that a log without content tells a reader nothing.

@@ -1,5 +1,3 @@
-import type { PostKind } from "@/utils/site-tree";
-
 export interface UIStrings {
   nav: {
     home: string;
@@ -13,11 +11,11 @@ export interface UIStrings {
   };
   tree: {
     label: string;
-    kinds: Record<PostKind, string>;
-    kindDesc: string;
     faq: string;
     directories: string;
     directoriesDesc: string;
+    moreDirectories: string;
+    moreProjects: string;
   };
   project: {
     status: string;
@@ -27,6 +25,9 @@ export interface UIStrings {
     code: string;
     previous: string;
     next: string;
+    type: string;
+    maker: string;
+    live: string;
     simulated: string;
     open: string;
   };

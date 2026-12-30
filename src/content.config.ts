@@ -2,7 +2,6 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import config from "@/config";
-import { POST_KINDS } from "@/utils/site-tree";
 import { postStandardViolations } from "@/utils/post-standards";
 
 export const BLOG_PATH = "src/content/posts";
@@ -20,10 +19,6 @@ const posts = defineCollection({
         pubDatetime: date,
         modDatetime: date.optional().nullable(),
         title: z.string(),
-        /** Group in the site tree (src/utils/site-tree.ts). */
-        kind: z.enum(POST_KINDS).default("field-report"),
-        /** Short name for the site tree; the title is cut when it is missing. */
-        navTitle: z.string().optional(),
         featured: z.boolean().optional(),
         draft: z.boolean().optional(),
         tags: z.array(z.string()).default(["others"]),

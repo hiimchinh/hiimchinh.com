@@ -1,0 +1,57 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Footer from "@/components/Footer.astro";
+import ItemPage from "@/components/ItemPage.astro";
+import { directories } from "@/data/directories";
+import { getDirectoryItems } from "@/utils/getItems";
+import { toLocale } from "@/utils/getLocalizedPosts";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+export function getStaticPaths() {
+  // The price list has its own file.
+  return directories
+    .filter(({ url }) => url)
+    .map(({ slug }) => ({ params: { slug } }));
+}
+
+/** The page reads only the route, so /vi/ can render it as a component. */
+type Props = Record<string, unknown>;
+
+const { slug } = Astro.params;
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const entry = directories.find(d => d.slug === slug)!;
+const items = getDirectoryItems(locale);
+const item = items.find(i => i.slug === slug)!;
+const ours = entry.url!.includes("github.com/hiimchinh");
+---
+
+<Layout
+  title={`${item.name}: ${item.short} | ${config.site.title}`}
+  description={entry.about[locale]}
+>
+  <Header />
+  <Breadcrumb />
+  <main id="main-content" class="app-layout pb-10 lg:pt-10">
+    <ItemPage
+      {item}
+      {items}
+      title={item.name}
+      tagline={item.short}
+      facts={[
+        { label: t.project.type, value: entry.type[locale] },
+        { label: t.project.maker, value: ours ? "Chinh Hoang" : "HC Labs" },
+      ]}
+      more={t.tree.moreDirectories}
+    >
+      <p>{entry.about[locale]}</p>
+      <ul>
+        {entry.points.map(point => <li>{point[locale]}</li>)}
+      </ul>
+    </ItemPage>
+  </main>
+  <Footer />
+</Layout>

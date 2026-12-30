@@ -5,8 +5,8 @@ import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Footer from "@/components/Footer.astro";
 import {
-  ownSoftware,
-  priceList,
+  directories,
+  priceListTitle,
   priceChanges,
   softwareCheckedAt,
   softwareCopy,
@@ -16,12 +16,18 @@ import {
   type Product,
 } from "@/data/directories";
 import { toLocale } from "@/utils/getLocalizedPosts";
+import { getDirectoryItems, getProjectItems } from "@/utils/getItems";
+import ItemRow from "@/components/ItemRow.astro";
 import config from "@/config";
 
 const locale = toLocale(Astro.currentLocale);
 const copy = softwareCopy[locale];
-const title = priceList.title[locale];
-const ours = ownSoftware.slice(0, 2);
+const title = priceListTitle[locale];
+const entry = directories.find(d => d.slug === "business-software-vietnam")!;
+const ours = [
+  getDirectoryItems(locale).find(i => i.slug === "custom-software")!,
+  (await getProjectItems(locale)).find(i => i.slug === "colliedesk")!,
+];
 const checked = new Date(softwareCheckedAt).toLocaleDateString(
   locale === "vi" ? "vi-VN" : "en-GB",
   { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }
@@ -36,7 +42,7 @@ const noteOf = (product: Product) =>
 
 <Layout
   title={`${title} | ${config.site.title}`}
-  description={`${priceList.short[locale]}. ${copy.checked} ${checked}.`}
+  description={`${entry.short[locale]}. ${copy.checked} ${checked}.`}
 >
   <Header />
   <Breadcrumb />
@@ -51,20 +57,7 @@ const noteOf = (product: Product) =>
     <section class="mt-10">
       <div class="sec"><h2>{copy.ours}</h2></div>
       <ul>
-        {
-          ours.map(({ url, title, short }) => (
-            <li class="border-border border-b">
-              <a href={url} class="group hover:bg-stage block px-1.5 py-3">
-                <span class="group-hover:text-accent font-semibold">
-                  {title[locale]}
-                </span>
-                <span class="text-muted-foreground mt-0.5 block text-sm">
-                  {short[locale]}
-                </span>
-              </a>
-            </li>
-          ))
-        }
+        {ours.map(item => <ItemRow {item} />)}
       </ul>
     </section>
 

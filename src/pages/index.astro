@@ -8,8 +8,9 @@ import Findings from "@/components/home/Findings.astro";
 import Pins from "@/components/Pins.astro";
 import SiteTree from "@/components/SiteTree.astro";
 import FeaturedProject from "@/components/home/FeaturedProject.astro";
-import ProjectRow from "@/components/home/ProjectRow.astro";
+import ItemRow from "@/components/ItemRow.astro";
 import { getLocalizedPosts, toLocale } from "@/utils/getLocalizedPosts";
+import { getDirectoryItems, getProjectItems } from "@/utils/getItems";
 import { getProjects } from "@/utils/getProjects";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { contributionGrid } from "@/utils/contribution-grid";
@@ -55,6 +56,22 @@ const personJsonLd = {
 };
 const projects = await getProjects(locale);
 const featured = projects.find(project => project.data.cover);
+const lists = [
+  {
+    id: "directories",
+    title: t.tree.directories,
+    all: t.pins.openList,
+    href: getRelativeLocaleUrl(locale, "directories"),
+    items: getDirectoryItems(locale),
+  },
+  {
+    id: "projects",
+    title: copy.workTitle,
+    all: t.pages.projectsTitle,
+    href: getRelativeLocaleUrl(locale, "projects"),
+    items: await getProjectItems(locale),
+  },
+];
 ---
 
 <Layout description={t.meta.homeDesc}>
@@ -100,17 +117,23 @@ const featured = projects.find(project => project.data.cover);
 
       <SiteTree variant="inline" />
 
-      <section id="projects" class="mt-14">
-        <div class="sec">
-          <h2>{copy.workTitle}</h2>
-          <a href={getRelativeLocaleUrl(locale, "projects")}>
-            {t.pages.projectsTitle} ({projects.length})
-          </a>
-        </div>
-        <ul>
-          {projects.map(project => <ProjectRow {project} />)}
-        </ul>
-      </section>
+      {
+        lists.map(({ id, title, all, href, items }) => (
+          <section {id} class="mt-14">
+            <div class="sec">
+              <h2>{title}</h2>
+              <a {href}>
+                {all} ({items.length})
+              </a>
+            </div>
+            <ul>
+              {items.map(item => (
+                <ItemRow {item} />
+              ))}
+            </ul>
+          </section>
+        ))
+      }
 
       <ContributionHeatmap {grid} {copy} {formatDate} {formatNumber} />
     </div>

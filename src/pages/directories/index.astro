@@ -1,29 +1,18 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
-import { ownSoftware, priceList } from "@/data/directories";
-import { toLocale } from "@/utils/getLocalizedPosts";
+import ItemRow from "@/components/ItemRow.astro";
+import { getDirectoryItems } from "@/utils/getItems";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-const locale = toLocale(Astro.currentLocale);
+const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
-const rows = [
-  ...ownSoftware.map(({ url, title, short }) => ({
-    href: url,
-    title: title[locale],
-    short: short[locale],
-  })),
-  {
-    href: getRelativeLocaleUrl(locale, `directories/${priceList.slug}`),
-    title: priceList.title[locale],
-    short: `${priceList.short[locale]}.`,
-  },
-];
+const items = getDirectoryItems(locale);
+const live = items.filter(item => item.live).length;
 ---
 
 <Layout
@@ -33,19 +22,18 @@ const rows = [
   <Header />
   <Breadcrumb />
   <Main pageTitle={t.tree.directories} pageDesc={t.tree.directoriesDesc}>
-    <ul>
+    <p class="mb-5 flex gap-4 font-mono text-xs">
+      <span class="text-good">✓ {t.project.live} {live}</span>
       {
-        rows.map(({ href, title, short }) => (
-          <li class="border-border border-b">
-            <a href={href} class="group hover:bg-stage block px-1.5 py-4">
-              <span class="group-hover:text-accent font-semibold">{title}</span>
-              <span class="text-muted-foreground mt-1 block text-sm">
-                {short}
-              </span>
-            </a>
-          </li>
-        ))
+        live < items.length && (
+          <span class="text-muted-foreground">
+            {t.projectStatus.archived} {items.length - live}
+          </span>
+        )
       }
+    </p>
+    <ul class="border-border border-t">
+      {items.map(item => <ItemRow {item} />)}
     </ul>
   </Main>
   <Footer />

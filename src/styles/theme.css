@@ -8,6 +8,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-stage: var(--stage);
+  --color-side: var(--side);
   --color-good: var(--good);
   --font-app: var(--font-ibm-plex-sans);
   --font-mono: var(--font-google-sans-code);
@@ -16,7 +17,8 @@
 /* Light theme values */
 :root,
 [data-theme="light"] {
-  --stage: #f6f5f2;
+  --stage: #efeeea;
+  --side: #faf9f7;
   --background: #ffffff;
   --foreground: #1d1c1a;
   --accent: #b4450f;
@@ -29,7 +31,8 @@
 
 /* Dark theme values */
 [data-theme="dark"] {
-  --stage: #100f0e;
+  --stage: #0c0b0a;
+  --side: #131211;
   --background: #191816;
   --foreground: #ecebe6;
   --accent: #ff8a3d;

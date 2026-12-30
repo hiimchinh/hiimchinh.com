@@ -1,7 +1,5 @@
 ---
 title: "Does a Simplified Technical English prompt make LLM output shorter? Five runs each"
-kind: eval
-navTitle: "Simplified English prompt"
 description: "Asking Claude Sonnet to write 80% of the way to ASD-STE100 cut words per sentence from 12.0 to 8.5 over five runs each. It did not shorten the answers: 328 prose words against 312. One earlier run had shown 20% fewer."
 pubDatetime: 2026-10-31T23:20:00+07:00
 readerCheck:

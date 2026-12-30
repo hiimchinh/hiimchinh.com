@@ -1,7 +1,5 @@
 ---
 title: "How to move a static site from Netlify to Cloudflare Workers without breaking old URLs"
-kind: guide
-navTitle: "Netlify to Cloudflare Workers"
 description: "Serve a static site as Workers static assets, keep every old URL with a _redirects file and a test that fails when a redirect goes missing, then switch the domain and check it with curl."
 pubDatetime: 2026-10-14T17:30:00+07:00
 featured: true

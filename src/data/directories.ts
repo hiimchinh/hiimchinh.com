@@ -17,81 +17,191 @@ export type Product = {
 type Text = Record<Locale, string>;
 
 /**
- * Software of ours that anyone can open today. The site tree links to it from
- * every page, so a visitor and a search engine always find the way to us. Add a
- * tool when it is public; goixenang.com stays out.
+ * What HC Labs and Chinh made that anyone can open today. Each has a page here
+ * with the way out to it, as each group in the site tree lists pages of this
+ * site. Add a tool when it is public; goixenang.com stays out.
  */
-export const ownSoftware: { url: string; title: Text; short: Text }[] = [
+export const directories: {
+  slug: string;
+  /** The tool itself. Without it the page here is the tool. */
+  url?: string;
+  title: Text;
+  short: Text;
+  type: Text;
+  about: Text;
+  points: Text[];
+}[] = [
   {
+    slug: "custom-software",
     url: "https://hclabs.co/viet-phan-mem-theo-yeu-cau/",
-    title: { en: "Custom business software", vi: "Phần mềm làm riêng" },
+    title: { en: "Custom software", vi: "Phần mềm làm riêng" },
     short: {
-      en: "For companies that run on spreadsheets and Zalo: orders, stock, deliveries, payments.",
-      vi: "Cho công ty đang chạy bằng Excel với Zalo: đơn, kho, giao hàng, tiền về, công nợ.",
+      en: "For companies on spreadsheets and Zalo",
+      vi: "Cho công ty đang chạy bằng Excel với Zalo",
     },
+    type: { en: "Service", vi: "Dịch vụ" },
+    about: {
+      en: "Orders sit in one file, payments in another, debts in a third. HC Labs builds one system for all of it, the way your company already works, and one person stays in charge from start to finish.",
+      vi: "Đơn một file, tiền về một file, công nợ lại một file khác. HC Labs làm phần mềm gom hết về một chỗ, theo đúng cách công ty đang làm, một người lo từ đầu tới cuối.",
+    },
+    points: [
+      {
+        en: "Two days to find where it is stuck, at no cost.",
+        vi: "Tìm chỗ vướng trong hai ngày, 0 đồng.",
+      },
+      {
+        en: "A small part first, at a fixed price.",
+        vi: "Làm một phần nhỏ trước, giá chốt sẵn.",
+      },
+      {
+        en: "Half when we sign, half when it works on your real data.",
+        vi: "Trả một nửa khi ký, một nửa khi nghiệm thu trên số liệu thật.",
+      },
+    ],
   },
   {
-    url: "https://colliedesk.com/",
-    title: { en: "Colliedesk", vi: "Colliedesk" },
-    short: {
-      en: "Open-source help desk for small support teams. One flat price for the whole team.",
-      vi: "Help desk open-source cho team support nhỏ. Một giá cho cả team, không tính theo đầu người.",
-    },
-  },
-  {
+    slug: "website-check",
     url: "https://hclabs.co/kiem-tra-website/",
     title: { en: "Website check", vi: "Kiểm tra website" },
     short: {
-      en: "Paste your address and see what is wrong with the site. In Vietnamese.",
-      vi: "Dán địa chỉ website vào là biết đang lỗi chỗ nào.",
+      en: "How your site looks on a phone",
+      vi: "Xem web trên điện thoại trông thế nào",
     },
+    type: { en: "Free tool", vi: "Công cụ miễn phí" },
+    about: {
+      en: "Paste the address of your site. The tool opens it on a phone, scores it and shows what makes it hard to read or press. The tool is in Vietnamese.",
+      vi: "Dán địa chỉ web vào, công cụ mở trang đó trên một chiếc điện thoại, chấm điểm rồi chỉ ra chỗ nào khách khó đọc, khó bấm.",
+    },
+    points: [
+      { en: "No sign-up.", vi: "Không cần đăng ký." },
+      {
+        en: "Made for owners, not for developers.",
+        vi: "Làm cho chủ doanh nghiệp xem, không phải cho dân kỹ thuật.",
+      },
+    ],
   },
   {
+    slug: "ocop-score",
     url: "https://ocop.hclabs.co/",
     title: { en: "OCOP score", vi: "Chấm OCOP" },
     short: {
-      en: "Score a product against Vietnam's 2026 OCOP criteria. Free, no sign-up.",
-      vi: "Tự chấm sản phẩm được mấy sao OCOP theo bộ tiêu chí 2026. Miễn phí, không cần đăng ký.",
+      en: "How many OCOP stars a product would get",
+      vi: "Sản phẩm được mấy sao OCOP",
     },
+    type: { en: "Free tool", vi: "Công cụ miễn phí" },
+    about: {
+      en: "Pick a product type and tick what you already have. The tool adds up the score with the 2026 OCOP criteria (Decision 26/2026/QĐ-TTg) and shows what is missing.",
+      vi: "Chọn loại sản phẩm, đánh dấu những gì cơ sở đang có. Công cụ cộng điểm theo bộ tiêu chí OCOP mới (Quyết định 26/2026/QĐ-TTg) rồi chỉ ra còn thiếu gì.",
+    },
+    points: [
+      {
+        en: "26 score sheets, from tea, rice and honey to community tourism.",
+        vi: "26 bộ phiếu chấm, từ chè, gạo, mật ong tới du lịch cộng đồng.",
+      },
+      {
+        en: "About 10 minutes, no sign-up.",
+        vi: "Mất chừng 10 phút, không cần đăng ký.",
+      },
+      {
+        en: "Your answers stay on your device.",
+        vi: "Dữ liệu chỉ nằm trên máy của bạn.",
+      },
+    ],
   },
   {
+    slug: "helpdesk-export",
     url: "https://colliedesk.com/migrate",
     title: { en: "Help desk export", vi: "Lấy dữ liệu help desk" },
     short: {
-      en: "Get every ticket and reply out of Freshdesk, Zendesk or Help Scout.",
-      vi: "Lấy hết ticket với câu trả lời ra khỏi Freshdesk, Zendesk hay Help Scout.",
+      en: "Get every reply out of your help desk",
+      vi: "Lấy hết câu trả lời ra khỏi help desk",
     },
+    type: { en: "Free scripts", vi: "Script miễn phí" },
+    about: {
+      en: "The CSV exports of Freshdesk, Zendesk and Help Scout leave the replies out. These scripts read them through the API and save them to files you keep.",
+      vi: "File CSV của Freshdesk, Zendesk với Help Scout không có câu trả lời bên trong. Mấy script này đọc qua API rồi lưu hết về file của bạn.",
+    },
+    points: [
+      {
+        en: "Open source, and they only read from your help desk.",
+        vi: "Open-source, chỉ đọc chứ không sửa gì trong help desk.",
+      },
+      {
+        en: "Counts at the end, to compare before you cancel.",
+        vi: "Cuối cùng có số đếm để đối chiếu trước khi huỷ gói.",
+      },
+      {
+        en: "Not run against a live account yet, so check the counts.",
+        vi: "Chưa chạy trên tài khoản thật nào, nên nhớ so lại số đếm.",
+      },
+    ],
   },
   {
+    slug: "thue-ho",
     url: "https://github.com/hiimchinh/thue-ho",
     title: { en: "Thuế Hộ", vi: "Thuế Hộ" },
     short: {
-      en: "Vietnam's household business tax rules as code, each number with its legal source.",
-      vi: "Luật thuế hộ kinh doanh viết thành code, số nào cũng dẫn về văn bản gốc.",
+      en: "Vietnam's household business tax as code",
+      vi: "Luật thuế hộ kinh doanh viết thành code",
     },
+    type: { en: "Open source", vi: "Open-source" },
+    about: {
+      en: "The revenue threshold for household business tax changed three times in 2026, and old numbers are still everywhere. Here every number points to the article of law it comes from.",
+      vi: "Riêng năm 2026, ngưỡng doanh thu phải nộp thuế đổi ba lần, trên mạng vẫn đầy bài ghi số cũ. Ở đây số nào cũng trỏ về đúng điều, khoản của văn bản gốc.",
+    },
+    points: [
+      {
+        en: "The original documents are in the repository.",
+        vi: "File văn bản gốc nằm luôn trong repo.",
+      },
+      {
+        en: "Look up the rule as it was on a past date.",
+        vi: "Tra được luật tại một ngày trong quá khứ.",
+      },
+      {
+        en: "An estimate, not tax advice; no accountant has reviewed it yet.",
+        vi: "Chỉ là ước tính, không thay tư vấn thuế, chưa có kế toán độc lập duyệt.",
+      },
+    ],
   },
   {
+    slug: "laravel-model-sync",
     url: "https://github.com/hclabsco/laravel-model-sync",
     title: { en: "Laravel Model Sync", vi: "Laravel Model Sync" },
     short: {
-      en: "Laravel Go models from your database, with a CI check when they drift.",
-      vi: "Sinh model Laravel Go từ database có sẵn, lệch là CI báo ngay.",
+      en: "Laravel Go models that match the database",
+      vi: "Model Laravel Go luôn khớp với database",
     },
+    type: { en: "Open source", vi: "Open-source" },
+    about: {
+      en: "Generates Laravel Go models from an existing database and fails CI when a model drifts from its table.",
+      vi: "Sinh model Laravel Go từ database có sẵn. Model nào lệch với bảng thì CI báo lỗi ngay.",
+    },
+    points: [
+      {
+        en: "One command to check, one to add the missing fields.",
+        vi: "Một lệnh để kiểm, một lệnh để thêm field còn thiếu.",
+      },
+      { en: "PostgreSQL only for now.", vi: "Hiện mới chạy với PostgreSQL." },
+    ],
+  },
+  {
+    slug: "business-software-vietnam",
+    title: { en: "50 software prices", vi: "Giá 50 phần mềm" },
+    short: {
+      en: "What business software in Vietnam costs",
+      vi: "Phần mềm cho doanh nghiệp giá bao nhiêu",
+    },
+    type: { en: "Price list", vi: "Bảng giá" },
+    about: { en: "", vi: "" },
+    points: [],
   },
 ];
 
-/** The price list: a page of ours that people search for. */
-export const priceList = {
-  slug: "business-software-vietnam",
-  title: {
-    en: "Business software in Vietnam: prices",
-    vi: "Phần mềm cho doanh nghiệp: giá bao nhiêu",
-  } satisfies Text,
-  navTitle: { en: "50 software prices", vi: "Giá 50 phần mềm" } satisfies Text,
-  short: {
-    en: "What 50 products cost, from the vendors' own pages",
-    vi: "50 phần mềm giá bao nhiêu, lấy từ trang của hãng",
-  } satisfies Text,
+/** Heading of the price list, which has its own page file. */
+export const priceListTitle: Text = {
+  en: "Business software in Vietnam: prices",
+  vi: "Phần mềm cho doanh nghiệp: giá bao nhiêu",
 };
 
 export const softwareCheckedAt = software.checkedAt;

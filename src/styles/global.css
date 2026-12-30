@@ -74,6 +74,7 @@
 /* Frame: the page is a sheet between the site tree and the right column. */
 .frame {
   min-height: 100svh;
+  background: var(--color-side);
 }
 .sheet {
   display: flex;
@@ -101,7 +102,7 @@
     margin-inline: auto;
   }
   .sheet {
-    min-height: calc(100svh - 1rem);
+    min-height: calc(100svh - 4rem);
     margin: 0.5rem 0.5rem 0.5rem 0;
     border: 1px solid var(--color-border);
     border-radius: 14px;
@@ -112,16 +113,22 @@
 }
 @media (min-width: 1280px) {
   .frame {
-    grid-template-columns: 16.5rem minmax(0, 1fr) 18.5rem;
+    min-height: calc(100svh - 3rem);
+    max-width: min(97.5rem, calc(100% - 3rem));
+    grid-template-columns: 16.5rem minmax(0, 1fr) 19rem;
+    margin-block: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.06);
   }
   .sheet {
     margin-inline-end: 0;
   }
   .rail {
     position: sticky;
-    top: 0.5rem;
+    top: 1.5rem;
     display: block;
-    height: calc(100svh - 1rem);
+    height: calc(100svh - 3rem);
     overflow-y: auto;
     padding-inline: 1rem;
   }

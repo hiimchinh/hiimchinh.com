@@ -309,7 +309,7 @@ test("every page carries the site tree with a count that matches its entries", (
   for (const path of ["index.html", "vi/index.html", "about/index.html", "posts/one-customer-one-erp/index.html"]) {
     const tree = read(path).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)?.[0] ?? "";
     const groups = [...tree.matchAll(/<details[\s\S]*?<\/details>/g)].map(m => m[0]);
-    assert.ok(groups.length >= 5, `${path}: ${groups.length} groups`);
+    assert.equal(groups.length, 3, path);
     for (const group of groups) {
       const count = Number(group.match(/data-count="(\d+)"/)?.[1]);
       assert.equal(count, [...group.matchAll(/<li/g)].length, path);
@@ -356,51 +356,69 @@ test("the home page proves the work with a link a visitor can open, not with com
   }
 });
 
-const OWN = [
-  "https://hclabs.co/viet-phan-mem-theo-yeu-cau/",
-  "https://colliedesk.com/",
-  "https://hclabs.co/kiem-tra-website/",
-  "https://ocop.hclabs.co/",
-  "https://colliedesk.com/migrate",
-  "https://github.com/hiimchinh/thue-ho",
-  "https://github.com/hclabsco/laravel-model-sync",
-];
+const OWN = {
+  "custom-software": "https://hclabs.co/viet-phan-mem-theo-yeu-cau/",
+  "website-check": "https://hclabs.co/kiem-tra-website/",
+  "ocop-score": "https://ocop.hclabs.co/",
+  "helpdesk-export": "https://colliedesk.com/migrate",
+  "thue-ho": "https://github.com/hiimchinh/thue-ho",
+  "laravel-model-sync": "https://github.com/hclabsco/laravel-model-sync",
+};
 const linkTo = (html: string, url: string) =>
   [...html.matchAll(/<a\s[^>]*>/g)].map(m => m[0]).find(a => a.includes(`href="${url}"`));
 
-test("the directory is our own software: every page links to it with plain links", () => {
-  for (const path of ["vi/index.html", "vi/directories/index.html", "vi/posts/index.html"]) {
-    const tree = read(path).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)![0];
-    for (const url of OWN) {
-      const link = linkTo(tree, url);
-      assert.ok(link, `${path} does not link ${url}`);
-      assert.doesNotMatch(link, /nofollow/, url);
-    }
-    assert.doesNotMatch(read(path), /goixenang/, path);
-  }
-  for (const url of OWN) assert.ok(linkTo(read("vi/directories/index.html").match(/<main[\s\S]*<\/main>/)![0], url), url);
-});
-
 test("the price list puts our software first and gives other vendors no search credit", () => {
   const main = read("vi/directories/business-software-vietnam/index.html").match(/<main[\s\S]*<\/main>/)![0];
-  assert.ok(main.indexOf(OWN[0]) > 0 && main.indexOf(OWN[0]) < main.indexOf('data-product="'));
+  assert.ok(main.indexOf("directories/custom-software") > 0 && main.indexOf("directories/custom-software") < main.indexOf('data-product="'));
   for (const [link, url] of main.matchAll(/<a\s[^>]*href="(https?:[^"]+)"[^>]*>/g)) {
     if (!/hclabs\.co|colliedesk\.com/.test(url)) assert.match(link, /rel="nofollow/, url);
   }
 });
 
-test("pressing a group's name in the tree opens the list behind it", () => {
+
+test("each tool of ours has its own page with one plain link out to it", () => {
+  for (const prefix of ["", "vi/"]) {
+    for (const [slug, url] of Object.entries(OWN)) {
+      const html = read(`${prefix}directories/${slug}/index.html`);
+      const main = html.match(/<main[\s\S]*<\/main>/)![0];
+      const link = linkTo(main, url);
+      assert.ok(link, `${prefix}${slug}`);
+      assert.doesNotMatch(link, /nofollow/, slug);
+      assert.ok(sitemapUrls().includes(`${SITE}/${prefix}directories/${slug}/`), slug);
+    }
+  }
+  assert.doesNotMatch(read("vi/directories/index.html"), /goixenang/);
+});
+
+test("the tree opens pages of this site; a group's name opens its list", () => {
   for (const prefix of ["", "vi/"]) {
     const tree = read(`${prefix}index.html`).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)![0];
-    const names = [...tree.matchAll(/<summary[\s\S]*?<\/summary>/g)].map(m => m[0].match(/href="([^"]+)"/)?.[1]);
-    assert.ok(names.length >= 6, String(names.length));
-    for (const href of names) {
-      assert.ok(href, "a group has no link");
+    const nav = tree.match(/<nav[\s\S]*?<\/nav>/)![0];
+    const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    assert.ok(hrefs.length > 20);
+    for (const href of hrefs) {
+      assert.match(href, /^\//, href);
       assert.ok(exists(`${href.replace(/^\/|\/$/g, "")}/index.html`), href);
     }
-    assert.ok(names.some(href => /\/directories\/?$/.test(href!)));
+    for (const list of ["projects", "directories", "posts"]) assert.ok(hrefs.some(h => h.replace(/\/$/, "").endsWith(`/${list}`)), list);
   }
-  const guides = read("series/guide/index.html").match(/<main[\s\S]*<\/main>/)![0];
-  assert.match(guides, /posts\/netlify-to-cloudflare-workers-keep-old-urls/);
-  assert.doesNotMatch(guides, /posts\/agent-runs-my-cloudflare-account/);
+});
+
+test("only the first group and the group being read are open in the tree", () => {
+  const open = (path: string) =>
+    [...read(path).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)![0].matchAll(/<details([^>]*)>/g)].map(m => /\bopen\b/.test(m[1]));
+  assert.deepEqual(open("vi/index.html"), [true, false, false]);
+  assert.deepEqual(open("vi/directories/index.html"), [true, true, false]);
+  assert.deepEqual(open("posts/one-customer-one-erp/index.html"), [true, false, true]);
+});
+
+test("a list row shows a logo, a name, a state and where it lives", () => {
+  const main = read("vi/directories/index.html").match(/<main[\s\S]*<\/main>/)![0];
+  const rows = [...main.matchAll(/<li[\s\S]*?<\/li>/g)].map(m => m[0]);
+  assert.equal(rows.length, 7);
+  for (const row of rows) {
+    assert.match(row, /data-logo/);
+    assert.match(row, /đang chạy/);
+    assert.match(row, /class="[^"]*host[^"]*"[^>]*>\s*[a-z.]+/);
+  }
 });

@@ -35,15 +35,6 @@ const navLabels: Record<string, string> = {
   search: t.nav.search,
 };
 
-// Series pages have no page above them: show the series name only.
-if (breadcrumbList[0] === "series") {
-  breadcrumbList.splice(
-    0,
-    2,
-    t.tree.kinds[breadcrumbList[1] as keyof typeof t.tree.kinds]
-  );
-}
-
 // if breadcrumb is Home > Posts > [page] <etc>
 // replace Posts with localized "Posts (page number)"
 if (breadcrumbList[0] === "posts") {

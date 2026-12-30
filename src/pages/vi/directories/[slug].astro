@@ -1,0 +1,10 @@
+---
+// A real route: the i18n fallback of a dynamic page is missing from the sitemap.
+import ToolPage, {
+  getStaticPaths as paths,
+} from "../../directories/[slug].astro";
+
+export const getStaticPaths = paths;
+---
+
+<ToolPage />
