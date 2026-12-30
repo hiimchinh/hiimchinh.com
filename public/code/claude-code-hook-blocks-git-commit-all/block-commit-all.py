@@ -8,14 +8,14 @@ It reads the text of the command; it is not a shell. It does not see
 import json, re, shlex, sys
 
 HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?[^\n]*\n.*?\n\s*\1\s*(?=\n|$)", re.S)
-# A line continuation becomes a space; an escaped character or a quoted string is
+# A line continuation is removed; an escaped character or a quoted string is
 # kept as it is; a # comment is dropped.
 SHELL_TEXT = re.compile(r"""(\\\n)|(\\.|'[^']*'|"(?:\\.|[^"\\])*")|(?<![^\s;&|()])#[^\n]*""", re.S)
 
 
 def stages_all(cmd):
     cmd = HEREDOC.sub("", cmd)
-    cmd = SHELL_TEXT.sub(lambda m: " " if m.group(1) else m.group(2) or "", cmd)
+    cmd = SHELL_TEXT.sub(lambda m: m.group(2) or "", cmd)
     lex = shlex.shlex(cmd.replace("\n", ";"), posix=True, punctuation_chars=True)
     lex.whitespace_split = True
     lex.commenters = ""
