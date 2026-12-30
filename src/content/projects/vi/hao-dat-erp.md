@@ -1,7 +1,7 @@
 ---
 title: "ERP cho HTX Chè Hảo Đạt"
 navTitle: "ERP Chè Hảo Đạt"
-summary: "HTX Chè Hảo Đạt ở Tân Cương, Thái Nguyên thu mua chè tươi của nông hộ, làm thành chè rồi bán ở quầy và gửi hàng đi xa. Đơn, kho, giao hàng và tiền về của HTX chạy chung trên một hệ thống do HC Labs, công ty của mình, xây."
+summary: "HTX Chè Hảo Đạt ở Tân Cương, Thái Nguyên thu mua chè tươi của nông hộ, làm thành chè rồi bán ở quầy và gửi hàng đi xa. Đơn, kho, giao hàng với tiền về giờ nằm hết trên một hệ thống, HC Labs, công ty của mình, làm."
 short: "Đơn, kho, giao hàng và tiền về của một HTX chè"
 role: "Founder, engineer"
 period: "Chạy thật từ 07/2026"
@@ -20,14 +20,14 @@ order: 1
 
 ## Từ lá chè tới tiền về
 
-Hệ thống ghi tám khâu: nông hộ, thu mua, kho, bao bì, bán, đóng gói, giao hàng và tiền về. Tháng 05/2026, trước khi ký hợp đồng, chúng mình cùng HTX ghi lại từng bước đang làm.
+Có tám khâu: nông hộ, thu mua, kho, bao bì, bán, đóng gói, giao hàng rồi tiền về. Hồi tháng 05/2026, chưa ký hợp đồng gì, bọn mình ngồi với HTX ghi lại xem từng bước đang làm thế nào đã.
 
-## Tiền về và hàng đi ở cùng một chỗ
+## Tiền về với hàng đi, xem một chỗ
 
-Khách chuyển khoản, tiền về là hiện ngay, và kế toán gán khoản đó vào đơn trên cùng một màn hình. Vận đơn Viettel Post được tạo ngay trên hệ thống, giao xong thì đơn tự cập nhật. Đơn quá hạn giao nằm riêng một màn.
+Khách chuyển khoản là hiện luôn, kế toán gán vào đơn ngay trên màn đó. Vận đơn Viettel Post cũng tạo luôn trên này, giao xong thì đơn tự cập nhật. Đơn nào quá hạn giao thì có hẳn một màn riêng để xem.
 
 ![Đơn gửi Viettel Post đã quá hạn giao, mỗi đơn một thẻ. Số liệu giả lập.](/projects/hao-dat-erp-overdue.webp)
 
-## Sửa trên bản thử trước
+## Có lỗi thì sửa trên bản thử trước
 
-Khi có lỗi được báo, chúng mình sửa trên bản thử. Bản sửa chạy đúng rồi mới được đưa lên bản thật.
+HTX báo lỗi thì bọn mình sửa trên bản thử đã. Chạy đúng rồi mới đưa lên bản thật.

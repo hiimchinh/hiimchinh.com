@@ -5,17 +5,17 @@ description: "Hoàng Minh Chính, kỹ sư full-stack ở Hà Nội, từng làm
 
 Chào bạn, mình là Chính (Hoàng Minh Chính), kỹ sư full-stack ở Hà Nội.
 
-Từ 2019 đến tháng 11/2026 mình làm tại [Stringee](https://stringee.com), nơi cung cấp communication API và tổng đài đa kênh StringeeX. Mình làm full-stack, chủ yếu là web app và API. Từ 2024 mình làm thêm ở [Cogover](https://cogover.com), nền tảng quản trị doanh nghiệp low-code, và phụ trách phân hệ billing và subscription.
+Từ 2019 tới tháng 11/2026 mình làm ở [Stringee](https://stringee.com), bên làm API gọi điện, nhắn tin với tổng đài đa kênh StringeeX. Mình làm full-stack, chủ yếu là web app với API. Từ 2024 thì làm thêm [Cogover](https://cogover.com), nền tảng quản trị doanh nghiệp low-code, mình lo hẳn phần billing với subscription.
 
 ## Mình viết gì ở đây
 
-Công việc thật khi làm phần mềm: quyết định và lý do, những chỗ làm sai, và điều học được từ khách hàng và các kỹ sư khác. Mình đang tập chia sẻ công khai việc này.
+Chuyện làm phần mềm thật thôi. Sao mình lại chọn cách này, làm sai chỗ nào, học được gì từ khách với mấy anh em kỹ sư khác. Mình cũng đang tập viết ra cho mọi người xem.
 
-Phần lớn bài viết bằng tiếng Anh. Bài nào chưa có bản tiếng Việt sẽ hiện bản tiếng Anh.
+Bài thì phần lớn mình viết tiếng Anh. Bài nào chưa có tiếng Việt thì nó hiện bản tiếng Anh nhé.
 
 ## Công cụ
 
-React, TypeScript, Vue, PHP, Go, MySQL và PostgreSQL. Gần đây dùng nhiều AI coding agent, và các cơ chế để chúng làm đúng.
+React, TypeScript, Vue, PHP, Go, MySQL và PostgreSQL. Dạo này thì dùng AI coding agent là nhiều, với cả mấy cơ chế để nó khỏi làm sai.
 
 ## Liên hệ
 

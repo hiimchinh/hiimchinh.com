@@ -114,9 +114,9 @@ export const home: Record<Locale, HomeCopy> = {
   vi: {
     status: "Đang tìm việc remote: AI / backend engineer",
     greeting: "Chào bạn, mình là Chính.",
-    lead: "Mình đưa AI agent vào vận hành thật và đo xem chúng làm được gì.",
+    lead: "Mình cho AI agent làm việc thật, rồi đo xem nó làm được tới đâu.",
     paragraph:
-      "Bảy năm ở Stringee (2019 – 11/2026), làm communication API và tổng đài StringeeX.",
+      "Trước đó mình làm ở Stringee 7 năm (2019 – 11/2026), mảng API gọi điện, nhắn tin với tổng đài StringeeX.",
     stackLine: "Go, TypeScript, PostgreSQL · Hà Nội, UTC+7",
     cv: "Xem CV",
     email: "Gửi email",
@@ -125,26 +125,27 @@ export const home: Record<Locale, HomeCopy> = {
     heatmapSummary:
       "{{total}} contribution trên GitHub từ {{from}} đến {{to}}, trong {{active}} ngày. Ngày nhiều nhất: {{busiestDate}}, {{busiestCount}} contribution.",
     heatmapNote:
-      "Hoạt động này đến từ các dự án open-source và private của riêng mình, không phải công việc ở Stringee.",
-    heatmapWindow: "Đang hiển thị 6 tháng gần nhất",
+      "Đây là đồ mình tự làm, cả open-source lẫn private, không tính việc ở Stringee.",
+    heatmapWindow: "6 tháng gần nhất thôi nhé",
     less: "Ít",
     more: "Nhiều",
     pinsTitle: "Bài đã đăng trong năm",
-    receiptsTitle: "Số liệu có nguồn",
-    receiptsIntro: "Mở một con số để xem cách tự kiểm lại.",
+    receiptsTitle: "Số thật, tự kiểm được",
+    receiptsIntro: "Bấm vào số nào thì xem được cách kiểm số đó.",
     asOf: "tính đến",
     reproduce: "Cách kiểm",
     receipts: {
-      commits: "commit trong 2026, gồm cả repo private, theo cách GitHub đếm",
-      mergedPrs: "pull request đã merge trong 2026, gồm cả repo private",
-      ownerOnly: "Lệnh này đếm cả repo private nên cần đăng nhập của chủ site:",
-      publicOnly: "Chỉ repo public, không cần đăng nhập:",
+      commits: "commit trong 2026, tính cả repo private, theo GitHub đếm",
+      mergedPrs: "pull request đã merge trong 2026, tính cả repo private",
+      ownerOnly:
+        "Lệnh này đếm cả repo private nên phải là tài khoản của mình mới chạy được:",
+      publicOnly: "Chỉ tính repo public thì ai cũng xem được:",
       publicLink: "xem truy vấn",
       years: "năm ở Stringee, 2019 – 11/2026",
       yearsSource: "Thời gian làm việc trên LinkedIn",
     },
-    workTitle: "Công việc",
-    findingsTitle: "Mình học được gì khi cho AI agent làm thật",
+    workTitle: "Đã và đang làm",
+    findingsTitle: "Cho AI agent làm thật thì học được gì",
     months: [
       "Th1",
       "Th2",
@@ -166,7 +167,7 @@ export const home: Record<Locale, HomeCopy> = {
       download: "Tải CV (PDF)",
       body: [
         "CV một trang cho vị trí AI và backend.",
-        "Bạn muốn bản viết riêng cho vị trí của bạn? Gửi email cho mình tên vị trí hoặc link tin tuyển dụng. Quá trình làm việc của mình cũng có trên LinkedIn.",
+        "Cần bản viết riêng cho vị trí bên bạn thì cứ email cho mình tên vị trí hoặc link tuyển dụng nhé. Quá trình làm việc thì trên LinkedIn cũng có.",
       ],
     },
   },

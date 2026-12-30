@@ -14,7 +14,7 @@ export const findings: {
     value: "40 times",
     text: {
       en: "My agents tried a git command I had forbidden. Writing the rule down did not stop them; a 30-line hook refused every try.",
-      vi: "Agent của mình cố chạy một lệnh git đã bị cấm. Viết luật ra không cản được chúng; một hook 30 dòng thì chặn được hết.",
+      vi: "Có lệnh git mình đã cấm rồi mà agent vẫn cứ cố chạy. Ghi luật ra thôi thì không ăn thua, phải có cái hook 30 dòng chặn mới được.",
     },
   },
   {
@@ -22,7 +22,7 @@ export const findings: {
     value: "55 days",
     text: {
       en: "A safety check did nothing after I moved servers, and nobody noticed. It looked for ~/Work; the new server had ~/work.",
-      vi: "Một bước kiểm tra an toàn không chạy sau khi mình chuyển server mà không ai biết. Nó tìm ~/Work, còn server mới là ~/work.",
+      vi: "Chuyển server xong thì có một bước kiểm tra nằm im luôn mà chẳng ai biết. Tại nó cứ tìm ~/Work, còn server mới lại là ~/work.",
     },
   },
   {
@@ -30,7 +30,7 @@ export const findings: {
     value: "184",
     text: {
       en: "An agent took that many actions on my Cloudflare account in five weeks. 23 needed my approval, and an exposed token had to be replaced.",
-      vi: "Một agent đã làm chừng đó thao tác trên tài khoản Cloudflare của mình trong năm tuần. 23 thao tác cần mình duyệt, và có lần token bị lộ phải thay.",
+      vi: "Mình giao tài khoản Cloudflare cho agent, năm tuần nó làm ngần ấy việc. 23 việc là phải có mình duyệt. Có lần lộ cả token nên phải thay luôn.",
     },
   },
   {
@@ -38,7 +38,7 @@ export const findings: {
     value: "48.3%",
     text: {
       en: "My main thread's input would have cost that much more with the shorter prompt cache. I replayed 49 days of transcripts before changing anything.",
-      vi: "Chi phí input của luồng chính sẽ tăng chừng đó nếu mình đổi sang prompt cache ngắn hơn. Mình tính lại trên 49 ngày transcript trước khi đổi gì.",
+      vi: "Đổi sang prompt cache ngắn hơn thì tiền input của luồng chính tăng ngần ấy. Mình tính thử trên 49 ngày dùng thật chứ không đoán.",
     },
   },
 ];

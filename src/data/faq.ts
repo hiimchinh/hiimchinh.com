@@ -46,34 +46,34 @@ export const faq: Record<Locale, Faq> = {
   vi: {
     title: "Hỏi nhanh",
     description:
-      "Hoàng Minh Chính là ai, đang làm gì và liên hệ thế nào, mỗi câu trả lời vài dòng.",
+      "Hoàng Minh Chính là ai, đang làm gì, liên hệ thế nào. Mỗi câu vài dòng thôi.",
     items: [
       {
         question: "Hoàng Minh Chính là ai?",
         answer:
-          "Hoàng Minh Chính (Chinh Hoang) là kỹ sư AI và backend ở Hà Nội. Chính đưa AI agent vào vận hành thật và đo xem chúng làm được gì. Chính làm ở Stringee từ 2019 đến tháng 11/2026 và có công ty riêng là HC Labs.",
+          "Mình là Hoàng Minh Chính (Chinh Hoang), kỹ sư AI và backend ở Hà Nội. Mình cho AI agent làm việc thật, rồi đo xem nó làm được tới đâu. Mình làm ở Stringee từ 2019 tới tháng 11/2026, giờ có công ty riêng là HC Labs.",
       },
       {
-        question: "Chính đang làm gì?",
+        question: "Giờ mình đang làm gì?",
         answer:
-          "Colliedesk, một help desk open-source cho các team support nhỏ, và ERP mà HTX Chè Hảo Đạt đang dùng. Cả hai do HC Labs xây và vận hành.",
+          "Có hai thứ. Một là Colliedesk, help desk open-source cho mấy team support nhỏ. Hai là ERP mà HTX Chè Hảo Đạt đang dùng. Cả hai đều do HC Labs làm và lo vận hành luôn.",
         link: ["projects", "Xem các dự án"],
       },
       {
-        question: "Chính đã làm gì ở Stringee và Cogover?",
+        question: "Ở Stringee với Cogover thì mình làm gì?",
         answer:
-          "Ở Stringee, Chính là kỹ sư full-stack làm communication API và tổng đài StringeeX. Từ 2024, Chính làm thêm web app của Cogover, một nền tảng low-code, và phụ trách phân hệ billing và subscription.",
+          "Ở Stringee mình làm full-stack, mảng API gọi điện, nhắn tin với tổng đài StringeeX. Từ 2024 thì làm thêm web app của Cogover, một nền tảng low-code, và lo hẳn phần billing với subscription.",
       },
       {
-        question: "AI agent của Chính làm những việc gì?",
+        question: "Agent của mình làm được việc gì?",
         answer:
-          "Chúng viết code, review pull request của nhau và vận hành hạ tầng. Khi chúng phạm luật, các hook và guard sẽ chặn lại. Các bài viết kể việc gì chạy tốt, việc gì hỏng và tốn bao nhiêu.",
+          "Viết code, review pull request của nhau, lo cả server. Làm sai luật thì có hook với guard chặn lại. Cái gì chạy ngon, cái gì hỏng, tốn bao nhiêu thì mình viết hết trong mấy bài kia.",
         link: ["posts", "Đọc các bài viết"],
       },
       {
-        question: "Chính có đang tìm việc không?",
+        question: "Mình có đang tìm việc không?",
         answer:
-          "Có, vị trí remote về AI hoặc backend. Bạn gửi email tới chinh@hiimchinh.com.",
+          "Có nhé, mình tìm việc remote mảng AI hoặc backend. Bạn cứ email chinh@hiimchinh.com.",
         link: ["cv", "Xem CV"],
       },
     ],

@@ -14,10 +14,10 @@ export default {
   tree: {
     label: "Nội dung trang",
     kinds: {
-      "field-report": "Chuyện vận hành",
-      eval: "Đo đạc và chi phí",
+      "field-report": "Chuyện làm thật",
+      eval: "Đo thử, tính tiền",
       incident: "Sự cố",
-      guide: "Hướng dẫn",
+      guide: "Cách làm",
     },
     faq: "Hỏi nhanh",
   },
@@ -35,7 +35,8 @@ export default {
   pins: {
     title: "Ghim",
     hire: "Làm việc cùng mình",
-    hireText: "Mình đang tìm việc remote về AI hoặc backend.",
+    hireText:
+      "Mình đang tìm việc remote mảng AI hoặc backend. Bên bạn cần thì nhắn mình nhé.",
     latest: "Bài mới nhất",
   },
   post: {
@@ -85,7 +86,7 @@ export default {
     tagsDesc: "Tất cả thẻ dùng trong bài viết.",
 
     postsTitle: "Bài viết",
-    postsDesc: "Tất cả bài mình đã viết.",
+    postsDesc: "Mình viết được bao nhiêu thì ở đây hết.",
 
     archivesTitle: "Lưu trữ",
     archivesDesc: "Tất cả bài viết theo thời gian.",
@@ -94,7 +95,7 @@ export default {
     searchDesc: "Tìm bài viết ...",
 
     projectsTitle: "Dự án",
-    projectsDesc: "Những thứ mình đã và đang làm.",
+    projectsDesc: "Mấy thứ mình đã và đang làm.",
   },
   meta: {
     homeDesc:
