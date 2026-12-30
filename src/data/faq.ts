@@ -25,6 +25,12 @@ export const faq: Record<Locale, Faq> = {
         link: ["projects", "See the projects"],
       },
       {
+        question: "Which projects does he take?",
+        answer:
+          "Companies that run on spreadsheets and Zalo and have outgrown them: orders, stock, deliveries, payments and debts. He starts with one small part at a fixed price. If ready-made software is enough, he says so.",
+        link: ["projects/hao-dat-erp", "See the Hảo Đạt project"],
+      },
+      {
         question: "What did he do at Stringee and Cogover?",
         answer:
           "At Stringee he was a full-stack engineer on communication APIs and the StringeeX contact center. From 2024 he also worked on the web app of Cogover, a low-code platform, and owned its billing and subscription module.",
@@ -58,6 +64,12 @@ export const faq: Record<Locale, Faq> = {
         answer:
           "Có hai thứ. Một là Colliedesk, help desk open-source cho mấy team support nhỏ. Hai là ERP mà HTX Chè Hảo Đạt đang dùng. Cả hai đều do HC Labs làm và lo vận hành luôn.",
         link: ["projects", "Xem các dự án"],
+      },
+      {
+        question: "Mình hợp làm với công ty nào?",
+        answer:
+          "Công ty đang chạy bằng Excel với Zalo mà theo không kịp nữa: đơn, kho, giao hàng, tiền về, công nợ. Mình làm một phần nhỏ trước, giá chốt sẵn, dùng được rồi mới tính tiếp. Phần mềm bán sẵn mà đủ dùng thì mình khuyên mua luôn.",
+        link: ["projects/hao-dat-erp", "Xem dự án Hảo Đạt"],
       },
       {
         question: "Ở Stringee với Cogover thì mình làm gì?",

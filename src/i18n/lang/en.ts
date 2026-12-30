@@ -20,6 +20,8 @@ export default {
       guide: "Guides",
     },
     faq: "Quick answers",
+    directories: "Directories",
+    directoriesDesc: "Lists I check myself, with a source for every line.",
   },
   project: {
     status: "status",
@@ -34,9 +36,12 @@ export default {
   },
   pins: {
     title: "Pinned",
-    hire: "Work with me",
-    hireText: "Open to remote roles as an AI or backend engineer.",
-    latest: "Latest report",
+    project: "Work with me on a project",
+    projectText:
+      "Orders in one file, payments in another, and nobody sure who still owes you? Tell me where it hurts. If ready-made software is enough, I will say so.",
+    hire: "Hire me",
+    hireText: "I also take remote roles as an AI or backend engineer.",
+    openList: "Open the list",
   },
   post: {
     publishedAt: "Published at",
@@ -98,7 +103,7 @@ export default {
   },
   meta: {
     homeDesc:
-      "AI / backend engineer in Hanoi, open to remote roles. Formerly at Stringee and Cogover; field reports on putting AI agents into operations.",
+      "Chinh Hoang builds software for companies that still run on spreadsheets and chat, like the Hảo Đạt tea cooperative. Formerly at Stringee and Cogover.",
     postsDesc: "All posts by Chinh Hoang on building software, newest first.",
     tagsDesc: "Topics in Chinh Hoang's posts, grouped by tag.",
     tagDesc: 'Posts by Chinh Hoang tagged "{{tag}}".',

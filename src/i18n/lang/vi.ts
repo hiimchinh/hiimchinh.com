@@ -20,6 +20,8 @@ export default {
       guide: "Cách làm",
     },
     faq: "Hỏi nhanh",
+    directories: "Danh bạ",
+    directoriesDesc: "Mấy danh sách mình tự kiểm, dòng nào cũng có nguồn.",
   },
   project: {
     status: "trạng thái",
@@ -34,10 +36,13 @@ export default {
   },
   pins: {
     title: "Ghim",
-    hire: "Làm việc cùng mình",
+    project: "Có dự án hợp thì làm cùng mình",
+    projectText:
+      "Đơn một file, tiền về một file, khách nào còn nợ thì phải ngồi cộng lại? Kể mình nghe đang vướng chỗ nào. Phần mềm bán sẵn mà đủ dùng thì mình bảo mua luôn.",
+    hire: "Mình cũng nhận việc",
     hireText:
-      "Mình đang tìm việc remote mảng AI hoặc backend. Bên bạn cần thì nhắn mình nha.",
-    latest: "Bài mới nhất",
+      "Việc remote mảng AI hoặc backend. Bên bạn cần thì nhắn mình nha.",
+    openList: "Xem danh sách",
   },
   post: {
     publishedAt: "Đăng lúc",
@@ -99,7 +104,7 @@ export default {
   },
   meta: {
     homeDesc:
-      "Kỹ sư AI / backend ở Hà Nội, đang tìm việc remote, từng làm việc tại Stringee và Cogover; ghi chép về việc đưa AI agent vào vận hành thật.",
+      "Hoàng Minh Chính làm phần mềm riêng cho công ty còn chạy bằng Excel với Zalo, như HTX Chè Hảo Đạt. Trước đó từng làm việc tại Stringee và Cogover.",
     postsDesc:
       "Tất cả bài viết của Chính về việc làm phần mềm, xếp từ mới đến cũ.",
     tagsDesc: "Các chủ đề Chính viết, xếp theo thẻ.",

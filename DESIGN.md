@@ -32,8 +32,11 @@ dark mode, search and accessible defaults. Changed: typography, home page
 - Dark mode follows the system on the first visit; the reader's choice is stored.
 - One accent colour for links and headings. No decorative imagery.
 - Every page works with keyboard only and shows a visible focus ring.
-- Home page order: hero, findings, featured project, site tree
-  (narrow screens), projects, contributions.
+- The first screen speaks to the owner of a company that runs on spreadsheets and
+  Zalo (owner, 31 December 2026); Hảo Đạt is the proof. Jobs stay as the second
+  pinned card.
+- Home page order: hero, featured project, pinned cards (narrow screens),
+  findings, site tree (narrow screens), projects, contributions.
 - Write for the visitor, not to prove the work: no command to run, no log, no
   count that repeats another. A number links to a page anyone can open.
 - Site tree (`SiteTree.astro`): everything on the site, grouped and counted. A

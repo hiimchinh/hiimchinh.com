@@ -1,0 +1,124 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Footer from "@/components/Footer.astro";
+import {
+  directories,
+  priceChanges,
+  softwareCheckedAt,
+  softwareCopy,
+  softwareGroups,
+  softwareProducts,
+  units,
+  type Product,
+} from "@/data/directories";
+import { toLocale } from "@/utils/getLocalizedPosts";
+import config from "@/config";
+
+const locale = toLocale(Astro.currentLocale);
+const copy = softwareCopy[locale];
+const page = directories.find(d => d.slug === "business-software-vietnam")!;
+const title = page.title[locale];
+const checked = new Date(softwareCheckedAt).toLocaleDateString(
+  locale === "vi" ? "vi-VN" : "en-GB",
+  { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }
+);
+const priceOf = ({ price, currency }: Product) =>
+  currency === "USD" ? `$${price}` : `${price!.toLocaleString("vi-VN")}đ`;
+const noteOf = (product: Product) =>
+  [product.free && copy.free, product.confirm && copy.confirm]
+    .filter(Boolean)
+    .join(", ");
+---
+
+<Layout
+  title={`${title} | ${config.site.title}`}
+  description={`${page.short[locale]}. ${copy.checked} ${checked}.`}
+>
+  <Header />
+  <Breadcrumb />
+  <main id="main-content" class="app-layout pb-10 lg:pt-10">
+    <h1 class="text-2xl font-semibold tracking-tight">{title}</h1>
+    <p class="text-muted-foreground mt-3">{copy.intro}</p>
+    <p class="text-muted-foreground mt-1 font-mono text-xs">
+      {copy.checked}{" "}
+      <time datetime={softwareCheckedAt}>{checked}</time>
+    </p>
+
+    <section class="mt-10">
+      <div class="sec"><h2>{copy.changes}</h2></div>
+      <ul>
+        {
+          priceChanges.map(({ url, text }) => (
+            <li class="border-border border-b">
+              <a
+                href={url}
+                class="hover:bg-stage hover:text-accent block px-1.5 py-3"
+              >
+                {text[locale]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {
+      softwareGroups.map(([group, label]) => {
+        const products = softwareProducts.filter(p => p.group === group);
+        return (
+          <section class="mt-10">
+            <div class="sec">
+              <h2>{label[locale]}</h2>
+              <span>{products.length}</span>
+            </div>
+            <ul>
+              {products.map(product => (
+                <li
+                  data-product={product.slug}
+                  class="border-border grid gap-x-4 border-b px-1.5 py-2.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]"
+                >
+                  <a
+                    href={product.source}
+                    class="hover:text-accent font-medium"
+                  >
+                    {product.name}
+                  </a>
+                  {product.price ? (
+                    <span class="text-sm">
+                      <span class="font-mono font-semibold">
+                        {priceOf(product)}
+                      </span>{" "}
+                      <span class="text-muted-foreground">
+                        {units[product.per!][locale]}
+                        {noteOf(product) && ` · ${noteOf(product)}`}
+                      </span>
+                    </span>
+                  ) : (
+                    <span class="text-muted-foreground text-sm">
+                      {copy.none}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })
+    }
+
+    <p class="mt-10">
+      {copy.next}{" "}
+      <a
+        href={getRelativeLocaleUrl(locale, "projects/hao-dat-erp")}
+        class="text-accent underline decoration-dashed underline-offset-4"
+      >
+        {copy.nextLink}
+      </a>
+    </p>
+    <p class="text-muted-foreground mt-4 text-sm">{copy.about}</p>
+  </main>
+  <Footer />
+</Layout>

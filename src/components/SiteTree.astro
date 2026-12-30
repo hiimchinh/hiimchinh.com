@@ -4,7 +4,8 @@
 // screens, where there is no room for a column.
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Socials from "@/components/Socials.astro";
-import { getLocalizedPosts } from "@/utils/getLocalizedPosts";
+import { directories } from "@/data/directories";
+import { getLocalizedPosts, toLocale } from "@/utils/getLocalizedPosts";
 import { getProjects } from "@/utils/getProjects";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { splitLocale } from "@/utils/locale-posts";
@@ -28,6 +29,13 @@ const groups = [
     items: projects.map(({ id, data }) => ({
       href: url(`projects/${splitLocale(id).slug}`),
       label: data.navTitle ?? data.title,
+    })),
+  },
+  {
+    label: t.tree.directories,
+    items: directories.map(({ slug, title }) => ({
+      href: url(`directories/${slug}`),
+      label: title[toLocale(locale)],
     })),
   },
   ...groupByKind(await getLocalizedPosts(locale)).map(({ kind, posts }) => ({

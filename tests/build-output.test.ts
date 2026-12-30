@@ -258,15 +258,42 @@ test("the home page features the Hảo Đạt ERP with a screen marked as simula
   assert.ok(exists("projects/hao-dat-erp.webp"));
 });
 
-test("the tree marks the open page and the pinned project is never the one on screen", () => {
-  for (const path of ["projects/hao-dat-erp/index.html", "vi/projects/hao-dat-erp/index.html", "vi/faq/index.html"]) {
+test("the tree marks the open page", () => {
+  for (const path of ["projects/hao-dat-erp/index.html", "vi/projects/hao-dat-erp/index.html", "vi/faq/index.html", "vi/directories/business-software-vietnam/index.html"]) {
     const tree = read(path).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)![0];
     assert.equal([...tree.matchAll(/aria-current="page"/g)].length, 1, path);
   }
-  for (const path of ["index.html", "vi/index.html", "projects/hao-dat-erp/index.html", "vi/projects/hao-dat-erp/index.html"]) {
+});
+
+test("the first screen speaks to a company that runs on Excel and Zalo, with Hảo Đạt as the proof", () => {
+  const hero = read("vi/index.html").match(/<section[^>]*id="hero"[\s\S]*?<\/section>/)![0];
+  assert.match(hero, /Excel với Zalo/);
+  assert.match(hero, /Hảo Đạt/);
+  assert.match(hero, /href="https:\/\/zalo\.me\/486963102711723289"/);
+  const main = read("vi/index.html").match(/<main[\s\S]*<\/main>/)![0];
+  assert.ok(main.indexOf('id="featured"') < main.indexOf('id="findings"'));
+});
+
+test("pinned: one card for projects, one for jobs, each with an icon", () => {
+  for (const path of ["index.html", "vi/index.html", "vi/projects/hao-dat-erp/index.html"]) {
     const pins = read(path).match(/<aside aria-label="(?:Pinned|Ghim)"[\s\S]*?<\/aside>/)![0];
-    assert.match(pins, /projects\/colliedesk/, path);
+    const cards = [...pins.matchAll(/<section[\s\S]*?<\/section>/g)].map(m => m[0]);
+    assert.equal(cards.length, 3, path);
+    for (const card of cards) assert.match(card, /<svg/, path);
+    assert.match(cards[1], /Chinh-Hoang-CV-AI-Backend\.pdf/, path);
   }
+});
+
+test("the software directory lists 50 products with their source and the date of the check", () => {
+  for (const path of ["directories/business-software-vietnam/index.html", "vi/directories/business-software-vietnam/index.html"]) {
+    const main = read(path).match(/<main[\s\S]*<\/main>/)![0];
+    assert.equal([...main.matchAll(/data-product="/g)].length, 50, path);
+    assert.match(main, /data-product="kiotviet"[^<]*<a href="https:\/\/www\.kiotviet\.vn\/phi-dich-vu"[\s\S]{0,400}?270\.000đ/, path);
+    assert.match(main, /datetime="2026-12-31"/, path);
+    assert.match(main, /HC Labs/, path);
+    assert.match(main, /Cogover/, path);
+  }
+  assert.ok(sitemapUrls().includes(`${SITE}/vi/directories/business-software-vietnam/`));
 });
 
 test("no post names a customer", () => {

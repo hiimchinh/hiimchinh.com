@@ -5,7 +5,11 @@ import type { Locale } from "@/utils/locale-posts";
  * it or can open what is behind it.
  */
 export type HomeCopy = {
-  status: string;
+  /** The first thing to press: Zalo in Vietnamese, email in English. */
+  contact: string;
+  contactUrl: string;
+  how: string;
+  howUrl: string;
   greeting: string;
   lead: string;
   paragraph: string;
@@ -34,6 +38,9 @@ export type HomeCopy = {
   };
 };
 
+/** HC Labs on Zalo, the same address as on hclabs.co. */
+const ZALO = "https://zalo.me/486963102711723289";
+
 /** The CV the site hands out. Source and conventions live in the job-search folder. */
 export const CV_PDF = "/Chinh-Hoang-CV-AI-Backend.pdf";
 
@@ -42,12 +49,15 @@ export const PHOTO = "/chinh-hoang.jpg";
 
 export const home: Record<Locale, HomeCopy> = {
   en: {
-    status: "Open to remote roles: AI / backend engineer",
+    contact: "Tell me about it",
+    contactUrl: "mailto:chinh@hiimchinh.com",
+    how: "See what I built for Hảo Đạt",
+    howUrl: "/projects/hao-dat-erp/",
     greeting: "Hi, I'm Chinh.",
-    lead: "I put AI agents into real operations and measure what they do.",
+    lead: "Your company still runs on spreadsheets and chat, and it is getting messy? I build the software that takes over.",
     paragraph:
-      "Seven years at Stringee (2019 – Nov 2026), on communication APIs and the StringeeX contact center.",
-    stackLine: "Go, TypeScript, PostgreSQL · Hanoi, UTC+7",
+      "The Hảo Đạt tea cooperative runs on a system my company, HC Labs, built: orders, stock, deliveries and payments in one place.",
+    stackLine: "Before HC Labs I spent seven years at Stringee. Hanoi, UTC+7.",
     cv: "View CV",
     email: "Email me",
     heatmapTitle: "2026, day by day",
@@ -90,12 +100,15 @@ export const home: Record<Locale, HomeCopy> = {
     },
   },
   vi: {
-    status: "Đang tìm việc remote: AI / backend engineer",
+    contact: "Nhắn Zalo cho mình",
+    contactUrl: ZALO,
+    how: "Xem cách mình làm",
+    howUrl: "https://hclabs.co/viet-phan-mem-theo-yeu-cau/",
     greeting: "Chào bạn, mình là Chính.",
-    lead: "Mình cho AI agent làm việc thật, rồi đo xem nó làm được tới đâu.",
+    lead: "Công ty còn chạy bằng Excel với Zalo mà bắt đầu rối rồi thì mình làm phần mềm riêng cho.",
     paragraph:
-      "Trước đó mình làm ở Stringee 7 năm (2019 – 11/2026), mảng API gọi điện, nhắn tin với tổng đài StringeeX.",
-    stackLine: "Go, TypeScript, PostgreSQL · Hà Nội, UTC+7",
+      "HTX Chè Hảo Đạt đang chạy trên hệ thống HC Labs, công ty của mình, làm: đơn, kho, giao hàng với tiền về nằm chung một chỗ.",
+    stackLine: "Trước đó mình làm ở Stringee 7 năm. Hiện ở Hà Nội.",
     cv: "Xem CV",
     email: "Gửi email",
     heatmapTitle: "2026, từng ngày",

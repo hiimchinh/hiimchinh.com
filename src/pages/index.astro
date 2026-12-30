@@ -5,6 +5,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import ContributionHeatmap from "@/components/home/ContributionHeatmap.astro";
 import Findings from "@/components/home/Findings.astro";
+import Pins from "@/components/Pins.astro";
 import SiteTree from "@/components/SiteTree.astro";
 import FeaturedProject from "@/components/home/FeaturedProject.astro";
 import ProjectRow from "@/components/home/ProjectRow.astro";
@@ -12,7 +13,7 @@ import { getLocalizedPosts, toLocale } from "@/utils/getLocalizedPosts";
 import { getProjects } from "@/utils/getProjects";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { contributionGrid } from "@/utils/contribution-grid";
-import { CV_PDF, PHOTO, home } from "@/data/home";
+import { PHOTO, home } from "@/data/home";
 import { contributions } from "@/data/contributions";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -42,7 +43,6 @@ const pinPosts = sortedPosts.map(({ id, data, filePath }) => ({
 const grid = contributionGrid(contributions.days, pinPosts);
 
 const homePath = getRelativeLocaleUrl(locale, "");
-const email = config.socials.find(s => s.name === "mail")?.url;
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -50,7 +50,7 @@ const personJsonLd = {
   alternateName: "Hoàng Minh Chính",
   url: config.site.url,
   image: new URL(PHOTO, config.site.url).href,
-  jobTitle: "AI / backend engineer",
+  jobTitle: "Founder of HC Labs, software engineer",
   sameAs: config.socials.filter(s => s.name !== "mail").map(s => s.url),
 };
 const projects = await getProjects(locale);
@@ -85,24 +85,18 @@ const featured = projects.find(project => project.data.cover);
         <p class="mt-4">{copy.paragraph}</p>
         <p class="text-muted-foreground mt-1">{copy.stackLine}</p>
         <div class="mt-6 flex flex-wrap items-center gap-2.5">
-          <a href={CV_PDF} class="btn solid">{copy.cv}</a>
-          {
-            email && (
-              <a href={email} class="btn">
-                {copy.email}
-              </a>
-            )
-          }
-          <span class="status text-good ms-1 inline-flex items-center gap-2">
-            <span class="dot" aria-hidden="true"></span>
-            {copy.status}
-          </span>
+          <a href={copy.contactUrl} class="btn solid">{copy.contact}</a>
+          <a href={copy.howUrl} class="btn">{copy.how}</a>
         </div>
       </section>
 
-      <Findings {copy} postCount={sortedPosts.length} />
-
       {featured && <FeaturedProject project={featured} />}
+
+      <div class="mt-14 xl:hidden">
+        <Pins inline />
+      </div>
+
+      <Findings {copy} postCount={sortedPosts.length} />
 
       <SiteTree variant="inline" />
 
@@ -123,20 +117,6 @@ const featured = projects.find(project => project.data.cover);
   </main>
   <Footer />
 </Layout>
-
-<style>
-  .status {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-  }
-  .dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    flex: none;
-    border-radius: 999px;
-    background: var(--color-good);
-  }
-</style>
 
 <script>
   document.addEventListener("astro:page-load", () => {

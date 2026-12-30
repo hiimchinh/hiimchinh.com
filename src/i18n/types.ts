@@ -15,6 +15,8 @@ export interface UIStrings {
     label: string;
     kinds: Record<PostKind, string>;
     faq: string;
+    directories: string;
+    directoriesDesc: string;
   };
   project: {
     status: string;
@@ -29,9 +31,11 @@ export interface UIStrings {
   };
   pins: {
     title: string;
+    project: string;
+    projectText: string;
     hire: string;
     hireText: string;
-    latest: string;
+    openList: string;
   };
   post: {
     publishedAt: string;

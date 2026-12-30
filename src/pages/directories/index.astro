@@ -1,0 +1,48 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import { directories } from "@/data/directories";
+import { toLocale } from "@/utils/getLocalizedPosts";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+
+<Layout
+  title={`${t.tree.directories} | ${config.site.title}`}
+  description={t.tree.directoriesDesc}
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle={t.tree.directories} pageDesc={t.tree.directoriesDesc}>
+    <ul>
+      {
+        directories.map(({ slug, title, short, count }) => (
+          <li class="border-border border-b">
+            <a
+              href={getRelativeLocaleUrl(locale, `directories/${slug}`)}
+              class="hover:bg-stage flex items-baseline justify-between gap-4 px-1.5 py-4"
+            >
+              <span>
+                <span class="font-semibold">{title[locale]}</span>
+                <span class="text-muted-foreground mt-1 block text-sm">
+                  {short[locale]}
+                </span>
+              </span>
+              <span class="text-muted-foreground font-mono text-sm">
+                {count}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Main>
+  <Footer />
+</Layout>
