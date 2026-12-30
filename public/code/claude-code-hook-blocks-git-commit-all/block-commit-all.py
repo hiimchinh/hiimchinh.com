@@ -13,7 +13,7 @@ QUOTED_OR_COMMENT = re.compile(r"""('[^']*'|"(?:\\.|[^"\\])*")|(?<![^\s;&|()])#[
 
 
 def stages_all(cmd):
-    cmd = HEREDOC.sub("", cmd)
+    cmd = HEREDOC.sub("", cmd).replace("\\\n", " ")
     cmd = QUOTED_OR_COMMENT.sub(lambda m: m.group(1) or "", cmd)
     lex = shlex.shlex(cmd.replace("\n", ";"), posix=True, punctuation_chars=True)
     lex.whitespace_split = True
