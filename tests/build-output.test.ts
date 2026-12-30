@@ -307,3 +307,13 @@ test("each finding on the home page opens a post that contains its number", () =
     }
   }
 });
+
+test("the home page shows my photo and names it in the Person data", () => {
+  assert.ok(exists("chinh-hoang.jpg"));
+  for (const path of ["index.html", "vi/index.html"]) {
+    const hero = read(path).match(/<section[^>]*id="hero"[\s\S]*?<\/section>/)![0];
+    assert.match(hero, /<img[^>]+src="\/chinh-hoang\.jpg"[^>]+alt="[^"]+"/, path);
+  }
+  const person = jsonLdOf(read("index.html")).find(d => d["@type"] === "Person");
+  assert.equal(person.image, `${SITE}/chinh-hoang.jpg`);
+});

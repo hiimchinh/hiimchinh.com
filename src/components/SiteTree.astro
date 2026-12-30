@@ -10,6 +10,7 @@ import { getPostUrl } from "@/utils/getPostPaths";
 import { splitLocale } from "@/utils/locale-posts";
 import { groupByKind } from "@/utils/site-tree";
 import { stripLocale } from "@/utils/withBase";
+import { PHOTO } from "@/data/home";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -70,7 +71,7 @@ const Wrapper = variant === "side" ? "aside" : "section";
         aria-current={current(url(""))}
         class="mb-3 flex items-center gap-2.5 px-2 font-semibold"
       >
-        <img src="/favicon.svg" alt="" width="26" height="26" />
+        <img src={PHOTO} alt="" width="28" height="28" class="rounded-full" />
         {config.site.title}
       </a>
     )

@@ -47,6 +47,9 @@ export type HomeCopy = {
 /** The CV the site hands out. Source and conventions live in the job-search folder. */
 export const CV_PDF = "/Chinh-Hoang-CV-AI-Backend.pdf";
 
+/** The owner's GitHub profile photo. */
+export const PHOTO = "/chinh-hoang.jpg";
+
 export const home: Record<Locale, HomeCopy> = {
   en: {
     status: "Open to remote roles: AI / backend engineer",
