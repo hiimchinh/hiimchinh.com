@@ -16,26 +16,83 @@ export type Product = {
 
 type Text = Record<Locale, string>;
 
-/** Directories on the site; each has a page of the same name. */
-export const directories: {
-  slug: string;
-  title: Text;
-  short: Text;
-  count: number;
-}[] = [
+/**
+ * Software of ours that anyone can open today. The site tree links to it from
+ * every page, so a visitor and a search engine always find the way to us. Add a
+ * tool when it is public; goixenang.com stays out.
+ */
+export const ownSoftware: { url: string; title: Text; short: Text }[] = [
   {
-    slug: "business-software-vietnam",
-    title: {
-      en: "Business software in Vietnam",
-      vi: "Phần mềm cho doanh nghiệp",
-    },
+    url: "https://hclabs.co/viet-phan-mem-theo-yeu-cau/",
+    title: { en: "Custom business software", vi: "Phần mềm làm riêng" },
     short: {
-      en: "What 50 products cost, from the vendors' own pages",
-      vi: "50 phần mềm giá bao nhiêu, lấy từ trang của hãng",
+      en: "For companies that run on spreadsheets and Zalo: orders, stock, deliveries, payments.",
+      vi: "Cho công ty đang chạy bằng Excel với Zalo: đơn, kho, giao hàng, tiền về, công nợ.",
     },
-    count: software.products.length,
+  },
+  {
+    url: "https://colliedesk.com/",
+    title: { en: "Colliedesk", vi: "Colliedesk" },
+    short: {
+      en: "Open-source help desk for small support teams. One flat price for the whole team.",
+      vi: "Help desk open-source cho team support nhỏ. Một giá cho cả team, không tính theo đầu người.",
+    },
+  },
+  {
+    url: "https://hclabs.co/kiem-tra-website/",
+    title: { en: "Website check", vi: "Kiểm tra website" },
+    short: {
+      en: "Paste your address and see what is wrong with the site. In Vietnamese.",
+      vi: "Dán địa chỉ website vào là biết đang lỗi chỗ nào.",
+    },
+  },
+  {
+    url: "https://ocop.hclabs.co/",
+    title: { en: "OCOP score", vi: "Chấm OCOP" },
+    short: {
+      en: "Score a product against Vietnam's 2026 OCOP criteria. Free, no sign-up.",
+      vi: "Tự chấm sản phẩm được mấy sao OCOP theo bộ tiêu chí 2026. Miễn phí, không cần đăng ký.",
+    },
+  },
+  {
+    url: "https://colliedesk.com/migrate",
+    title: { en: "Help desk export", vi: "Lấy dữ liệu help desk" },
+    short: {
+      en: "Get every ticket and reply out of Freshdesk, Zendesk or Help Scout.",
+      vi: "Lấy hết ticket với câu trả lời ra khỏi Freshdesk, Zendesk hay Help Scout.",
+    },
+  },
+  {
+    url: "https://github.com/hiimchinh/thue-ho",
+    title: { en: "Thuế Hộ", vi: "Thuế Hộ" },
+    short: {
+      en: "Vietnam's household business tax rules as code, each number with its legal source.",
+      vi: "Luật thuế hộ kinh doanh viết thành code, số nào cũng dẫn về văn bản gốc.",
+    },
+  },
+  {
+    url: "https://github.com/hclabsco/laravel-model-sync",
+    title: { en: "Laravel Model Sync", vi: "Laravel Model Sync" },
+    short: {
+      en: "Laravel Go models from your database, with a CI check when they drift.",
+      vi: "Sinh model Laravel Go từ database có sẵn, lệch là CI báo ngay.",
+    },
   },
 ];
+
+/** The price list: a page of ours that people search for. */
+export const priceList = {
+  slug: "business-software-vietnam",
+  title: {
+    en: "Business software in Vietnam: prices",
+    vi: "Phần mềm cho doanh nghiệp: giá bao nhiêu",
+  } satisfies Text,
+  navTitle: { en: "50 software prices", vi: "Giá 50 phần mềm" } satisfies Text,
+  short: {
+    en: "What 50 products cost, from the vendors' own pages",
+    vi: "50 phần mềm giá bao nhiêu, lấy từ trang của hãng",
+  } satisfies Text,
+};
 
 export const softwareCheckedAt = software.checkedAt;
 export const softwareProducts = software.products as Product[];
@@ -93,7 +150,9 @@ export const priceChanges: { url: string; text: Text }[] = [
 export const softwareCopy = {
   en: {
     intro:
-      "The lowest paid price each vendor shows on its own site. Open the name to see the page it came from.",
+      "The lowest paid price each vendor shows on its own site, with the page it came from.",
+    ours: "Made by us",
+    source: "source",
     changes: "Changing price now",
     checked: "Checked on",
     free: "free plan",
@@ -106,7 +165,9 @@ export const softwareCopy = {
   },
   vi: {
     intro:
-      "Giá trả phí thấp nhất mà hãng để trên trang của họ. Bấm vào tên là ra đúng trang mình lấy giá.",
+      "Giá trả phí thấp nhất mà hãng để trên trang của họ, dòng nào cũng có nguồn.",
+    ours: "Bên mình làm",
+    source: "nguồn",
     changes: "Đang đổi giá",
     checked: "Kiểm ngày",
     free: "có gói miễn phí",

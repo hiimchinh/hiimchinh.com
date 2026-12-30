@@ -30,8 +30,11 @@ another pnpm globally and never commit a lockfile written by another version.
   most 28 characters.
 - The body of a project file is its page. `cover` is a screen with simulated
   data only; the first project with one is featured on the home page.
-- Directories: `src/data/directories.ts` plus one JSON per list. Every price must
-  come from the vendor's own page and carry its link; keep the disclosure line.
+- Directories (`src/data/directories.ts`): `ownSoftware` is our own public software,
+  linked from every page (owner, 31 December 2026: it is there to send people and
+  links to us). The price list is a page people search for: our software comes
+  first, every price has its source with `rel="nofollow"`, and the disclosure
+  line stays.
 - Quick answers (`/faq/`): `src/data/faq.ts`. Findings on the
   home page: `src/data/findings.ts`; each number must appear in its post.
 - Projects (portfolio): `src/content/projects/en/<slug>.md`, sorted by `order`.

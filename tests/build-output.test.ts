@@ -288,7 +288,9 @@ test("the software directory lists 50 products with their source and the date of
   for (const path of ["directories/business-software-vietnam/index.html", "vi/directories/business-software-vietnam/index.html"]) {
     const main = read(path).match(/<main[\s\S]*<\/main>/)![0];
     assert.equal([...main.matchAll(/data-product="/g)].length, 50, path);
-    assert.match(main, /data-product="kiotviet"[^<]*<a href="https:\/\/www\.kiotviet\.vn\/phi-dich-vu"[\s\S]{0,400}?270\.000đ/, path);
+    const row = main.match(/<li[^>]*data-product="kiotviet"[\s\S]*?<\/li>/)![0];
+    assert.match(row, /270\.000đ/, path);
+    assert.match(row, /href="https:\/\/www\.kiotviet\.vn\/phi-dich-vu"/, path);
     assert.match(main, /datetime="2026-12-31"/, path);
     assert.match(main, /HC Labs/, path);
     assert.match(main, /Cogover/, path);
@@ -351,5 +353,38 @@ test("the home page proves the work with a link a visitor can open, not with com
     assert.doesNotMatch(main, /gh api|id="receipts"/, path);
     const heatmap = main.match(/<section[^>]*id="heatmap"[\s\S]*?<\/section>/)![0];
     assert.match(heatmap, /href="https:\/\/github\.com\/search\?q=author%3Ahiimchinh[^"]*type=pullrequests"/, path);
+  }
+});
+
+const OWN = [
+  "https://hclabs.co/viet-phan-mem-theo-yeu-cau/",
+  "https://colliedesk.com/",
+  "https://hclabs.co/kiem-tra-website/",
+  "https://ocop.hclabs.co/",
+  "https://colliedesk.com/migrate",
+  "https://github.com/hiimchinh/thue-ho",
+  "https://github.com/hclabsco/laravel-model-sync",
+];
+const linkTo = (html: string, url: string) =>
+  [...html.matchAll(/<a\s[^>]*>/g)].map(m => m[0]).find(a => a.includes(`href="${url}"`));
+
+test("the directory is our own software: every page links to it with plain links", () => {
+  for (const path of ["vi/index.html", "vi/directories/index.html", "vi/posts/index.html"]) {
+    const tree = read(path).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)![0];
+    for (const url of OWN) {
+      const link = linkTo(tree, url);
+      assert.ok(link, `${path} does not link ${url}`);
+      assert.doesNotMatch(link, /nofollow/, url);
+    }
+    assert.doesNotMatch(read(path), /goixenang/, path);
+  }
+  for (const url of OWN) assert.ok(linkTo(read("vi/directories/index.html").match(/<main[\s\S]*<\/main>/)![0], url), url);
+});
+
+test("the price list puts our software first and gives other vendors no search credit", () => {
+  const main = read("vi/directories/business-software-vietnam/index.html").match(/<main[\s\S]*<\/main>/)![0];
+  assert.ok(main.indexOf(OWN[0]) > 0 && main.indexOf(OWN[0]) < main.indexOf('data-product="'));
+  for (const [link, url] of main.matchAll(/<a\s[^>]*href="(https?:[^"]+)"[^>]*>/g)) {
+    if (!/hclabs\.co|colliedesk\.com/.test(url)) assert.match(link, /rel="nofollow/, url);
   }
 });

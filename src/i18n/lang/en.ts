@@ -21,7 +21,7 @@ export default {
     },
     faq: "Quick answers",
     directories: "Directories",
-    directoriesDesc: "Lists I check myself, with a source for every line.",
+    directoriesDesc: "Software HC Labs and I made, open to use today.",
   },
   project: {
     status: "status",
@@ -41,6 +41,8 @@ export default {
       "Orders in one file, payments in another, and nobody sure who still owes you? Tell me where it hurts.",
     hire: "Hire me",
     hireText: "I also take remote roles as an AI or backend engineer.",
+    list: "Software we made",
+    listText: "Some of it is free, open it and use it.",
     openList: "Open the list",
   },
   post: {

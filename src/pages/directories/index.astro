@@ -5,13 +5,25 @@ import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
-import { directories } from "@/data/directories";
+import { ownSoftware, priceList } from "@/data/directories";
 import { toLocale } from "@/utils/getLocalizedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
+const rows = [
+  ...ownSoftware.map(({ url, title, short }) => ({
+    href: url,
+    title: title[locale],
+    short: short[locale],
+  })),
+  {
+    href: getRelativeLocaleUrl(locale, `directories/${priceList.slug}`),
+    title: priceList.title[locale],
+    short: `${priceList.short[locale]}.`,
+  },
+];
 ---
 
 <Layout
@@ -23,20 +35,12 @@ const t = useTranslations(locale);
   <Main pageTitle={t.tree.directories} pageDesc={t.tree.directoriesDesc}>
     <ul>
       {
-        directories.map(({ slug, title, short, count }) => (
+        rows.map(({ href, title, short }) => (
           <li class="border-border border-b">
-            <a
-              href={getRelativeLocaleUrl(locale, `directories/${slug}`)}
-              class="hover:bg-stage flex items-baseline justify-between gap-4 px-1.5 py-4"
-            >
-              <span>
-                <span class="font-semibold">{title[locale]}</span>
-                <span class="text-muted-foreground mt-1 block text-sm">
-                  {short[locale]}
-                </span>
-              </span>
-              <span class="text-muted-foreground font-mono text-sm">
-                {count}
+            <a href={href} class="group hover:bg-stage block px-1.5 py-4">
+              <span class="group-hover:text-accent font-semibold">{title}</span>
+              <span class="text-muted-foreground mt-1 block text-sm">
+                {short}
               </span>
             </a>
           </li>

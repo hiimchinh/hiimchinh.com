@@ -5,7 +5,8 @@ import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Footer from "@/components/Footer.astro";
 import {
-  directories,
+  ownSoftware,
+  priceList,
   priceChanges,
   softwareCheckedAt,
   softwareCopy,
@@ -19,8 +20,8 @@ import config from "@/config";
 
 const locale = toLocale(Astro.currentLocale);
 const copy = softwareCopy[locale];
-const page = directories.find(d => d.slug === "business-software-vietnam")!;
-const title = page.title[locale];
+const title = priceList.title[locale];
+const ours = ownSoftware.slice(0, 2);
 const checked = new Date(softwareCheckedAt).toLocaleDateString(
   locale === "vi" ? "vi-VN" : "en-GB",
   { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }
@@ -35,7 +36,7 @@ const noteOf = (product: Product) =>
 
 <Layout
   title={`${title} | ${config.site.title}`}
-  description={`${page.short[locale]}. ${copy.checked} ${checked}.`}
+  description={`${priceList.short[locale]}. ${copy.checked} ${checked}.`}
 >
   <Header />
   <Breadcrumb />
@@ -48,6 +49,26 @@ const noteOf = (product: Product) =>
     </p>
 
     <section class="mt-10">
+      <div class="sec"><h2>{copy.ours}</h2></div>
+      <ul>
+        {
+          ours.map(({ url, title, short }) => (
+            <li class="border-border border-b">
+              <a href={url} class="group hover:bg-stage block px-1.5 py-3">
+                <span class="group-hover:text-accent font-semibold">
+                  {title[locale]}
+                </span>
+                <span class="text-muted-foreground mt-0.5 block text-sm">
+                  {short[locale]}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-10">
       <div class="sec"><h2>{copy.changes}</h2></div>
       <ul>
         {
@@ -55,6 +76,7 @@ const noteOf = (product: Product) =>
             <li class="border-border border-b">
               <a
                 href={url}
+                rel="nofollow"
                 class="hover:bg-stage hover:text-accent block px-1.5 py-3"
               >
                 {text[locale]}
@@ -80,12 +102,17 @@ const noteOf = (product: Product) =>
                   data-product={product.slug}
                   class="border-border grid gap-x-4 border-b px-1.5 py-2.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]"
                 >
-                  <a
-                    href={product.source}
-                    class="hover:text-accent font-medium"
-                  >
-                    {product.name}
-                  </a>
+                  <span>
+                    <span class="font-medium">{product.name}</span>{" "}
+                    <a
+                      href={product.source}
+                      rel="nofollow"
+                      aria-label={`${copy.source}: ${product.name}`}
+                      class="text-muted-foreground hover:text-accent text-xs underline decoration-dashed underline-offset-4"
+                    >
+                      {copy.source}
+                    </a>
+                  </span>
                   {product.price ? (
                     <span class="text-sm">
                       <span class="font-mono font-semibold">

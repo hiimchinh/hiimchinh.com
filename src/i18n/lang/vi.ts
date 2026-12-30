@@ -21,7 +21,7 @@ export default {
     },
     faq: "Hỏi nhanh",
     directories: "Danh bạ",
-    directoriesDesc: "Mấy danh sách mình tự kiểm, dòng nào cũng có nguồn.",
+    directoriesDesc: "Phần mềm bên mình làm, mở ra là dùng được.",
   },
   project: {
     status: "trạng thái",
@@ -42,6 +42,8 @@ export default {
     hire: "Mình cũng nhận việc",
     hireText:
       "Việc remote mảng AI hoặc backend. Bên bạn cần thì nhắn mình nha.",
+    list: "Phần mềm bên mình làm",
+    listText: "Có cái miễn phí, mở ra là dùng được luôn.",
     openList: "Xem danh sách",
   },
   post: {

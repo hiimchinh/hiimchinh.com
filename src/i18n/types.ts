@@ -35,6 +35,8 @@ export interface UIStrings {
     projectText: string;
     hire: string;
     hireText: string;
+    list: string;
+    listText: string;
     openList: string;
   };
   post: {

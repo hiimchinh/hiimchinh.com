@@ -8,7 +8,6 @@ import IconList from "@/assets/icons/IconList.svg";
 import IconMessage from "@/assets/icons/IconMessage.svg";
 import IconPin from "@/assets/icons/IconPin.svg";
 import { CV_PDF, home } from "@/data/home";
-import { directories } from "@/data/directories";
 import { toLocale } from "@/utils/getLocalizedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -20,7 +19,6 @@ const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const copy = home[locale];
 const email = config.socials.find(s => s.name === "mail")!.url;
-const [directory] = directories;
 const Wrapper = inline ? "div" : "aside";
 const icon: ComponentProps<typeof IconPin> = { width: 16, height: 16 };
 ---
@@ -50,12 +48,9 @@ const icon: ComponentProps<typeof IconPin> = { width: 16, height: 16 };
     </div>
   </section>
   <section class="pin">
-    <h2><IconList {...icon} />{directory.title[locale]}</h2>
-    <p>{directory.short[locale]}.</p>
-    <a
-      class="btn"
-      href={getRelativeLocaleUrl(locale, `directories/${directory.slug}`)}
-    >
+    <h2><IconList {...icon} />{t.pins.list}</h2>
+    <p>{t.pins.listText}</p>
+    <a class="btn" href={getRelativeLocaleUrl(locale, "directories")}>
       {t.pins.openList}
     </a>
   </section>

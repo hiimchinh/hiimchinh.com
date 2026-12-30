@@ -4,7 +4,7 @@
 // screens, where there is no room for a column.
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Socials from "@/components/Socials.astro";
-import { directories } from "@/data/directories";
+import { ownSoftware, priceList } from "@/data/directories";
 import { getLocalizedPosts, toLocale } from "@/utils/getLocalizedPosts";
 import { getProjects } from "@/utils/getProjects";
 import { getPostUrl } from "@/utils/getPostPaths";
@@ -33,10 +33,16 @@ const groups = [
   },
   {
     label: t.tree.directories,
-    items: directories.map(({ slug, title }) => ({
-      href: url(`directories/${slug}`),
-      label: title[toLocale(locale)],
-    })),
+    items: [
+      ...ownSoftware.map(({ url, title }) => ({
+        href: url,
+        label: title[toLocale(locale)],
+      })),
+      {
+        href: url(`directories/${priceList.slug}`),
+        label: priceList.navTitle[toLocale(locale)],
+      },
+    ],
   },
   ...groupByKind(await getLocalizedPosts(locale)).map(({ kind, posts }) => ({
     label: t.tree.kinds[kind],
@@ -55,7 +61,9 @@ const links = [
 const bare = (path: string) =>
   stripLocale(path, "vi").replace(/^\/+|\/+$/g, "");
 const current = (href: string) =>
-  bare(Astro.url.pathname) === bare(href) ? "page" : undefined;
+  href.startsWith("/") && bare(Astro.url.pathname) === bare(href)
+    ? "page"
+    : undefined;
 const isOpen = (group: (typeof groups)[number], index: number) =>
   index === 0 || group.items.some(item => current(item.href));
 const Wrapper = variant === "side" ? "aside" : "section";

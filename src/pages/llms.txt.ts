@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import config from "@/config";
-import { directories } from "@/data/directories";
+import { ownSoftware, priceList } from "@/data/directories";
 import { getLocalizedPosts } from "@/utils/getLocalizedPosts";
 import { getProjects } from "@/utils/getProjects";
 import { splitLocale } from "@/utils/locale-posts";
@@ -34,10 +34,8 @@ export const GET: APIRoute = async () => {
     "",
     "## Directories",
     "",
-    ...directories.map(
-      d =>
-        `- [${d.title.en}](${new URL(`directories/${d.slug}/`, site).href}): ${d.short.en}`
-    ),
+    ...ownSoftware.map(d => `- [${d.title.en}](${d.url}): ${d.short.en}`),
+    `- [${priceList.title.en}](${new URL(`directories/${priceList.slug}/`, site).href}): ${priceList.short.en}`,
     "",
     "## Optional",
     "",
