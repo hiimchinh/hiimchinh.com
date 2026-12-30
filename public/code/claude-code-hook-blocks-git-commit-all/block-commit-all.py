@@ -19,10 +19,12 @@ def stages_all(cmd):
     lex = shlex.shlex(cmd.replace("\n", ";"), posix=True, punctuation_chars=True)
     lex.whitespace_split = True
     lex.commenters = ""
+    words = []
     try:
-        words = list(lex)
+        for w in lex:
+            words.append(w)
     except ValueError:
-        return False
+        pass  # an unclosed quote further on: judge what was read before it
     seg = []
     for w in words + [";"]:
         if re.fullmatch(r"[;&|()]+", w):
