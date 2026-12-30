@@ -269,10 +269,11 @@ test("the tree marks the open page and the pinned project is never the one on sc
   }
 });
 
-test("the anonymous ERP case study is not tied to Hảo Đạt", () => {
-  assert.doesNotMatch(read("projects/hao-dat-erp/index.html").match(/<main[\s\S]*<\/main>/)![0], /one-customer-one-erp/);
-  const post = read("posts/one-customer-one-erp/index.html").match(/<main[\s\S]*<\/main>/)![0];
-  assert.doesNotMatch(post, /Hảo Đạt|hao-dat/);
+test("no post names a customer", () => {
+  for (const url of sitemapUrls().filter(url => /\/posts\/./.test(url))) {
+    const post = read(`${new URL(url).pathname.slice(1)}index.html`).match(/<main[\s\S]*<\/main>/)![0];
+    assert.doesNotMatch(post, /Hảo Đạt|hao-dat/, url);
+  }
 });
 
 test("every page carries the site tree with a count that matches its entries", () => {

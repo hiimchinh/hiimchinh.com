@@ -40,7 +40,7 @@ test("public copy does not name own companies, side products or customers", asyn
   assert.deepEqual(await offendersFor(NAMED), []);
 });
 
-test("Hảo Đạt is named as a project, never in a post with internal numbers", async () => {
+test("a customer is named as a project, never in a post", async () => {
   const files = await offendersFor(HAO_DAT);
   assert.ok(files.some(file => file.endsWith("projects/en/hao-dat-erp.md")));
   assert.deepEqual(
