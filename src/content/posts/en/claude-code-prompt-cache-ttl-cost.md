@@ -8,6 +8,8 @@ readerCheck:
   total: 5
 tags: ["ai-agents", "claude-code", "cost", "prompt-caching"]
 audience: "Engineers running Claude Code with subagents every day who want to cut cost or usage-limit hits"
+seoTitle: "Claude Code prompt cache: 1 hour or 5 minutes?"
+seoDescription: "On 49 days of my transcripts at API prices, a 5-minute cache raises the main thread's input cost 48.3%; a 1-hour cache cuts the subagents' by 4.3%."
 readerQuestions:
   - "Should I set Claude Code's prompt cache TTL to 1 hour or 5 minutes?"
   - "What else wastes money in a Claude Code setup with subagents?"

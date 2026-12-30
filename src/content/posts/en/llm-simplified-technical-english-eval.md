@@ -12,6 +12,8 @@ factCheck:
   verified: 8
 tags: ["llm", "prompting", "evals"]
 audience: "Engineers who have an LLM or agent write runbooks, handoffs or reports for people and want them easier to read"
+seoTitle: "Does Simplified Technical English shorten LLM output?"
+seoDescription: "I asked Claude Sonnet to write in Simplified Technical English and counted the words. The sentences got shorter; the answers did not."
 readerQuestions:
   - "Does asking an LLM to write in Simplified Technical English make its output shorter?"
   - "What prompt do I use to get ASD-STE100 style output from an LLM?"

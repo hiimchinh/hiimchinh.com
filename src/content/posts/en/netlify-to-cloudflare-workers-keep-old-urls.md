@@ -5,6 +5,8 @@ pubDatetime: 2026-10-14T17:30:00+07:00
 featured: true
 tags: ["cloudflare", "netlify"]
 audience: "Developers with a static site on Netlify who want to move it to Cloudflare Workers"
+seoTitle: "Move a static site from Netlify to Cloudflare Workers"
+seoDescription: "Serve a static site as Workers static assets, keep every old URL with a _redirects file and a test for it, then switch the domain and check it with curl."
 readerQuestions:
   - "Do I need to write any Worker code to host my static site on Cloudflare Workers?"
   - "My site uses Netlify Forms for a contact form. Can I move it to Workers following this guide?"

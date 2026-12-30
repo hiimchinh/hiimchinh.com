@@ -48,6 +48,14 @@ export interface UIStrings {
   footer: {
     copyright: string;
     allRightsReserved: string;
+    /** Reopens the question about counting visits. */
+    cookies: string;
+  };
+  consent: {
+    label: string;
+    text: string;
+    accept: string;
+    decline: string;
   };
   pages: {
     tagTitle: string;
@@ -70,6 +78,7 @@ export interface UIStrings {
   };
   /** Meta descriptions for listing pages; each must be unique on the site. */
   meta: {
+    projectsDesc: string;
     homeDesc: string;
     postsDesc: string;
     tagsDesc: string;

@@ -1,0 +1,29 @@
+---
+import { useTranslations } from "@/i18n";
+
+const t = useTranslations(Astro.currentLocale);
+const button =
+  "border-border hover:border-accent cursor-pointer rounded-md border px-4 py-1.5 text-sm font-medium";
+---
+
+{/* Small and at the bottom, so it never covers what the reader came for. */}
+<div
+  id="consent-banner"
+  hidden
+  role="region"
+  aria-label={t.consent.label}
+  class="bg-background border-border fixed inset-x-4 bottom-4 z-50 rounded-lg border p-4 text-sm shadow-lg sm:right-auto sm:max-w-sm"
+>
+  <p class="mb-3">{t.consent.text}</p>
+  <div class="flex gap-2">
+    <button type="button" data-consent="granted" class={button}>
+      {t.consent.accept}
+    </button>
+    <button type="button" data-consent="denied" class={button}>
+      {t.consent.decline}
+    </button>
+  </div>
+</div>
+<script>
+  import "@/scripts/analytics";
+</script>

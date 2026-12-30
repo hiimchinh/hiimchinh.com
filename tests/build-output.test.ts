@@ -234,3 +234,44 @@ test("the site's contact email is chinh@hiimchinh.com everywhere", () => {
     assert.doesNotMatch(html, /mailto:chinh@hclabs\.co|chinhhoang1196@gmail\.com/, path);
   }
 });
+
+test("every page asks before counting visits, in the page language", () => {
+  for (const path of ["index.html", "posts/translate-file-permissions-linux/index.html", "404.html"]) {
+    const html = read(path);
+    assert.match(html, /id="consent-banner"[^>]*hidden/, path);
+    assert.match(html, /Can I count this visit\?/, path);
+    assert.match(html, /data-consent="granted"/, path);
+    assert.match(html, /data-consent="denied"/, path);
+    assert.match(html, /data-consent-open/, path);
+  }
+  assert.match(read("vi/index.html"), /Cho mình đếm lượt xem nhé\?/);
+});
+
+test("no page loads Google Analytics from its HTML", () => {
+  for (const path of ["index.html", "vi/index.html"]) {
+    assert.doesNotMatch(read(path), /<script[^>]*googletagmanager\.com/, path);
+  }
+});
+
+test("titles, descriptions and headings of every indexed page fit a search result", () => {
+  const unescape = (text: string) =>
+    text.replace(/&#39;/g, "'").replace(/&#34;|&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  const problems: string[] = [];
+  for (const url of sitemapUrls()) {
+    const path = new URL(url).pathname;
+    // The owner's own words are final: a post he finished must never fail here.
+    const post = path.match(/^\/(vi\/)?posts\/([^/]+)\/$/);
+    const source = post && new URL(`../src/content/posts/${post[1] ? "vi" : "en"}/${post[2]}.md`, import.meta.url);
+    if (source && existsSync(source) && /^ownerDone:/m.test(readFileSync(source, "utf8"))) continue;
+    const html = read(`${path.slice(1)}index.html`);
+    const title = [...unescape(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "")].length;
+    const description = [...unescape(descriptionOf(html) ?? "")].length;
+    if (title < 1 || title > 60) problems.push(`${path} title ${title}`);
+    if (description < 70 || description > 160) problems.push(`${path} description ${description}`);
+    const levels = [...html.matchAll(/<h([1-6])[\s>]/g)].map(m => Number(m[1]));
+    levels.forEach((level, i) => {
+      if (i > 0 && level > levels[i - 1] + 1) problems.push(`${path} h${levels[i - 1]} to h${level}`);
+    });
+  }
+  assert.deepEqual(problems, []);
+});
