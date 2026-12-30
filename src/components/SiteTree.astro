@@ -110,10 +110,10 @@ const Wrapper = variant === "side" ? "aside" : "section";
           <summary>
             <a href={group.href} aria-current={current(group.href)}>
               {group.label}
+              <span class="count" data-count={group.items.length}>
+                {group.items.length}
+              </span>
             </a>
-            <span class="count" data-count={group.items.length}>
-              {group.items.length}
-            </span>
           </summary>
           <ul>
             {group.items.map(item => (
@@ -194,6 +194,21 @@ const Wrapper = variant === "side" ? "aside" : "section";
     cursor: pointer;
     list-style: none;
   }
+  /* The row is the link; only the arrow is left to fold the group. */
+  summary {
+    gap: 0;
+    padding: 0;
+  }
+  summary a {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    padding: 0.3rem 0.5rem 0.3rem 0;
+  }
+  summary::before {
+    box-sizing: content-box;
+    padding: 0.3rem 0.5rem;
+  }
   summary::-webkit-details-marker {
     display: none;
   }
@@ -256,12 +271,6 @@ const Wrapper = variant === "side" ? "aside" : "section";
   .leaf:hover {
     background: var(--color-muted);
     color: var(--color-foreground);
-  }
-  /* The arrow folds the group; its name opens the list. */
-  summary a:hover {
-    text-decoration: underline;
-    text-decoration-style: dashed;
-    text-underline-offset: 4px;
   }
   summary:has(a[aria-current="page"]),
   li a[aria-current="page"],

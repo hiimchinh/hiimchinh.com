@@ -404,6 +404,14 @@ test("the tree opens pages of this site; a group's name opens its list", () => {
   }
 });
 
+test("the whole row of a group opens its list, the count included", () => {
+  for (const path of ["index.html", "vi/index.html"]) {
+    const summaries = [...read(path).matchAll(/<summary[\s\S]*?<\/summary>/g)].map(m => m[0]);
+    assert.ok(summaries.length >= 3, path);
+    for (const summary of summaries) assert.match(summary, /<a [^>]*>[\s\S]*data-count=[\s\S]*<\/a>/, path);
+  }
+});
+
 test("only the first group and the group being read are open in the tree", () => {
   const open = (path: string) =>
     [...read(path).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)![0].matchAll(/<details([^>]*)>/g)].map(m => /\bopen\b/.test(m[1]));
