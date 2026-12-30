@@ -297,10 +297,13 @@ test("the FAQ answers who Chinh is, as text and as FAQPage data", () => {
   assert.match(read("llms.txt"), /https:\/\/hiimchinh\.com\/faq\//);
 });
 
-test("the agent log on the home page shows real entries and when they were read", () => {
+test("each finding on the home page opens a post that contains its number", () => {
   for (const path of ["index.html", "vi/index.html"]) {
-    const log = read(path).match(/<section[^>]*id="agent-log"[\s\S]*?<\/section>/)?.[0] ?? "";
-    assert.equal([...log.matchAll(/<li/g)].length, 8, path);
-    assert.match(log, /data-as-of="2026-/, path);
+    const block = read(path).match(/<section[^>]*id="findings"[\s\S]*?<\/section>/)?.[0] ?? "";
+    const rows = [...block.matchAll(/<li[\s\S]*?href="\/(?:vi\/)?posts\/([^"/]+)\/?"[\s\S]*?data-value="([^"]+)"/g)];
+    assert.equal(rows.length, 4, path);
+    for (const [, slug, value] of rows) {
+      assert.ok(read(`posts/${slug}.md`).includes(value), `${slug} lacks ${value}`);
+    }
   }
 });

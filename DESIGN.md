@@ -32,11 +32,11 @@ dark mode, search and accessible defaults. Changed: typography, home page
 - Dark mode follows the system on the first visit; the reader's choice is stored.
 - One accent colour for links and headings. No decorative imagery.
 - Every page works with keyboard only and shows a visible focus ring.
-- Home page order: hero, agent log, featured project, site tree (narrow
-  screens), projects, field reports, contributions, receipts.
+- Home page order: hero, findings, featured project, site tree
+  (narrow screens), projects, contributions, receipts.
 - Site tree (`SiteTree.astro`): everything on the site, grouped and counted. A
   column from 1024px on every page; below that, a block on the home page.
   An empty group is not shown. The contents list of a post sits in the right
   column from 1280px.
-- Agent log: only real entries from `scripts/agent-log.mjs`, with the time they
-  were read. Never generate, repeat or animate entries to look live.
+- Findings: one number, what happened, and the post behind it. No activity feed:
+  the owner found that a log without content tells a reader nothing.

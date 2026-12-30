@@ -30,9 +30,8 @@ another pnpm globally and never commit a lockfile written by another version.
   most 28 characters.
 - The body of a project file is its page. `cover` is a screen with simulated
   data only; the first project with one is featured on the home page.
-- Quick answers (`/faq/`): `src/data/faq.ts`. Agent log: refresh with
-  `node scripts/agent-log.mjs` on the machine that runs the agents;
-  `src/utils/agent-log.ts` is the allowlist of what may be public.
+- Quick answers (`/faq/`): `src/data/faq.ts`. Findings on the
+  home page: `src/data/findings.ts`; each number must appear in its post.
 - Projects (portfolio): `src/content/projects/en/<slug>.md`, sorted by `order`.
   The Vietnamese card uses the same file name under `src/content/projects/vi/`.
 - About page: `src/content/pages/{en,vi}/about.md`. Home hero: `src/data/home.ts`.

@@ -1,0 +1,56 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { findings } from "@/data/findings";
+import type { HomeCopy } from "@/data/home";
+import { toLocale } from "@/utils/getLocalizedPosts";
+import { useTranslations } from "@/i18n";
+
+type Props = { copy: HomeCopy; postCount: number };
+
+const { copy, postCount } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+// Vietnamese writes the unit and the decimal mark its own way.
+const shown = (value: string) =>
+  locale === "vi"
+    ? value
+        .replace(" times", " lần")
+        .replace(" days", " ngày")
+        .replace(".", ",")
+    : value;
+---
+
+<section id="findings" class="mt-14" aria-labelledby="findings-title">
+  <div class="sec">
+    <h2 id="findings-title">{copy.findingsTitle}</h2>
+    <a href={getRelativeLocaleUrl(locale, "posts")}>
+      {t.home.allPosts} ({postCount})
+    </a>
+  </div>
+  <ul>
+    {
+      findings.map(({ slug, value, text }) => (
+        <li class="border-border border-b">
+          <a
+            href={getRelativeLocaleUrl(locale, `posts/${slug}`)}
+            class="group hover:bg-stage grid gap-x-5 gap-y-1 px-1.5 py-4 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto]"
+          >
+            <span
+              data-value={value}
+              class="font-mono text-xl font-semibold tracking-tight whitespace-nowrap"
+            >
+              {shown(value)}
+            </span>
+            <span class="leading-relaxed">{text[locale]}</span>
+            <span
+              aria-hidden="true"
+              class="text-muted-foreground group-hover:text-accent hidden sm:inline"
+            >
+              →
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -34,7 +34,7 @@ export type HomeCopy = {
     yearsSource: string;
   };
   workTitle: string;
-  fieldReports: string;
+  findingsTitle: string;
   months: string[];
   cvPage: {
     title: string;
@@ -82,7 +82,7 @@ export const home: Record<Locale, HomeCopy> = {
       yearsSource: "Employment dates on LinkedIn",
     },
     workTitle: "Work",
-    fieldReports: "Field reports",
+    findingsTitle: "What running AI agents taught me",
     months: [
       "Jan",
       "Feb",
@@ -141,7 +141,7 @@ export const home: Record<Locale, HomeCopy> = {
       yearsSource: "Thời gian làm việc trên LinkedIn",
     },
     workTitle: "Công việc",
-    fieldReports: "Ghi chép từ công việc thật",
+    findingsTitle: "Mình học được gì khi cho AI agent làm thật",
     months: [
       "Th1",
       "Th2",

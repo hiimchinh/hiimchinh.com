@@ -3,9 +3,8 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Card from "@/components/Card.astro";
 import ContributionHeatmap from "@/components/home/ContributionHeatmap.astro";
-import AgentLog from "@/components/home/AgentLog.astro";
+import Findings from "@/components/home/Findings.astro";
 import SiteTree from "@/components/SiteTree.astro";
 import FeaturedProject from "@/components/home/FeaturedProject.astro";
 import ProjectRow from "@/components/home/ProjectRow.astro";
@@ -18,8 +17,6 @@ import { CV_PDF, home } from "@/data/home";
 import { contributions, receipts } from "@/data/receipts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
-
-const { posts: postsConfig } = config;
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
@@ -105,7 +102,7 @@ const featured = projects.find(project => project.data.cover);
         </div>
       </section>
 
-      <AgentLog {formatNumber} />
+      <Findings {copy} postCount={sortedPosts.length} />
 
       {featured && <FeaturedProject project={featured} />}
 
@@ -120,22 +117,6 @@ const featured = projects.find(project => project.data.cover);
         </div>
         <ul>
           {projects.map(project => <ProjectRow {project} />)}
-        </ul>
-      </section>
-
-      <section id="recent-posts" class="mt-14">
-        <div class="sec">
-          <h2>{copy.fieldReports}</h2>
-          <a href={getRelativeLocaleUrl(locale, "posts")}>
-            {t.home.allPosts} ({sortedPosts.length})
-          </a>
-        </div>
-        <ul>
-          {
-            sortedPosts
-              .slice(0, postsConfig.perIndex)
-              .map(data => <Card variant="h3" {...data} />)
-          }
         </ul>
       </section>
 
