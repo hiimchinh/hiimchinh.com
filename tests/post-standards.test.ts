@@ -2,9 +2,13 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import {
+  MAX_BLOCK_LINES,
+  MAX_CODE_LINES,
   MAX_PROSE_WORDS,
+  STANDARD_SINCE,
   STANCE_SINCE,
   WORD_LIMIT_SINCE,
+  codeBlockLines,
   hasDraftNotes,
   postStandardViolations,
   proseWordCount,
@@ -152,6 +156,45 @@ test("proseWordCount ignores frontmatter, comments and code blocks", () => {
     "Four `inline` five.",
   ].join("\n");
   assert.equal(proseWordCount(text), 6);
+});
+
+test("codeBlockLines counts the lines of each fenced block, not the prose", () => {
+  const text = [
+    "---",
+    'title: "x"',
+    "---",
+    "One line.",
+    "```sh",
+    "echo one",
+    "",
+    "echo two",
+    "```",
+    "Prose with `inline` code.",
+    "~~~",
+    "one",
+    "~~~",
+  ].join("\n");
+  assert.deepEqual(codeBlockLines(text), [3, 1]);
+  assert.deepEqual(codeBlockLines("No code."), []);
+});
+
+test("posts since the publishing standard keep long code out of the text", async () => {
+  const offenders: string[] = [];
+  for (const locale of ["en", "vi"]) {
+    const dir = new URL(`../src/content/posts/${locale}/`, import.meta.url);
+    for (const name of await readdir(dir).catch(() => [])) {
+      const text = await readFile(new URL(name, dir), "utf8");
+      const pub = /^pubDatetime:\s*["']?([^"'\n#]+?)["']?\s*(?:#.*)?$/m.exec(text)?.[1];
+      if (!pub || new Date(pub) < STANDARD_SINCE || ownerWrote(text)) continue;
+      const blocks = codeBlockLines(text);
+      const total = blocks.reduce((sum, lines) => sum + lines, 0);
+      const longest = Math.max(0, ...blocks);
+      if (total > MAX_CODE_LINES || longest > MAX_BLOCK_LINES) {
+        offenders.push(`${locale}/${name}: ${total} lines, longest block ${longest}`);
+      }
+    }
+  }
+  assert.deepEqual(offenders, []);
 });
 
 test("posts since the word limit stay within the limit", async () => {

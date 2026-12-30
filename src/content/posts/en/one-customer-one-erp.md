@@ -1,12 +1,12 @@
 ---
 title: "One customer, one ERP: what we built, removed and broke"
-description: "22 staff at a manufacturing business now run orders, stock and delivery in an ERP that did not exist before March 2026. A new order takes a median of 52 seconds. Three modules were deleted within a month, one migration caused 50 minutes of downtime, and a database setting with a burst of reloads made the order list take up to 67 seconds."
+description: "22 staff at a manufacturing business now run orders, stock and delivery in an ERP that did not exist before March 2026. A new order takes a median of 52 seconds. Three modules were deleted within a month, one migration caused 50 minutes of downtime, and on 15 December the order list took up to 67 seconds."
 pubDatetime: 2026-12-24T15:10:00+07:00
 tags: ["erp", "case-study", "postgres"]
 stance: "Run it, measure it, change it; do not debate it up front."
 audience: "Hiring teams for forward-deployed and customer-facing engineers who want to see one customer project end to end"
 readerCheck:
-  date: 2026-12-24
+  date: 2026-12-31
   full: 4
   total: 4
 readerQuestions:
@@ -15,13 +15,13 @@ readerQuestions:
   - "What broke in production, and what changed afterwards?"
   - "How were the numbers measured, and what was not measured?"
 factCheck:
-  date: 2026-12-24
+  date: 2026-12-31
   claims: 17
   verified: 14
   owner: 3
 ---
 
-When I started, this manufacturer had a till app for walk-in sales. Its other orders, its customers and what they owed were not on record. Today 22 of its staff work in the ERP built by my company, HC Labs, and a new order takes a median of 52 seconds to enter.
+When I started, this manufacturer had a till app for walk-in sales. All other orders, the customers and what they owed were not on record. Today 22 of its staff work in the ERP built by my company, HC Labs, and a new order takes a median of 52 seconds to enter.
 
 I led it from the first survey through architecture to releases. The customer is not named here.
 
@@ -31,9 +31,9 @@ Orders, stock by lot, delivery, e-invoices and bank feeds, in one web app that r
 
 ## What we removed
 
-In the first survey I went through production step by step: who does it, what they weigh, what they write down. So I proposed a separate record for each step, and we had built three by 1 July.
+In the first survey I went through production step by step: who does it, what they weigh, what they write down. From that I proposed a module to record each step, and we had built three by 1 July.
 
-On 15 July we deleted all three modules. The pull request removed about 6,400 lines net. Each record said how much of a lot a step had used, but that was a guess by proportion; nobody had weighed it. Staff already filled in one slip when goods left a store and another when they came in. Those slips now link to each other, so a lot can be traced back.
+On 15 July we deleted all three modules, about 6,400 lines net. Each one showed how much of a lot a step had used, but that was an estimate; nobody had weighed it. Staff already filled in one slip when goods left a store and another when they came in. Now those slips link to each other, so a lot can be traced back without the extra records.
 
 That is how I work. Run it, measure it, change it; do not debate it up front.
 
@@ -45,7 +45,7 @@ In September an AI summary of our own metrics said that few bank transfers were 
 
 **25 August, about 50 minutes down.** A migration passed on staging, where the table it touched was empty, and failed on production data. Since 8 September every new migration first runs in CI against a restored production backup, on the customer's own server.
 
-**15 December, an order list that took up to 67 seconds.** PostgreSQL was compiling 96 functions to answer a query that read little data. Each completed stock-out also made the connected screens reload their order queries at once. I turned JIT compilation off for the app's connections and combined reloads that arrive together.
+**15 December, an order list that took up to 67 seconds.** Two causes met. PostgreSQL spent its time compiling the query (its JIT feature) instead of reading a little data. And each completed stock-out made every connected screen reload its orders at once. I turned JIT off for the app and combined reloads that arrive together.
 
 | Order list response | 15 Dec, 16:18 to 16:26 | 24 Dec, 13:41 to 13:59 |
 | ------------------- | ---------------------- | ---------------------- |

@@ -67,7 +67,9 @@ A draft reaches the owner only after gates 0–4 pass. Record each result.
    quote) in the private ledger `blog-ideas/claims/<slug>/ledger.md`, each
    with its source and, for a count or a measurement, the script and exact
    command that reproduce it (kept in the same folder) and the time window
-   ("as of 27 October 2026 13:40 +07"). The post states the same window. Then
+   ("as of 27 October 2026 13:40 +07"). The post states the same window.
+   Proof stays in the ledger: a script, log or output that only shows the work
+   happened never goes in the post. Then
    a fresh subagent on a different model from the writer audits: it gets the
    post, the sources and the commands, but not the writer's verdicts. It must
    open each source and rerun each command; "not recomputed" is UNSUPPORTED.
@@ -91,7 +93,9 @@ A draft reaches the owner only after gates 0–4 pass. Record each result.
    and after, (c) is there a failure or surprise, (d) is there a cost, time or
    trade-off, (e) can 20% of the words go without losing a fact, (f) does the
    post argue its `stance`, a position a competent engineer could disagree
-   with? Pass is yes to a–d and f where they apply and no to e. Put the
+   with? Pass is yes to a–d and f where they apply and no to e. (g) For each code block: can the reader run it, check
+   their own machine with it, or see one idea faster than in a sentence? A
+   block that fails (g) becomes a sentence, a linked file or nothing. Put the
    answers in the PR body.
 5. **Owner edit.** At publish, run
    `node scripts/edit-ratio.mjs <draft at review> <published>` and record
@@ -118,15 +122,19 @@ post moves.
    Never invent one; a new stance is a `DRAFT NOTES` question. The build
    fails on a post from 10 November 2026 without it.
 3. **List their questions.** At least 3 in `readerQuestions`, phrased as that
-   reader would ask an AI assistant. Include one "does this apply to me?" and
-   one "how do I check it worked?".
+   reader would ask an AI assistant. A how-to post includes one "does this
+   apply to me?" and one "how do I check it worked?"; any other post does so
+   only when the reader can run the check on their own machine.
 4. **Write the draft** in the online editor at `/admin/` (Sveltia CMS,
    `public/admin/config.yml`; saving opens the PR of step 5 on branch
    `cms/posts/<slug>`) or with `pnpm new-post "Title"`. It stays
    `draft: true`. Style:
-   task-shaped title ("How to …"), a description that states the result, a
-   "Does this guide apply to you?" section (what does not carry over), numbered
-   steps with real commands, and expected output for each check. Facts come
+   a description that states the result. A how-to post also has a task-shaped
+   title ("How to …"), a "Does this guide apply to you?" section (what does not
+   carry over) and numbered steps with commands the reader can run. Any other
+   post tells what happened, what it means for the reader and what changed. At
+   most 30 lines of code in a post and 15 in one block (the tests fail above
+   that); longer code goes in `public/code/<slug>/` with a link. Facts come
    from the owner or from verified sources; never invent numbers. Notes for the
    owner go in an HTML comment starting with `DRAFT NOTES`.
 5. **Open a PR.** CI comments a preview link where the draft is visible.
@@ -135,7 +143,11 @@ post moves.
    `https://pr-<n>-hiimchinh-com.ch-nh.workers.dev/posts/<slug>.md`. It answers
    each `readerQuestions` entry and grades it FULL (a quoted sentence answers
    the whole question), PARTIAL or NONE. Fix the post and re-run with a new
-   subagent until every question is FULL.
+   subagent until every question is FULL. Then a second fresh subagent, with
+   only the page and started without the owner's instruction files, reads it as
+   the `audience` and lists where it got lost or skipped and what it did with
+   each code block. Fix by cutting first; never add a block to turn a question
+   FULL.
 7. **Record the result** in `readerCheck` (`date`, `full`, `total`).
 8. **Publish** after the owner approves: remove `draft: true` and the
    `DRAFT NOTES` comment, merge. CI ("Owner approval") fails on any pull
@@ -192,7 +204,7 @@ the owner's own words are final. The page says which parts he wrote
    post" steps 1–3 and 6–7 and "Quality gates" 0–4 (the reader check reads the
    draft with the callouts removed), choosing the format the mix is shortest
    of. Owner requirement: short, concise, exact, to the point. One task, at
-   most 600 words, real commands and real output. Leave the opening and the
+   most 600 words and 30 lines of code the reader can use. Leave the opening and the
    opinion as `[!todo]` slots. Write it to `HC/blog-drafts/<slug>.md` with
    `status: draft`, commit only that path, and push. No pull request.
 5. **Report** in Vietnamese, at most 80 words: the drafts that wait, each
