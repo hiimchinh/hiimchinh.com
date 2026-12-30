@@ -13,7 +13,7 @@ factCheck:
   owner: 1
 tags: ["ai-agents", "git", "dotfiles"]
 audience: "Developers who keep their coding agents' rules (CLAUDE.md, AGENTS.md, rule files) in a dotfiles repo that a job commits and pushes automatically"
-seoTitle: "How a dotfiles auto-commit deleted my agents' rules"
+seoTitle: "How a dotfiles auto-commit deleted 3 of my agents' rules"
 seoDescription: "A 15-minute auto-commit pushed a stale copy of my agents' rule folder: 3 of 28 rules deleted, 12 rolled back. What happened, and the check that stops it."
 readerQuestions:
   - "How do I stop an auto-commit job from pushing a broken copy of my agent rules?"

@@ -195,8 +195,9 @@ the owner's own words are final. The page says which parts he wrote
    post" steps 1–3 and 6–7 and "Quality gates" 0–4 (the reader check reads the
    draft with the callouts removed), choosing the format the mix is shortest
    of. Owner requirement: short, concise, exact, to the point. One task, at
-   most 600 words, real commands and real output. Leave the opening and the
-   opinion as `[!todo]` slots. Write it to `HC/blog-drafts/<slug>.md` with
+   most 600 words, real commands and real output. Add `seoTitle` and
+   `seoDescription` when needed ("Writing a post", step 4). Leave the opening
+   and the opinion as `[!todo]` slots. Write it to `HC/blog-drafts/<slug>.md` with
    `status: draft`, commit only that path, and push. No pull request.
 5. **Report** in Vietnamese, at most 80 words: the drafts that wait, each
    with its note path `HC/blog-drafts/<slug>.md` in its own fenced code

@@ -9,7 +9,7 @@ readerCheck:
 tags: ["ai-agents", "claude-code", "git", "hooks"]
 stance: "Agents make the mistakes now, so rules belong in the harness as hooks, defaults and checks, not in advice."
 audience: "Engineers who run coding agents on a server and rely on hooks to keep the agents' git view current"
-seoTitle: "My agents' git freshness hook did nothing for 55 days"
+seoTitle: "My agents' git hook did nothing for at least 55 days"
 seoDescription: "A hook that fetches before my agents read git state looked for ~/Work on a server that keeps repos in ~/work, so it did nothing for at least 55 days."
 readerQuestions:
   - "Why did my coding agent say a branch was not merged when it was?"
