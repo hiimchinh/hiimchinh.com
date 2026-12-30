@@ -291,8 +291,17 @@ test("no post names a customer", () => {
   }
 });
 
+test("the post with a customer's internal figures is off the site, and its address leads to the posts", () => {
+  const slug = "one-customer-one-erp";
+  assert.ok(!exists(`posts/${slug}/index.html`) && !exists(`vi/posts/${slug}/index.html`) && !exists(`posts/${slug}.md`));
+  for (const path of ["index.html", "vi/index.html", "posts/index.html", "rss.xml", "llms.txt", "llms-full.txt", "sitemap-0.xml"]) {
+    assert.doesNotMatch(read(path), new RegExp(slug), path);
+  }
+  assert.match(read("_redirects"), new RegExp(`^/posts/${slug}/ /posts/ 302$`, "m"));
+});
+
 test("every page carries the site tree with a count that matches its entries", () => {
-  for (const path of ["index.html", "vi/index.html", "about/index.html", "posts/one-customer-one-erp/index.html"]) {
+  for (const path of ["index.html", "vi/index.html", "about/index.html", "posts/claude-code-prompt-cache-ttl-cost/index.html"]) {
     const tree = read(path).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)?.[0] ?? "";
     const groups = [...tree.matchAll(/<details[\s\S]*?<\/details>/g)].map(m => m[0]);
     assert.equal(groups.length, 3, path);
@@ -396,7 +405,7 @@ test("only the first group and the group being read are open in the tree", () =>
     [...read(path).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)![0].matchAll(/<details([^>]*)>/g)].map(m => /\bopen\b/.test(m[1]));
   assert.deepEqual(open("vi/index.html"), [true, false, false]);
   assert.deepEqual(open("vi/directories/index.html"), [true, true, false]);
-  assert.deepEqual(open("posts/one-customer-one-erp/index.html"), [true, false, true]);
+  assert.deepEqual(open("posts/claude-code-prompt-cache-ttl-cost/index.html"), [true, false, true]);
 });
 
 test("a list row shows a logo, a name, a state and where it lives", () => {

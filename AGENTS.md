@@ -228,7 +228,9 @@ Rules for daily drafts:
    decision 3 December 2026, after leaving Stringee). The Hảo Đạt tea
    cooperative is the one customer named here (owner, 31 December 2026): use
    only facts and screens already on hclabs.co, never its money or staff
-   figures. A post never names a customer.
+   figures. A post never names a customer, and because the site names this one,
+   a post gives no internal figure of it either: `one-customer-one-erp` went
+   back to draft for that reason (owner, 31 December 2026).
    Name no other customer or side product (Portside, …).
    Chinh still owes Stringee confidentiality: describe only what its products
    say publicly and his own role. No internal numbers, internal systems,
