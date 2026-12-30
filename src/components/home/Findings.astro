@@ -16,6 +16,7 @@ const shown = (value: string) =>
     ? value
         .replace(" times", " lần")
         .replace(" days", " ngày")
+        .replace(/^184$/, "184 việc")
         .replace(".", ",")
     : value;
 ---

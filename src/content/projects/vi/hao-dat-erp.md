@@ -20,7 +20,7 @@ order: 1
 
 ## Từ lá chè tới tiền về
 
-Có tám khâu: nông hộ, thu mua, kho, bao bì, bán, đóng gói, giao hàng rồi tiền về. Hồi tháng 05/2026, chưa ký hợp đồng gì, bọn mình ngồi với HTX ghi lại xem từng bước đang làm thế nào đã.
+Có tám khâu: nông hộ, thu mua, kho, bao bì, bán, đóng gói, giao hàng rồi tiền về. Hồi tháng 05/2026, chưa ký hợp đồng gì, bên mình ngồi với HTX ghi lại xem từng bước đang làm thế nào đã.
 
 ## Tiền về với hàng đi, xem một chỗ
 
@@ -30,4 +30,4 @@ Khách chuyển khoản là hiện luôn, kế toán gán vào đơn ngay trên 
 
 ## Có lỗi thì sửa trên bản thử trước
 
-HTX báo lỗi thì bọn mình sửa trên bản thử đã. Chạy đúng rồi mới đưa lên bản thật.
+HTX báo lỗi thì bên mình sửa trên bản thử đã. Chạy đúng rồi mới đưa lên bản thật.

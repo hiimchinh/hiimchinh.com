@@ -36,7 +36,7 @@ export default {
     title: "Ghim",
     hire: "Làm việc cùng mình",
     hireText:
-      "Mình đang tìm việc remote mảng AI hoặc backend. Bên bạn cần thì nhắn mình nhé.",
+      "Mình đang tìm việc remote mảng AI hoặc backend. Bên bạn cần thì nhắn mình nha.",
     latest: "Bài mới nhất",
   },
   post: {
