@@ -49,6 +49,13 @@ export default {
   footer: {
     copyright: "Copyright",
     allRightsReserved: "All rights reserved.",
+    cookies: "Cookies",
+  },
+  consent: {
+    label: "Cookies",
+    text: "Can I count this visit? If you say yes, Google Analytics sets a cookie, and I see which pages people read.",
+    accept: "Yes",
+    decline: "No",
   },
   pages: {
     tagTitle: "Tag",
