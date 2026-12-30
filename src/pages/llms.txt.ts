@@ -34,10 +34,7 @@ export const GET: APIRoute = async () => {
     "",
     "## Directories",
     "",
-    ...directories.map(
-      d =>
-        `- [${d.title.en}](${d.url ?? new URL(`directories/${d.slug}/`, site).href}): ${d.short.en}`
-    ),
+    ...directories.map(d => `- [${d.title.en}](${d.url}): ${d.short.en}`),
     "",
     "## Optional",
     "",

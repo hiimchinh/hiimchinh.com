@@ -14,7 +14,7 @@ export type Item = {
   short: string;
   live: boolean;
   state: string;
-  /** Where it lives, and the link to it; the price list is a page of ours. */
+  /** Where it lives, and the link to it. */
   host: string;
   url?: string;
 };
@@ -54,7 +54,7 @@ export function getDirectoryItems(value: string | undefined): Item[] {
     short: short[locale],
     live: true,
     state: t.project.live,
-    host: hostOf(url ?? "https://hiimchinh.com"),
+    host: hostOf(url),
     url,
   }));
 }

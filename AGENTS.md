@@ -29,9 +29,8 @@ another pnpm globally and never commit a lockfile written by another version.
   data only; the first project with one is featured on the home page.
 - Directories (`src/data/directories.ts`): our own public tools (owner, 31 December
   2026: they are there to send people and links to us). Each has its page at
-  `/directories/<slug>/` with one plain link out. The price list puts our software
-  first, gives every price its source with `rel="nofollow"` and keeps the
-  disclosure line. Marks in front of a name: `src/data/logos.ts`.
+  `/directories/<slug>/` with one plain link out. The OCOP score, Thuế Hộ
+  and software prices belong to hclabs.co, not here. Marks in front of a name: `src/data/logos.ts`.
 - Quick answers (`/faq/`): `src/data/faq.ts`. Findings on the
   home page: `src/data/findings.ts`; each number must appear in its post.
 - Projects (portfolio): `src/content/projects/en/<slug>.md`, sorted by `order`.

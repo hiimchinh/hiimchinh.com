@@ -259,7 +259,7 @@ test("the home page features the Hảo Đạt ERP with a screen marked as simula
 });
 
 test("the tree marks the open page", () => {
-  for (const path of ["projects/hao-dat-erp/index.html", "vi/projects/hao-dat-erp/index.html", "vi/faq/index.html", "vi/directories/business-software-vietnam/index.html"]) {
+  for (const path of ["projects/hao-dat-erp/index.html", "vi/projects/hao-dat-erp/index.html", "vi/faq/index.html", "vi/directories/custom-software/index.html"]) {
     const tree = read(path).match(/<aside[^>]*id="site-tree"[\s\S]*?<\/aside>/)![0];
     assert.equal([...tree.matchAll(/aria-current="page"/g)].length, 1, path);
   }
@@ -282,20 +282,6 @@ test("pinned: one card for projects, one for jobs, each with an icon", () => {
     for (const card of cards) assert.match(card, /<svg/, path);
     assert.match(cards[1], /Chinh-Hoang-CV-AI-Backend\.pdf/, path);
   }
-});
-
-test("the software directory lists 50 products with their source and the date of the check", () => {
-  for (const path of ["directories/business-software-vietnam/index.html", "vi/directories/business-software-vietnam/index.html"]) {
-    const main = read(path).match(/<main[\s\S]*<\/main>/)![0];
-    assert.equal([...main.matchAll(/data-product="/g)].length, 50, path);
-    const row = main.match(/<li[^>]*data-product="kiotviet"[\s\S]*?<\/li>/)![0];
-    assert.match(row, /270\.000đ/, path);
-    assert.match(row, /href="https:\/\/www\.kiotviet\.vn\/phi-dich-vu"/, path);
-    assert.match(main, /datetime="2026-12-31"/, path);
-    assert.match(main, /HC Labs/, path);
-    assert.match(main, /Cogover/, path);
-  }
-  assert.ok(sitemapUrls().includes(`${SITE}/vi/directories/business-software-vietnam/`));
 });
 
 test("no post names a customer", () => {
@@ -359,22 +345,11 @@ test("the home page proves the work with a link a visitor can open, not with com
 const OWN = {
   "custom-software": "https://hclabs.co/viet-phan-mem-theo-yeu-cau/",
   "website-check": "https://hclabs.co/kiem-tra-website/",
-  "ocop-score": "https://ocop.hclabs.co/",
   "helpdesk-export": "https://colliedesk.com/migrate",
-  "thue-ho": "https://github.com/hiimchinh/thue-ho",
   "laravel-model-sync": "https://github.com/hclabsco/laravel-model-sync",
 };
 const linkTo = (html: string, url: string) =>
   [...html.matchAll(/<a\s[^>]*>/g)].map(m => m[0]).find(a => a.includes(`href="${url}"`));
-
-test("the price list puts our software first and gives other vendors no search credit", () => {
-  const main = read("vi/directories/business-software-vietnam/index.html").match(/<main[\s\S]*<\/main>/)![0];
-  assert.ok(main.indexOf("directories/custom-software") > 0 && main.indexOf("directories/custom-software") < main.indexOf('data-product="'));
-  for (const [link, url] of main.matchAll(/<a\s[^>]*href="(https?:[^"]+)"[^>]*>/g)) {
-    if (!/hclabs\.co|colliedesk\.com/.test(url)) assert.match(link, /rel="nofollow/, url);
-  }
-});
-
 
 test("each tool of ours has its own page with one plain link out to it", () => {
   for (const prefix of ["", "vi/"]) {
@@ -388,6 +363,10 @@ test("each tool of ours has its own page with one plain link out to it", () => {
     }
   }
   assert.doesNotMatch(read("vi/directories/index.html"), /goixenang/);
+  // These belong to hclabs.co (owner, 31 December 2026).
+  for (const slug of ["ocop-score", "thue-ho", "business-software-vietnam"]) {
+    assert.ok(!exists(`directories/${slug}/index.html`) && !exists(`vi/directories/${slug}/index.html`), slug);
+  }
 });
 
 test("the tree opens pages of this site; a group's name opens its list", () => {
@@ -423,7 +402,7 @@ test("only the first group and the group being read are open in the tree", () =>
 test("a list row shows a logo, a name, a state and where it lives", () => {
   const main = read("vi/directories/index.html").match(/<main[\s\S]*<\/main>/)![0];
   const rows = [...main.matchAll(/<li[\s\S]*?<\/li>/g)].map(m => m[0]);
-  assert.equal(rows.length, 7);
+  assert.equal(rows.length, 4);
   for (const row of rows) {
     assert.match(row, /data-logo/);
     assert.match(row, /đang chạy/);
