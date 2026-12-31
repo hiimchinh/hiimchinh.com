@@ -2,8 +2,7 @@
 title: "I sent 110 cold emails and got one reply. Test the inbox first"
 seoTitle: "110 cold emails, 1 reply: test the inbox first"
 description: "Removing two links took the same cold email from 0 of 12 Google inboxes to 10 of 13. What I tested after 110 emails and one reply, and what I would do first."
-pubDatetime: 2026-12-31T16:30:00+07:00
-draft: true
+pubDatetime: 2026-12-31T16:31:00+07:00
 tags: ["cold-email", "outbound"]
 stance: "An email in spam cannot even get a no."
 audience: "B2B founders who send their own cold emails and get no replies"
