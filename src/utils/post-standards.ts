@@ -13,6 +13,12 @@ export const FACT_CHECK_SINCE = new Date("2026-10-28T00:00:00+07:00");
 export const WORD_LIMIT_SINCE = FACT_CHECK_SINCE;
 export const MAX_PROSE_WORDS = 600;
 /**
+ * Code a reader will not use hides the text, and a word limit alone moves the
+ * length into code blocks. Longer code goes in public/code/<slug>/ with a link.
+ */
+export const MAX_CODE_LINES = 30;
+export const MAX_BLOCK_LINES = 15;
+/**
  * Owner requirement 09/11/2026: posts carry his point of view. From this date
  * a post states one position of his (`stance`), sourced in its claims ledger.
  */
@@ -95,6 +101,16 @@ export function proseWordCount(text: string): number {
   return stripNonProse(text)
     .split(/\s+/)
     .filter(word => /[\p{L}\p{N}]/u.test(word)).length;
+}
+
+/** Lines inside each fenced code block, in order. */
+export function codeBlockLines(text: string): number[] {
+  const body = text
+    .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "")
+    .replace(/<!--[\s\S]*?-->/g, "");
+  const fences =
+    body.match(/^ {0,3}(`{3,}|~{3,})[\s\S]*?^ {0,3}\1[^\S\r\n]*$/gm) ?? [];
+  return fences.map(block => block.split(/\r?\n/).length - 2);
 }
 
 /** Whether the stance sentence appears in the prose, outside comments and code. */

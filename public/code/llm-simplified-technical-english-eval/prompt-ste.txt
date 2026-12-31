@@ -1,0 +1,7 @@
+Task: write an explanation for a software engineer. Do not use any tools; answer from your own knowledge. Output only the explanation text in English, nothing else (no preamble, no status block).
+
+Write it about 80% of the way to ASD-STE100 (Simplified Technical English): short sentences (procedural max 20 words, descriptive max 25), one idea per sentence, active voice, simple tenses, one meaning per word, write instructions as numbered imperative steps, put warnings before the step they apply to. Technical names (timestamptz, AT TIME ZONE, SQL) are allowed as technical names.
+
+Topic: Explain why storing and querying times in PostgreSQL with `timestamptz` on servers running UTC can still produce wrong day labels for a business in Vietnam (UTC+7), and how to do it correctly (AT TIME ZONE, half-open date ranges, not parsing a bare YYYY-MM-DD as UTC midnight).
+
+Length: about 250-350 words.

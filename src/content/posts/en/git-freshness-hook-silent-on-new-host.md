@@ -1,11 +1,11 @@
 ---
 title: "My agents' git freshness hook did nothing for at least 55 days after I moved them to Linux"
-description: "A hook that fetches before my coding agents read git state returned 0 on every call for at least 55 days, because it looked for ~/Work on a Linux server that keeps repos in ~/work. On 9 November 2026, 29 of 47 local default branches were behind origin; after one run of the fixed hook, 19 were."
+description: "A hook that fetches before my coding agents read git state returned 0 on every call for at least 55 days, because it looked for ~/Work on a Linux server that keeps repos in ~/work. What it hid, and how the hook now reports that it did nothing."
 pubDatetime: 2026-11-09T15:30:00+07:00
 readerCheck:
-  date: 2026-11-09
-  full: 5
-  total: 5
+  date: 2026-12-31
+  full: 4
+  total: 4
 tags: ["ai-agents", "claude-code", "git", "hooks"]
 stance: "Agents make the mistakes now, so rules belong in the harness as hooks, defaults and checks, not in advice."
 audience: "Engineers who run coding agents on a server and rely on hooks to keep the agents' git view current"
@@ -13,101 +13,64 @@ seoTitle: "My agents' git hook did nothing for at least 55 days"
 seoDescription: "A hook that fetches before my agents read git state looked for ~/Work on a server that keeps repos in ~/work, so it did nothing for at least 55 days."
 readerQuestions:
   - "Why did my coding agent say a branch was not merged when it was?"
-  - "How do I keep local git refs fresh for an AI coding agent automatically?"
+  - "What should my agent compare a branch against, so it does not read a stale main?"
   - "How can a Claude Code hook fail without anyone noticing?"
-  - "Does this apply to me if I work on a laptop, not a server?"
-  - "How do I check that my freshness hook actually ran?"
+  - "How do I check whether my own fetch hook still works?"
 factCheck:
-  date: 2026-11-09
-  claims: 24
-  verified: 21
+  date: 2026-12-31
+  claims: 26
+  verified: 23
   owner: 3
 ---
 
-My git freshness hook, which fetches before my coding agents read git state, returned 0 on every call for at least 55 days and refreshed nothing. On 9 November 2026, 29 of the 47 local default branches on my build server were behind `origin`; after one run of the fixed hook, 19 were.
-
-## Does this apply to you?
-
-- **Agents on a second machine, a server or a container** with a different home layout: yes. Check that the hook's report exists there.
-- **Agents only on the laptop where you wrote and tested the hook:** the path bug does not; the silent `|| true` lesson still does.
-- **No hooks at all:** compare against `origin/<branch>` after a `git fetch`, never against a local `main`.
+My git freshness hook, which fetches before my coding agents read git state, returned 0 on every call for at least 55 days and refreshed nothing. On 9 November 2026, 29 of the 47 local default branches on my build server were behind `origin`.
 
 ## Why the hook exists
 
-On 20 August 2026 an agent told me a branch was pushed but had no pull request. It had merged through two PRs, on 17 and 19 August. The local `main` was 75 commits behind `origin/main`, so `git log main..branch` showed 70 commits that looked unmerged.
+On 20 August 2026 an agent told me a branch was pushed but had no pull request. It had merged through two PRs, on 17 and 19 August. The local `main` was 75 commits behind `origin/main`, so the merged work looked unmerged.
 
-The fix: two Claude Code hooks run one script, before every `git` command for that repo and at session start for all repos. In `~/.claude/settings.json`, shortened:
-
-```json
-"PreToolUse": [{ "matcher": "Bash", "hooks": [{ "type": "command", "if": "Bash(git *)", "timeout": 25,
-  "command": "python3 ~/scripts/git-freshness.py --mode touch 2>/dev/null || true" }] }],
-"SessionStart": [{ "hooks": [{ "type": "command", "async": true,
-  "command": "python3 ~/scripts/git-freshness.py --mode prime 2>/dev/null || true" }] }]
-```
-
-Per repo, the script runs one fetch:
+So a script fetches a repo before an agent runs a `git` command in it, and fetches all repos when a session starts. For each repo it runs:
 
 ```bash
-git -C "$repo" fetch origin --prune --no-tags '+refs/heads/*:refs/remotes/origin/*' "main:main"
+git fetch origin --prune --no-tags '+refs/heads/*:refs/remotes/origin/*' main:main
 ```
 
-The second refspec has no `+`, so git refuses a non-fast-forward update to `main` and local commits stay. A 15-minute stamp skips the network on repeat calls.
+The last part, `main:main`, moves local `main` forward too. It has no `+`, so git refuses to overwrite local commits.
 
 ## How it broke
 
-The defaults named the Mac's folders: repos in `~/Work`, the report in `~/Library/Logs`. Then I moved the agents to a Linux server, where repos live in `~/work`; the hooks are in its config history from 15 September. There `~/Work` does not exist, so both modes returned 0:
+The script looked for repos in `~/Work`, the folder on my Mac. Then I moved the agents to a Linux server, where repos live in `~/work`. There `~/Work` does not exist, so the script found nothing to do and returned 0, which looks the same as success.
 
-- `prime` found no repo and returned 0.
-- `touch` skipped every path, because none started with `~/Work`.
-- The hook command ends in `2>/dev/null || true`, so nothing could surface.
+The command in my hook settings also ended like this, so even a real error would have been hidden:
 
-No report file ever existed on the server.
+```bash
+python3 ~/scripts/git-freshness.py --mode touch 2>/dev/null || true
+```
 
-## Before and after
+The script writes a report of what it fetched. No report file ever existed on the server, and nobody looked.
 
-A script fetched each repo and counted local default branches behind `origin`:
-
-|                              | Default branches behind origin |
-| ---------------------------- | ------------------------------ |
-| Before the fix, 06:33        | 29 of 47                       |
-| After one `prime` run, 06:35 | 19 of 47                       |
-
-That `prime` run made 56 report entries: 11 fast-forwarded (10 of them among the 47 measured; one was an agent worktree), 35 skipped because the repo had its default branch checked out, 5 without an origin, 3 without a local default branch, 2 already current.
-
-## What still fails
-
-Git will not fast-forward a branch that is checked out. The report records how far those repos stay behind. Their `origin/*` refs are fresh, so an agent comparing against `origin/main` is right; one comparing against `main` is not.
-
-## The guardrail on the guardrail
+## What I changed
 
 Agents make the mistakes now, so rules belong in the harness as hooks, defaults and checks, not in advice. A hook that fails silently enforces nothing.
 
-1. The defaults now cover `~/work` and `~/Work`, deduplicated.
-2. Off macOS, the cache and report move to `~/.cache` and `~/.local/state`.
-3. When no repo root exists, `prime` writes the error into the report and exits 1, so a later reader sees it even when stderr is discarded.
+1. The script now looks in both `~/work` and `~/Work`.
+2. When a session starts and the script finds no repo folder at all, it writes that error into the report and exits 1. The settings still throw away the error message and the exit code, but not the report.
 
-Two tests reproduce the failure, one per case.
+To check a Claude Code hook of your own, look for what it should have changed, not for its exit code. For a fetch, compare what you have with what the server has:
 
-## The cost
-
-A cold `touch` on my infrastructure repo took 1.34 s; the next two calls took 0.09 s and 0.07 s from the stamp. A repeat `prime` over all repos took 12.6 s, in the background at session start.
-
-## Check your own hook
-
-My output at 06:37:
-
-```console
-$ ls -l ~/.local/state/git-freshness/git-freshness.json
--rw-rw-r-- 1 chinh chinh 16897 Nov  9 06:36 /home/chinh/.local/state/git-freshness/git-freshness.json
-$ jq -r '.error // empty, (.repos[] | .action)' ~/.local/state/git-freshness/git-freshness.json | sort | uniq -c
-     10 fast-forwarded
-     35 skipped-checked-out
-      1 skipped-fresh
-      3 skipped-no-local-branch
-      5 skipped-no-origin
-      2 up-to-date
+```bash
+git rev-parse origin/main
+git ls-remote origin refs/heads/main
 ```
 
-A later `touch` rewrote one entry as `skipped-fresh`.
+Do this after someone else has pushed: start an agent session, fetch nothing by hand, then run the two lines. The same hash twice means the hook fetched. Two different hashes mean it did not. If nobody has pushed since your last fetch, the hashes match either way and prove nothing.
 
-No file, or a file older than your last session, means the hook is not running, whatever its exit code says.
+## The second hole
+
+After one run of the fixed hook, 19 of the 47 branches were still behind. The first version of this post said why: git will not move a branch that is checked out, but `origin/main` is fresh, so agents should compare against that.
+
+That was wrong. When `main` is checked out, git refuses the whole fetch, not only the `main:main` part, so `origin/main` stays old as well. The hook's own report called those repos skipped, and the post called that harmless. A test on 31 December showed the hole. The script now leaves `main:main` out when `main` is checked out.
+
+If you have no hook at all, the rule to give your agents is: run a plain `git fetch origin`, then compare against `origin/main`, never against a local `main`.
+
+The first fetch of a repo took 1.34 s. For the next 15 minutes the script skips the network, and a call takes under 0.1 s.
