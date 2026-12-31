@@ -235,7 +235,7 @@ const jsonLdOf = (html: string) =>
   ].map(m => JSON.parse(m[1]));
 
 test("every project has its own page in both languages, listed in the sitemap", () => {
-  for (const slug of ["colliedesk", "hao-dat-erp", "cogover", "stringee"]) {
+  for (const slug of ["outbound-dept", "colliedesk", "hao-dat-erp", "cogover", "stringee"]) {
     for (const prefix of ["", "vi/"]) {
       const path = `${prefix}projects/${slug}/`;
       assert.equal(canonicalOf(read(`${path}index.html`)), `${SITE}/${path}`);
@@ -244,18 +244,50 @@ test("every project has its own page in both languages, listed in the sitemap", 
   }
 });
 
-test("the home page features the Hảo Đạt ERP with a screen marked as simulated", () => {
-  for (const [path, label] of [
-    ["index.html", /Simulated data/],
-    ["vi/index.html", /Số liệu giả lập/],
-  ] as const) {
-    const feature = read(path).match(/<section[^>]*id="featured"[\s\S]*?<\/section>/)?.[0] ?? "";
-    assert.match(feature, /Hảo Đạt/, path);
-    assert.match(feature, /<img[^>]+alt="[^"]+"/, path);
-    assert.match(feature, label, path);
-    assert.match(feature, /projects\/hao-dat-erp/, path);
-  }
+const featureOf = (path: string) =>
+  [...read(path).matchAll(/<section[^>]*data-featured[\s\S]*?<\/section>/g)].map(m => m[0]);
+
+test("the Vietnamese home page features the Hảo Đạt ERP with a screen marked as simulated", () => {
+  const features = featureOf("vi/index.html");
+  assert.equal(features.length, 1);
+  assert.match(features[0], /Hảo Đạt/);
+  assert.match(features[0], /<img[^>]+alt="[^"]+"/);
+  assert.match(features[0], /Số liệu giả lập/);
+  assert.match(features[0], /projects\/hao-dat-erp/);
   assert.ok(exists("projects/hao-dat-erp.webp"));
+});
+
+const OUTBOUND = /href="https:\/\/outbounddept\.com\/\?utm_source=hiimchinh&(?:amp;|#38;)?utm_medium=referral&(?:amp;|#38;)?utm_campaign=home#request"/;
+const DESK = /href="https:\/\/colliedesk\.com\/\?utm_source=hiimchinh&(?:amp;|#38;)?utm_medium=referral&(?:amp;|#38;)?utm_campaign=home"/;
+
+test("the English first screen sends a B2B seller to Outbound Dept, then to Colliedesk", () => {
+  const hero = read("index.html").match(/<section[^>]*id="hero"[\s\S]*?<\/section>/)![0];
+  assert.match(hero, /B2B/);
+  assert.match(hero, OUTBOUND);
+  assert.match(hero, DESK);
+  assert.ok(hero.indexOf("outbounddept.com/") < hero.indexOf("colliedesk.com/"));
+  assert.doesNotMatch(hero, /spreadsheet|Hảo Đạt|zalo/i);
+  assert.doesNotMatch(descriptionOf(read("index.html")) ?? "", /spreadsheet/);
+});
+
+test("the English home page features Outbound Dept first and Colliedesk second, each with its way out", () => {
+  const features = featureOf("index.html");
+  assert.equal(features.length, 2);
+  assert.match(features[0], /Outbound Dept/);
+  assert.match(features[0], OUTBOUND);
+  assert.doesNotMatch(features[0], /Simulated data/);
+  assert.match(features[1], /Colliedesk/);
+  assert.match(features[1], DESK);
+  assert.match(features[1], /Simulated data/);
+  for (const image of ["outbound-dept.webp", "colliedesk-inbox.webp"]) assert.ok(exists(`projects/${image}`), image);
+});
+
+test("the pinned cards lead to the same two places in English and to Zalo in Vietnamese", () => {
+  const pins = (path: string) => read(path).match(/<aside aria-label="(?:Pinned|Ghim)"[\s\S]*?<\/aside>/)![0];
+  assert.match(pins("index.html"), OUTBOUND);
+  assert.match(pins("index.html"), DESK);
+  assert.match(pins("vi/index.html"), /zalo\.me/);
+  assert.doesNotMatch(pins("vi/index.html"), /outbounddept/);
 });
 
 test("the tree marks the open page", () => {
@@ -271,7 +303,7 @@ test("the first screen speaks to a company that runs on Excel and Zalo, with H�
   assert.match(hero, /Hảo Đạt/);
   assert.match(hero, /href="https:\/\/zalo\.me\/486963102711723289"/);
   const main = read("vi/index.html").match(/<main[\s\S]*<\/main>/)![0];
-  assert.ok(main.indexOf('id="featured"') < main.indexOf('id="findings"'));
+  assert.ok(main.indexOf("data-featured") < main.indexOf('id="findings"'));
 });
 
 test("pinned: one card for projects, one for jobs, each with an icon", () => {

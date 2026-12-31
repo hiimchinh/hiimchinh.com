@@ -30,6 +30,11 @@ test("a link that starts a conversation has a channel, any other link has none",
   assert.equal(contactChannel("tel:+84900000000"), "phone");
   assert.equal(contactChannel("https://zalo.me/123"), "zalo");
   assert.equal(contactChannel("https://cal.com/someone/30min"), "booking");
+  assert.equal(
+    contactChannel("https://outbounddept.com/?utm_source=hiimchinh#request"),
+    "outbound_dept"
+  );
+  assert.equal(contactChannel("https://colliedesk.com/"), "colliedesk");
   // The "share this post by mail" link has no recipient.
   assert.equal(contactChannel("mailto:?subject=See%20this%20post&body="), null);
   assert.equal(contactChannel("https://notzalo.me/123"), null);

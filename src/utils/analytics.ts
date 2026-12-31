@@ -5,7 +5,8 @@ export const CONSENT_KEY = "analytics-consent";
 const LIVE_HOST = "hiimchinh.com";
 
 export type Consent = "granted" | "denied";
-export type ContactChannel = "email" | "phone" | "zalo" | "booking";
+export type ContactChannel =
+  "email" | "phone" | "zalo" | "booking" | "outbound_dept" | "colliedesk";
 
 export function parseConsent(raw: string | null): Consent | null {
   return raw === "granted" || raw === "denied" ? raw : null;
@@ -19,7 +20,7 @@ export function analyticsAllowed(
   return hostname === LIVE_HOST && consent === "granted";
 }
 
-/** How a link starts a conversation with Chinh, or null when it does not. */
+/** Where a link hands the visitor over: to Chinh or to what he sells, else null. */
 export function contactChannel(href: string): ContactChannel | null {
   if (/^mailto:[^?]/i.test(href)) return "email";
   if (/^tel:./i.test(href)) return "phone";
@@ -27,6 +28,8 @@ export function contactChannel(href: string): ContactChannel | null {
   const { hostname } = new URL(href);
   if (hostname === "zalo.me") return "zalo";
   if (hostname === "cal.com") return "booking";
+  if (hostname === "outbounddept.com") return "outbound_dept";
+  if (hostname === "colliedesk.com") return "colliedesk";
   return null;
 }
 

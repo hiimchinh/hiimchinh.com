@@ -39,6 +39,7 @@ export interface UIStrings {
     hireText: string;
     list: string;
     listText: string;
+    listButton: string;
     openList: string;
   };
   post: {

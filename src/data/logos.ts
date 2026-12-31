@@ -11,6 +11,7 @@ export const marks: Record<string, Mark> = {
       "M9 18c6.2 0 10.500 -3.300 11 -12v-2h-4c-9 0 -12 4 -12 9c0 1 0 3 2 5h3z",
     ],
   },
+  "outbound-dept": { src: "/logos/outbound-dept.svg" },
   colliedesk: { src: "/logos/colliedesk.svg" },
   cogover: { letter: "C" },
   stringee: { letter: "S" },

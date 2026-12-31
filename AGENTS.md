@@ -26,7 +26,9 @@ another pnpm globally and never commit a lockfile written by another version.
   canonical link to the English URL.
 - A post written only in Vietnamese lives only in `vi/` and is listed only under `/vi/`.
 - The body of a project file is its page. `cover` is a screen with simulated
-  data only; the first project with one is featured on the home page.
+  data, or a public page with `simulated: false`. `featured: true` puts a project on
+  the home page of its language; `cta` is its way out from there. Links from the home
+  page to Outbound Dept and Colliedesk carry `utm_source=hiimchinh`.
 - Directories (`src/data/directories.ts`): our own public tools (owner, 31 December
   2026: they are there to send people and links to us). Each has its page at
   `/directories/<slug>/` with one plain link out. The OCOP score, Thuế Hộ
@@ -228,7 +230,7 @@ Rules for daily drafts:
 ## Non-negotiables
 
 1. **Work shown here: Stringee, Cogover and HC Labs.** HC Labs is Chinh's own
-   company; show Colliedesk and the ERP it runs for a manufacturer (owner
+   company; show Outbound Dept (owner, 31 December 2026), Colliedesk and the ERP it runs for a manufacturer (owner
    decision 3 December 2026, after leaving Stringee). The Hảo Đạt tea
    cooperative is the one customer named here (owner, 31 December 2026): use
    only facts and screens already on hclabs.co, never its money or staff
