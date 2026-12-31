@@ -50,6 +50,12 @@ engineer role. Reader statement:
 > For engineering leads putting AI agents into real operations: what I built,
 > what it measured, what broke, and what it cost.
 
+Since 31 December 2026 (owner) the English site leads to Outbound Dept first and
+Colliedesk second, so some posts speak to B2B founders instead: finding buyers and
+writing to them, with real numbers and what failed. Such a post ends on Outbound
+Dept with a link that carries `utm_source=hiimchinh`; a post on support or
+self-hosting may end on Colliedesk. One post leads to one place.
+
 Hiring teams for these roles look for agents that run unattended, evals with a
 baseline and numbers, error analysis from real traces, cost and latency
 trade-offs, production guardrails and short clear writing (research:
