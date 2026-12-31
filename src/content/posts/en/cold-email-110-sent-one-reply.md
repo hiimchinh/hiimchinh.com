@@ -4,17 +4,18 @@ seoTitle: "110 cold emails, 1 reply: test the inbox first"
 description: "Removing two links took the same cold email from 0 of 12 Google inboxes to 10 of 13. What I tested after 110 emails and one reply, and what I would do first."
 pubDatetime: 2026-12-31T16:31:00+07:00
 tags: ["cold-email", "outbound"]
-stance: "An email in spam cannot even get a no."
+stance: "Until you know that, silence tells you nothing about the offer, the text or the companies you picked."
 audience: "B2B founders who send their own cold emails and get no replies"
 readerQuestions:
   - "What should I check first when nobody replies to my cold emails?"
   - "Do links in a cold email send it to spam?"
   - "Should I send cold email from my company's main domain?"
   - "How do I check whether my cold emails reach the inbox?"
+  - "Does this apply to my newsletter or to emails to people who know me?"
 readerCheck:
   date: 2026-12-31
-  full: 4
-  total: 4
+  full: 5
+  total: 5
 factCheck:
   date: 2026-12-31
   claims: 29
