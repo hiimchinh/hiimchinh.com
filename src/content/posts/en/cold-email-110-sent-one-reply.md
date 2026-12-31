@@ -8,49 +8,53 @@ tags: ["cold-email", "outbound"]
 stance: "An email in spam cannot even get a no."
 audience: "B2B founders who send their own cold emails and get no replies"
 readerQuestions:
-  - "Why is nobody replying to my cold emails?"
+  - "What should I check first when nobody replies to my cold emails?"
   - "Do links in a cold email send it to spam?"
   - "Should I send cold email from my company's main domain?"
   - "How do I check whether my cold emails reach the inbox?"
 factCheck:
   date: 2026-12-31
-  claims: 22
-  verified: 18
+  claims: 29
+  verified: 25
   owner: 4
 ---
 
-I sent 110 cold emails to 110 companies from 11 to 23 December. One person replied.
+I sent 110 cold emails to 110 companies from 11 to 23 December. One company replied.
 
 I believed in volume: send enough, collect enough nos, and a yes will come. On 17 December I set a goal of at least 20 people saying no to me every day.
 
-The evening before, a test had shown one of my emails reaching 0 of 12 Google inboxes. An email in spam cannot even get a no.
+But an email in spam cannot even get a no.
 
-## Why nobody replies to a cold email
+## What to check first when nobody replies
 
-It can be the offer, the text or the wrong company. I could not judge any of them, because I did not know whether people saw the emails.
+Check whether people can see your emails. Until you know that, silence tells you nothing about the offer, the text or the companies you picked.
 
-I found out by accident. About 63 emails in, I saw that a notification from my own new mailbox had landed in my spam folder.
+I found out by accident. On 16 December, about 63 emails in, I saw that a notification from my own new mailbox had landed in my spam folder.
 
-So I tested with [MailReach](https://www.mailreach.co/email-spam-test). You send one email to its test inboxes, and the report shows where each copy landed.
+That evening I tested with [MailReach](https://www.mailreach.co/email-spam-test), which has a free test. You send one email to its test inboxes, and the report shows where each copy landed.
 
-| What I changed                                    | Test inboxes  | Before  | After    |
-| ------------------------------------------------- | ------------- | ------- | -------- |
-| Took two links out of the same email              | Google        | 0 of 12 | 10 of 13 |
-| Sent from a separate domain, not my company's own | Microsoft 365 | 0 of 8  | 8 of 8   |
+| What I changed                                               | Test inboxes  | Before  | After    |
+| ------------------------------------------------------------ | ------------- | ------- | -------- |
+| Took two links out of the same email                         | Google        | 0 of 12 | 10 of 13 |
+| Sent it from a separate domain, not my company's main domain | Microsoft 365 | 0 of 8  | 8 of 8   |
 
-I ran the domain test again on 21 December with another email and got the same result. I ran the link test once.
+In the first test one copy never arrived, so it counts 12.
+
+Links decided it at Google. At Microsoft 365 the same email got through with links and without. I ran the link test once.
+
+The sending domain decided it at Microsoft 365. I tested that on 17 December and again on 21 December with another email. The separate domain has a price: it did slightly worse at Google both times, 11 of 13 against 13, then 10 of 13 against 12.
 
 Personal Outlook and Hotmail inboxes stayed at 0 of 6 in every test. I have not solved that.
 
-## What this says about my 110 emails
+## I kept sending anyway
 
-94 of them had links. 23 went from my company's own domain to Microsoft 365. The one reply came from an email with no links.
+94 of my 110 emails had links. 29 of those went out after the test had shown 0 of 12. The goal of 20 nos a day also came after that test. Knowing the number did not stop me.
 
-I cannot tell you how many landed in spam. Nobody can see that for a real recipient, and my link test used a different sender from most of those emails. One reply is also too few to say which text works.
+I cannot see how many of the 110 landed in spam. My link test used a different sender from all 94. The one reply came from an email without links, but one reply proves nothing.
 
 ## What I would do first
 
-1. Set up a separate domain for cold email. Your company's own domain also carries your invoices and customer replies.
+1. Set up a separate domain for cold email. Your main domain usually carries invoices and customer replies too.
 2. Leave links out of the first email. Send them when someone answers.
 3. Test the exact email, from the exact mailbox, before the first real send.
 4. Test again when you change the text or the sender.
@@ -60,6 +64,8 @@ This does not apply to a newsletter people signed up for, or to a note to someon
 
 ## I am looking for the first customer
 
-I run [Outbound Dept](https://outbounddept.com/?utm_source=hiimchinh&utm_medium=referral&utm_campaign=cold-email-110#request), which finds buyers for B2B sales teams. It has no paying customers yet, but that means I work on your campaign myself. I test the inbox before the first send, and in the pilot you pay only for qualified meetings that happen.
+I run [Outbound Dept](https://outbounddept.com/?utm_source=hiimchinh&utm_medium=referral&utm_campaign=cold-email-110#request). It finds buyers for B2B sales teams, and it has no paying customers yet.
 
-You can start with a free audit: five companies to research and one change to try.
+The first ones get me on their campaign, and an inbox test before the first send. A pilot costs $500 per qualified meeting that happens, three at most, and we agree in advance what qualified means.
+
+It starts with a free audit: five companies worth a look and one change to your targeting.
