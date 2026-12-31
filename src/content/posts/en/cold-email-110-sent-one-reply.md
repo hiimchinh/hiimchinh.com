@@ -23,7 +23,7 @@ I sent 110 cold emails to 110 companies from 11 to 23 December. One company repl
 
 I believed in volume: send enough, collect enough nos, and a yes will come. On 17 December I set a goal of at least 20 people saying no to me every day.
 
-But an email in spam cannot even get a no.
+An email in spam cannot even get a no.
 
 ## What to check first when nobody replies
 
