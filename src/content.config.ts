@@ -87,8 +87,19 @@ const projects = defineCollection({
     stack: z.array(z.string()).default([]),
     /** One line for the list on the home page. */
     short: z.string(),
-    /** A screen with simulated data; the first project with one is featured. */
-    cover: z.object({ src: z.string(), alt: z.string() }).optional(),
+    /** Featured on the home page of its language, in `order`. */
+    featured: z.boolean().default(false),
+    /** Shown on the project page, and on the home page when featured. */
+    cover: z
+      .object({
+        src: z.string(),
+        alt: z.string(),
+        /** The screen shows made-up data and says so. */
+        simulated: z.boolean().default(true),
+      })
+      .optional(),
+    /** The way out from the home page; without it the button opens the project page. */
+    cta: z.object({ label: z.string(), url: z.url() }).optional(),
     points: z.array(z.string()).default([]),
     order: z.number().int(),
   }),

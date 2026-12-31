@@ -44,6 +44,7 @@ export default {
       "Việc remote mảng AI hoặc backend. Bên bạn cần thì nhắn mình nha.",
     list: "Phần mềm bên mình làm",
     listText: "Có cái miễn phí, mở ra là dùng được luôn.",
+    listButton: "Xem danh sách",
     openList: "Xem danh sách",
   },
   post: {

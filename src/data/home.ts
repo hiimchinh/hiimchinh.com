@@ -5,11 +5,13 @@ import type { Locale } from "@/utils/locale-posts";
  * it or can open what is behind it.
  */
 export type HomeCopy = {
-  /** The first thing to press: Zalo in Vietnamese, email in English. */
+  /** The first thing to press: Zalo in Vietnamese, the Outbound Dept audit in English. */
   contact: string;
   contactUrl: string;
   how: string;
   howUrl: string;
+  /** The last pinned card. */
+  listUrl: string;
   greeting: string;
   lead: string;
   paragraph: string;
@@ -41,6 +43,12 @@ export type HomeCopy = {
 /** HC Labs on Zalo, the same address as on hclabs.co. */
 const ZALO = "https://zalo.me/486963102711723289";
 
+/** Marked, so each site can count what this one sends. */
+const OUTBOUND_AUDIT =
+  "https://outbounddept.com/?utm_source=hiimchinh&utm_medium=referral&utm_campaign=home#request";
+const COLLIEDESK =
+  "https://colliedesk.com/?utm_source=hiimchinh&utm_medium=referral&utm_campaign=home";
+
 /** The CV the site hands out. Source and conventions live in the job-search folder. */
 export const CV_PDF = "/Chinh-Hoang-CV-AI-Backend.pdf";
 
@@ -49,15 +57,17 @@ export const PHOTO = "/chinh-hoang.jpg";
 
 export const home: Record<Locale, HomeCopy> = {
   en: {
-    contact: "Tell me about it",
-    contactUrl: "mailto:chinh@hiimchinh.com",
-    how: "See what I built for Hảo Đạt",
-    howUrl: "/projects/hao-dat-erp/",
+    contact: "Get a free audit",
+    contactUrl: OUTBOUND_AUDIT,
+    how: "Try Colliedesk",
+    howUrl: COLLIEDESK,
+    listUrl: COLLIEDESK,
     greeting: "Hi, I'm Chinh.",
-    lead: "Your company still runs on spreadsheets and chat, and it is getting messy? I build the software that takes over.",
+    lead: "You sell B2B software or services and need more sales calls? I find the companies worth calling and write to the right buyer.",
     paragraph:
-      "The Hảo Đạt tea cooperative runs on a system my company, HC Labs, built: orders, stock, deliveries and payments in one place.",
-    stackLine: "Before HC Labs I spent seven years at Stringee. Hanoi, UTC+7.",
+      "That is Outbound Dept. Start with a free audit: five companies to research and one change to your targeting. I check it before it reaches you.",
+    stackLine:
+      "I also build Colliedesk, an open-source help desk for small support teams. Hanoi, UTC+7.",
     cv: "View CV",
     email: "Email me",
     heatmapTitle: "2026, day by day",
@@ -104,6 +114,7 @@ export const home: Record<Locale, HomeCopy> = {
     contactUrl: ZALO,
     how: "Xem cách mình làm",
     howUrl: "https://hclabs.co/#cach-lam",
+    listUrl: "/vi/directories/",
     greeting: "Chào bạn, mình là Chính.",
     lead: "Công ty còn chạy bằng Excel với Zalo mà bắt đầu rối rồi thì mình làm phần mềm riêng cho.",
     paragraph:

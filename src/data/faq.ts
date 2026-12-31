@@ -21,14 +21,14 @@ export const faq: Record<Locale, Faq> = {
       {
         question: "What is he building now?",
         answer:
-          "Colliedesk, an open-source help desk for small support teams, and the ERP that the Hảo Đạt tea cooperative runs on. HC Labs builds and runs both.",
+          "Outbound Dept, which finds buyers for B2B sales teams, and Colliedesk, an open-source help desk for small support teams. His company, HC Labs, also built the ERP that the Hảo Đạt tea cooperative runs on.",
         link: ["projects", "See the projects"],
       },
       {
         question: "Which projects does he take?",
         answer:
-          "Companies that run on spreadsheets and Zalo and have outgrown them: orders, stock, deliveries, payments and debts. He starts with one small part at a fixed price.",
-        link: ["projects/hao-dat-erp", "See the Hảo Đạt project"],
+          "B2B software and service teams that close deals on sales calls. Outbound Dept starts with a free audit: five companies to research and one change to the targeting.",
+        link: ["projects/outbound-dept", "See Outbound Dept"],
       },
       {
         question: "What did he do at Stringee and Cogover?",

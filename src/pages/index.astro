@@ -55,7 +55,7 @@ const personJsonLd = {
   sameAs: config.socials.filter(s => s.name !== "mail").map(s => s.url),
 };
 const projects = await getProjects(locale);
-const featured = projects.find(project => project.data.cover);
+const featured = projects.filter(project => project.data.featured);
 const lists = [
   {
     id: "directories",
@@ -107,7 +107,7 @@ const lists = [
         </div>
       </section>
 
-      {featured && <FeaturedProject project={featured} />}
+      {featured.map(project => <FeaturedProject {project} />)}
 
       <div class="mt-14 xl:hidden">
         <Pins inline />

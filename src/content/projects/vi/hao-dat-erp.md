@@ -15,6 +15,7 @@ points:
   - "Tám khâu, từ nông hộ tới tiền về"
   - "Nối với SePay, Viettel Post và MISA meInvoice"
   - "Chạy trên máy chủ của HTX"
+featured: true
 order: 1
 ---
 

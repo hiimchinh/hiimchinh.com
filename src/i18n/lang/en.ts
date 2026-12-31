@@ -36,13 +36,15 @@ export default {
   },
   pins: {
     title: "Pinned",
-    project: "Work with me on a project",
+    project: "Need more sales calls?",
     projectText:
-      "Orders in one file, payments in another, and nobody sure who still owes you? Tell me where it hurts.",
+      "Tell me who you sell to. You get five companies to research, free, and no call is required.",
     hire: "Hire me",
     hireText: "I also take remote roles as an AI or backend engineer.",
-    list: "Software we made",
-    listText: "Some of it is free, open it and use it.",
+    list: "Answering customers by email?",
+    listText:
+      "Colliedesk is an open-source help desk. Self-host it free with every feature.",
+    listButton: "Try Colliedesk",
     openList: "Open the list",
   },
   post: {
@@ -112,7 +114,7 @@ export default {
   },
   meta: {
     homeDesc:
-      "Chinh Hoang builds software for companies that still run on spreadsheets and chat, like the Hảo Đạt tea cooperative. Formerly at Stringee and Cogover.",
+      "Chinh Hoang runs Outbound Dept, which finds buyers for B2B sales teams, and builds Colliedesk, an open-source help desk. Formerly at Stringee and Cogover.",
     postsDesc:
       "All posts by Chinh Hoang on building software and running AI agents in real operations, newest first.",
     tagsDesc:

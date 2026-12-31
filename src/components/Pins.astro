@@ -2,7 +2,6 @@
 // Right column of every page except posts, which show their contents there.
 // `inline` repeats the cards on the home page of narrower screens.
 import type { ComponentProps } from "astro/types";
-import { getRelativeLocaleUrl } from "astro:i18n";
 import IconBriefcase from "@/assets/icons/IconBriefcase.svg";
 import IconList from "@/assets/icons/IconList.svg";
 import IconMessage from "@/assets/icons/IconMessage.svg";
@@ -50,8 +49,8 @@ const icon: ComponentProps<typeof IconPin> = { width: 16, height: 16 };
   <section class="pin">
     <h2><IconList {...icon} />{t.pins.list}</h2>
     <p>{t.pins.listText}</p>
-    <a class="btn" href={getRelativeLocaleUrl(locale, "directories")}>
-      {t.pins.openList}
+    <a class="btn" href={copy.listUrl}>
+      {t.pins.listButton}
     </a>
   </section>
 </Wrapper>

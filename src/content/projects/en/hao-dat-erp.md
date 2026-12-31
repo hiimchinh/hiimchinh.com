@@ -15,7 +15,7 @@ points:
   - "Eight steps, from the farm household to the money received"
   - "Connected to SePay, Viettel Post and MISA meInvoice"
   - "Runs on the cooperative's own server"
-order: 1
+order: 3
 ---
 
 ## From the leaf to the payment
