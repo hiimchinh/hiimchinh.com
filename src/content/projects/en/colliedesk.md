@@ -13,7 +13,7 @@ cover:
   alt: "Colliedesk inbox: open conversations, a customer email and a reply drafted by an AI agent, not sent"
 cta:
   label: "Try Colliedesk"
-  url: "https://colliedesk.com/?utm_source=hiimchinh&utm_medium=referral&utm_campaign=home"
+  url: "https://colliedesk.com/"
 points:
   - "One inbox for support email, web forms and chat"
   - "AI drafts the reply, a person sends it"

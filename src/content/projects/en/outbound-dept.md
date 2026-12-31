@@ -12,7 +12,7 @@ cover:
   simulated: false
 cta:
   label: "Get a free audit"
-  url: "https://outbounddept.com/?utm_source=hiimchinh&utm_medium=referral&utm_campaign=home#request"
+  url: "https://outbounddept.com/#request"
 points:
   - "Free audit: five companies to research, no call required"
   - "Pilot: $500 per qualified meeting held, three at most"

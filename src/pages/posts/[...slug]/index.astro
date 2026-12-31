@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import PostLayout from "@/layouts/PostLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import Pins from "@/components/Pins.astro";
 import Datetime from "@/components/Datetime.astro";
 import Tag from "@/components/Tag.astro";
 import { getPostUrl } from "@/utils/getPostPaths";
@@ -88,16 +89,10 @@ const ogImage = ogImageUrl
   pubDatetime={pubDatetime}
   modDatetime={modDatetime}
 >
-  {
-    toc.length > 0 && (
-      <TableOfContents
-        slot="rail"
-        entries={toc}
-        label={t.post.contents}
-        variant="rail"
-      />
-    )
-  }
+  <Fragment slot="rail">
+    <TableOfContents entries={toc} label={t.post.contents} variant="rail" />
+    <Pins />
+  </Fragment>
   <Header />
 
   <BackButton />
@@ -195,6 +190,10 @@ const ogImage = ogImageUrl
       )
     }
 
+    <div class="mt-12 xl:hidden" data-pagefind-ignore>
+      <Pins inline />
+    </div>
+
     <hr class="my-8 border-dashed" />
 
     <EditPost class="sm:hidden" {hideEditPost} {post} />
@@ -285,7 +284,7 @@ const ogImage = ogImageUrl
 
   function addHeadingLinks() {
     const headings = Array.from(
-      document.querySelectorAll("h2, h3, h4, h5, h6")
+      document.querySelectorAll("#article :is(h2, h3, h4, h5, h6)")
     );
     for (const heading of headings) {
       heading.classList.add("group");
