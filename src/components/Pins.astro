@@ -10,6 +10,7 @@ import IconPin from "@/assets/icons/IconPin.svg";
 import { CV_PDF, home } from "@/data/home";
 import { toLocale } from "@/utils/getLocalizedPosts";
 import { outLink } from "@/utils/out-link";
+import { requestedPath } from "@/utils/requestedPath";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -20,7 +21,8 @@ const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const copy = home[locale];
 const email = config.socials.find(s => s.name === "mail")!.url;
-const out = (href: string) => outLink(href, Astro.url.pathname, "pin");
+const out = (href: string) =>
+  outLink(href, requestedPath(Astro.url.pathname, locale), "pin");
 const Wrapper = inline ? "div" : "aside";
 const icon: ComponentProps<typeof IconPin> = { width: 16, height: 16 };
 ---

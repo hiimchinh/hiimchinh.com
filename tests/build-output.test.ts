@@ -282,6 +282,9 @@ test("the English home page features Outbound Dept first and Colliedesk second, 
   for (const image of ["outbound-dept.webp", "colliedesk-inbox.webp"]) assert.ok(exists(`projects/${image}`), image);
 });
 
+/** utm_campaign of a page: its path, as src/utils/out-link.ts writes it. */
+const campaignOf = (path: string) =>
+  path.replace(/(\/?index)?\.html$/, "").replaceAll("/", "-") || "home";
 const built = () =>
   sitemapUrls().map(url => `${new URL(url).pathname.slice(1)}index.html`).concat("404.html", "search/index.html");
 const hrefsOf = (html: string) =>
@@ -291,7 +294,9 @@ test("every link to a site of ours carries its source, page and spot", () => {
   const bare = built().flatMap(path =>
     hrefsOf(read(path))
       .filter(href => /^https:\/\/(www\.)?(outbounddept\.com|colliedesk\.com|hclabs\.co)(\/|$|\?|#)/.test(href))
-      .filter(href => !/utm_source=hiimchinh&utm_medium=referral&utm_campaign=[a-z0-9-]+/.test(href))
+      // A link written in a post's own text names its campaign itself.
+      .filter(href => !(path.startsWith("posts/") && /utm_source=hiimchinh&utm_medium=referral&utm_campaign=[a-z0-9-]+(#|$)/.test(href)))
+      .filter(href => !new RegExp(`utm_source=hiimchinh&utm_medium=referral&utm_campaign=${campaignOf(path)}&utm_content=[a-z]+(#|$)`).test(href))
       .map(href => `${path}: ${href}`)
   );
   assert.deepEqual(bare, []);
@@ -304,7 +309,8 @@ test("every post keeps the pinned cards: beside it on a wide screen, below it on
     const slug = new URL(url).pathname.replace(/^\/|\/$/g, "");
     const html = read(`${slug}/index.html`);
     const rail = html.match(/<aside aria-label="Pinned"[\s\S]*?<\/aside>/)?.[0] ?? "";
-    const below = html.slice(html.indexOf("</article>"));
+    // The right column comes later in the page, so stop where the sheet ends.
+    const below = html.slice(html.indexOf("</article>"), html.indexOf("</main>"));
     for (const block of [rail, below]) {
       const sent = hrefsOf(block).filter(href => href.includes("utm_content=pin"));
       assert.ok(sent.some(href => href.startsWith("https://outbounddept.com/")), slug);

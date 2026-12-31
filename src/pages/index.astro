@@ -17,6 +17,7 @@ import { contributionGrid } from "@/utils/contribution-grid";
 import { PHOTO, home } from "@/data/home";
 import { contributions } from "@/data/contributions";
 import { outLink } from "@/utils/out-link";
+import { requestedPath } from "@/utils/requestedPath";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -44,7 +45,8 @@ const pinPosts = sortedPosts.map(({ id, data, filePath }) => ({
 }));
 const grid = contributionGrid(contributions.days, pinPosts);
 
-const out = (href: string) => outLink(href, Astro.url.pathname, "hero");
+const out = (href: string) =>
+  outLink(href, requestedPath(Astro.url.pathname, locale), "hero");
 const homePath = getRelativeLocaleUrl(locale, "");
 const personJsonLd = {
   "@context": "https://schema.org",
