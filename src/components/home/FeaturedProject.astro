@@ -2,6 +2,8 @@
 import type { CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { splitLocale } from "@/utils/locale-posts";
+import { outLink } from "@/utils/out-link";
+import { requestedPath } from "@/utils/requestedPath";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -34,7 +36,12 @@ const href = getRelativeLocaleUrl(locale, `projects/${slug}`);
   <ul class="mt-4 space-y-1.5">
     {points.map(point => <li>{point}</li>)}
   </ul>
-  <a href={cta?.url ?? href} class:list={["btn mt-5", { solid: cta }]}>
+  <a
+    href={cta
+      ? outLink(cta.url, requestedPath(Astro.url.pathname, locale), "feature")
+      : href}
+    class:list={["btn mt-5", { solid: cta }]}
+  >
     {cta?.label ?? t.project.open}
   </a>
 </section>

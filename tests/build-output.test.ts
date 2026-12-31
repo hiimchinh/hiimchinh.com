@@ -257,8 +257,8 @@ test("the Vietnamese home page features the Hảo Đạt ERP with a screen marke
   assert.ok(exists("projects/hao-dat-erp.webp"));
 });
 
-const OUTBOUND = /href="https:\/\/outbounddept\.com\/\?utm_source=hiimchinh&(?:amp;|#38;)?utm_medium=referral&(?:amp;|#38;)?utm_campaign=home#request"/;
-const DESK = /href="https:\/\/colliedesk\.com\/\?utm_source=hiimchinh&(?:amp;|#38;)?utm_medium=referral&(?:amp;|#38;)?utm_campaign=home"/;
+const OUTBOUND = /href="https:\/\/outbounddept\.com\/\?utm_source=hiimchinh&(?:amp;|#38;)?utm_medium=referral&(?:amp;|#38;)?utm_campaign=home&(?:amp;|#38;)?utm_content=[a-z]+#request"/;
+const DESK = /href="https:\/\/colliedesk\.com\/\?utm_source=hiimchinh&(?:amp;|#38;)?utm_medium=referral&(?:amp;|#38;)?utm_campaign=home&(?:amp;|#38;)?utm_content=[a-z]+"/;
 
 test("the English first screen sends a B2B seller to Outbound Dept, then to Colliedesk", () => {
   const hero = read("index.html").match(/<section[^>]*id="hero"[\s\S]*?<\/section>/)![0];
@@ -280,6 +280,44 @@ test("the English home page features Outbound Dept first and Colliedesk second, 
   assert.match(features[1], DESK);
   assert.match(features[1], /Simulated data/);
   for (const image of ["outbound-dept.webp", "colliedesk-inbox.webp"]) assert.ok(exists(`projects/${image}`), image);
+});
+
+/** utm_campaign of a page: its path, as src/utils/out-link.ts writes it. */
+const campaignOf = (path: string) =>
+  path.replace(/(\/?index)?\.html$/, "").replaceAll("/", "-") || "home";
+const built = () =>
+  sitemapUrls().map(url => `${new URL(url).pathname.slice(1)}index.html`).concat("404.html", "search/index.html");
+const hrefsOf = (html: string) =>
+  [...html.matchAll(/<a\s[^>]*href="([^"]+)"/g)].map(m => m[1].replace(/&(?:amp|#38|#x26);/g, "&"));
+
+test("every link to a site of ours carries its source, page and spot", () => {
+  const bare = built().flatMap(path =>
+    hrefsOf(read(path))
+      .filter(href => /^https:\/\/(www\.)?(outbounddept\.com|colliedesk\.com|hclabs\.co)(\/|$|\?|#)/.test(href))
+      // A link written in a post's own text names its campaign itself.
+      .filter(href => !(path.startsWith("posts/") && /utm_source=hiimchinh&utm_medium=referral&utm_campaign=[a-z0-9-]+(#|$)/.test(href)))
+      .filter(href => !new RegExp(`utm_source=hiimchinh&utm_medium=referral&utm_campaign=${campaignOf(path)}&utm_content=[a-z]+(#|$)`).test(href))
+      .map(href => `${path}: ${href}`)
+  );
+  assert.deepEqual(bare, []);
+});
+
+test("every post keeps the pinned cards: beside it on a wide screen, below it on a phone", () => {
+  const posts = sitemapUrls().filter(url => /\/posts\/./.test(url));
+  assert.ok(posts.length >= 10);
+  for (const url of posts) {
+    const slug = new URL(url).pathname.replace(/^\/|\/$/g, "");
+    const html = read(`${slug}/index.html`);
+    const rail = html.match(/<aside aria-label="Pinned"[\s\S]*?<\/aside>/)?.[0] ?? "";
+    // The right column comes later in the page, so stop where the sheet ends.
+    const below = html.slice(html.indexOf("</article>"), html.indexOf("</main>"));
+    for (const block of [rail, below]) {
+      const sent = hrefsOf(block).filter(href => href.includes("utm_content=pin"));
+      assert.ok(sent.some(href => href.startsWith("https://outbounddept.com/")), slug);
+      assert.ok(sent.some(href => href.startsWith("https://colliedesk.com/")), slug);
+      for (const href of sent) assert.ok(href.includes(`utm_campaign=${slug.replaceAll("/", "-")}&`), href);
+    }
+  }
 });
 
 test("the pinned cards lead to the same two places in English and to Zalo in Vietnamese", () => {
@@ -390,7 +428,7 @@ const OWN = {
   "laravel-model-sync": "https://github.com/hclabsco/laravel-model-sync",
 };
 const linkTo = (html: string, url: string) =>
-  [...html.matchAll(/<a\s[^>]*>/g)].map(m => m[0]).find(a => a.includes(`href="${url}"`));
+  [...html.matchAll(/<a\s[^>]*>/g)].map(m => m[0]).find(a => a.includes(`href="${url}"`) || a.includes(`href="${url}?utm_source=`));
 
 test("each tool of ours has its own page with one plain link out to it", () => {
   for (const prefix of ["", "vi/"]) {

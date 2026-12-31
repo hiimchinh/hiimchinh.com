@@ -16,6 +16,8 @@ import { getPostUrl } from "@/utils/getPostPaths";
 import { contributionGrid } from "@/utils/contribution-grid";
 import { PHOTO, home } from "@/data/home";
 import { contributions } from "@/data/contributions";
+import { outLink } from "@/utils/out-link";
+import { requestedPath } from "@/utils/requestedPath";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -43,6 +45,8 @@ const pinPosts = sortedPosts.map(({ id, data, filePath }) => ({
 }));
 const grid = contributionGrid(contributions.days, pinPosts);
 
+const out = (href: string) =>
+  outLink(href, requestedPath(Astro.url.pathname, locale), "hero");
 const homePath = getRelativeLocaleUrl(locale, "");
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -102,8 +106,8 @@ const lists = [
         <p class="mt-4">{copy.paragraph}</p>
         <p class="text-muted-foreground mt-1">{copy.stackLine}</p>
         <div class="mt-6 flex flex-wrap items-center gap-2.5">
-          <a href={copy.contactUrl} class="btn solid">{copy.contact}</a>
-          <a href={copy.howUrl} class="btn">{copy.how}</a>
+          <a href={out(copy.contactUrl)} class="btn solid">{copy.contact}</a>
+          <a href={out(copy.howUrl)} class="btn">{copy.how}</a>
         </div>
       </section>
 

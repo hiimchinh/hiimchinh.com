@@ -18,8 +18,8 @@ dark mode, search and accessible defaults. Changed: typography, home page
 - Text: IBM Plex Sans (400–700, Latin + Vietnamese subsets). Code and OG
   images: Google Sans Code. Be Vietnam Pro is banned.
 - Frame: a white sheet with a hairline border on a warm grey stage, the site
-  tree on the left and a narrow column on the right (pinned cards, or the
-  contents of a post).
+  tree on the left and a narrow column on the right: the pinned cards, on a post
+  below its contents (owner, 31 December 2026). A phone shows them after the post.
 - Lists are hairline rows under a small mono label (`.sec`); buttons are dashed
   mono (`.btn`). Headings stay ink; the terracotta accent marks one line per
   view, the heatmap and hover.

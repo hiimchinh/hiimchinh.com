@@ -43,11 +43,9 @@ export type HomeCopy = {
 /** HC Labs on Zalo, the same address as on hclabs.co. */
 const ZALO = "https://zalo.me/486963102711723289";
 
-/** Marked, so each site can count what this one sends. */
-const OUTBOUND_AUDIT =
-  "https://outbounddept.com/?utm_source=hiimchinh&utm_medium=referral&utm_campaign=home#request";
-const COLLIEDESK =
-  "https://colliedesk.com/?utm_source=hiimchinh&utm_medium=referral&utm_campaign=home";
+/** The page that shows them adds the source with `outLink`. */
+const OUTBOUND_AUDIT = "https://outbounddept.com/#request";
+const COLLIEDESK = "https://colliedesk.com/";
 
 /** The CV the site hands out. Source and conventions live in the job-search folder. */
 export const CV_PDF = "/Chinh-Hoang-CV-AI-Backend.pdf";

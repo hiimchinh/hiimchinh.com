@@ -1,6 +1,7 @@
 ---
-// Right column of every page except posts, which show their contents there.
-// `inline` repeats the cards on the home page of narrower screens.
+// Right column of every page; a post shows its contents above them.
+// `inline` repeats the cards on the home page and below a post, for narrower
+// screens.
 import type { ComponentProps } from "astro/types";
 import IconBriefcase from "@/assets/icons/IconBriefcase.svg";
 import IconList from "@/assets/icons/IconList.svg";
@@ -8,6 +9,8 @@ import IconMessage from "@/assets/icons/IconMessage.svg";
 import IconPin from "@/assets/icons/IconPin.svg";
 import { CV_PDF, home } from "@/data/home";
 import { toLocale } from "@/utils/getLocalizedPosts";
+import { outLink } from "@/utils/out-link";
+import { requestedPath } from "@/utils/requestedPath";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -18,6 +21,8 @@ const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const copy = home[locale];
 const email = config.socials.find(s => s.name === "mail")!.url;
+const out = (href: string) =>
+  outLink(href, requestedPath(Astro.url.pathname, locale), "pin");
 const Wrapper = inline ? "div" : "aside";
 const icon: ComponentProps<typeof IconPin> = { width: 16, height: 16 };
 ---
@@ -35,7 +40,7 @@ const icon: ComponentProps<typeof IconPin> = { width: 16, height: 16 };
     <h2><IconMessage {...icon} />{t.pins.project}</h2>
     <p>{t.pins.projectText}</p>
     <div class="flex flex-wrap gap-2">
-      <a class="btn solid" href={copy.contactUrl}>{copy.contact}</a>
+      <a class="btn solid" href={out(copy.contactUrl)}>{copy.contact}</a>
     </div>
   </section>
   <section class="pin">
@@ -49,7 +54,7 @@ const icon: ComponentProps<typeof IconPin> = { width: 16, height: 16 };
   <section class="pin">
     <h2><IconList {...icon} />{t.pins.list}</h2>
     <p>{t.pins.listText}</p>
-    <a class="btn" href={copy.listUrl}>
+    <a class="btn" href={out(copy.listUrl)}>
       {t.pins.listButton}
     </a>
   </section>

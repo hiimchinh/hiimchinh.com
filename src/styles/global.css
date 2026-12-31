@@ -86,6 +86,9 @@
 .rail {
   display: none;
 }
+.rail nav + aside {
+  margin-top: 1rem;
+}
 .rail-title {
   display: flex;
   height: 3rem;

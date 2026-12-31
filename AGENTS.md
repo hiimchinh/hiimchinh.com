@@ -27,8 +27,9 @@ another pnpm globally and never commit a lockfile written by another version.
 - A post written only in Vietnamese lives only in `vi/` and is listed only under `/vi/`.
 - The body of a project file is its page. `cover` is a screen with simulated
   data, or a public page with `simulated: false`. `featured: true` puts a project on
-  the home page of its language; `cta` is its way out from there. Links from the home
-  page to Outbound Dept and Colliedesk carry `utm_source=hiimchinh`.
+  the home page of its language; `cta` is its way out from there. Every link to one
+  of our own sites goes through `src/utils/out-link.ts`: `utm_campaign` is the page,
+  `utm_content` the spot. A link inside a post carries its own tags.
 - Directories (`src/data/directories.ts`): our own public tools (owner, 31 December
   2026: they are there to send people and links to us). Each has its page at
   `/directories/<slug>/` with one plain link out. The OCOP score, Thuế Hộ
