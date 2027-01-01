@@ -13,8 +13,8 @@ export const findings: {
     slug: "claude-code-hook-blocks-git-commit-all",
     value: "40 times",
     text: {
-      en: "My agents tried a git command I had forbidden. Writing the rule down did not stop them; a 30-line hook refused every try.",
-      vi: "Có lệnh git mình đã cấm rồi mà agent vẫn cứ cố chạy. Ghi luật ra thôi thì không ổn, phải có cái hook 30 dòng chặn mới được.",
+      en: "My agents tried a git command I had forbidden. Writing the rule down did not stop them; a hook refused every try.",
+      vi: "Có lệnh git mình đã cấm rồi mà agent vẫn cứ cố chạy. Ghi luật ra thôi thì không ổn, phải có cái hook chặn mới được.",
     },
   },
   {
