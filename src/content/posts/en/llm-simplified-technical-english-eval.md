@@ -7,9 +7,9 @@ readerCheck:
   full: 5
   total: 5
 factCheck:
-  date: 2026-12-31
-  claims: 8
-  verified: 8
+  date: 2027-01-01
+  claims: 9
+  verified: 9
 tags: ["llm", "prompting", "evals"]
 audience: "Engineers who have an LLM or agent write runbooks, handoffs or reports for people and want them easier to read"
 seoTitle: "Does Simplified Technical English shorten LLM output?"
