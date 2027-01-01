@@ -16,9 +16,9 @@ readerCheck:
   full: 4
   total: 4
 factCheck:
-  date: 2026-12-31
-  claims: 11
-  verified: 11
+  date: 2027-01-01
+  claims: 12
+  verified: 12
 ---
 
 From 15 to 26 October 2026, my coding agents tried `git commit -a` 40 times, and a hook refused all 40. In 36 of those cases the agent's next command was `git add` with only its own files.
