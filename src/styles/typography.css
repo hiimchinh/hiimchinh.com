@@ -123,6 +123,12 @@
     @apply bg-(--shiki-dark-bg) text-(--shiki-dark) [&_span]:text-(--shiki-dark);
   }
 
+  /* Prose in a code block, such as a prompt (transformers/wrapProse.ts) */
+  .astro-code.wrap-lines code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
   /* Styles for Shiki transformers */
   /* https://shiki.style/packages/transformers */
   .astro-code {

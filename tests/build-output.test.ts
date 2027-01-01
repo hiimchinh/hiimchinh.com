@@ -529,3 +529,16 @@ test("titles, descriptions and headings of every indexed page fit a search resul
   }
   assert.deepEqual(problems, []);
 });
+
+test("a prompt in a post wraps, so a reader sees all of it; code keeps its lines", () => {
+  const blocks = (slug: string) =>
+    [...read(`posts/${slug}/index.html`).matchAll(/<pre class="([^"]*astro-code[^"]*)"[^>]*data-language="([^"]+)"/g)].map(
+      ([, classes, lang]) => ({ lang, wraps: classes.split(" ").includes("wrap-lines") })
+    );
+  assert.deepEqual(blocks("llm-simplified-technical-english-eval")[0], { lang: "text", wraps: true });
+  for (const slug of ["claude-code-hook-blocks-git-commit-all", "netlify-to-cloudflare-workers-keep-old-urls"]) {
+    const found = blocks(slug);
+    assert.ok(found.length > 0, slug);
+    assert.ok(found.every(block => !block.wraps), slug);
+  }
+});

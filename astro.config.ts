@@ -18,6 +18,7 @@ import {
   transformerNotationWordHighlight,
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
+import { transformerWrapProse } from "./src/utils/transformers/wrapProse";
 import config from "./astro-paper.config";
 import { createSitemapFilter } from "./src/utils/seo";
 
@@ -59,6 +60,7 @@ export default defineConfig({
       wrap: false,
       transformers: [
         transformerFileName({ style: "v2", hideDot: false }),
+        transformerWrapProse(),
         transformerNotationHighlight(),
         transformerNotationWordHighlight(),
         transformerNotationDiff({ matchAlgorithm: "v3" }),
