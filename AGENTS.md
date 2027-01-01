@@ -39,6 +39,9 @@ another pnpm globally and never commit a lockfile written by another version.
 - Projects (portfolio): `src/content/projects/en/<slug>.md`, sorted by `order`.
   The Vietnamese card uses the same file name under `src/content/projects/vi/`.
 - About page: `src/content/pages/{en,vi}/about.md`. Home hero: `src/data/home.ts`.
+- Language (owner, 1 January 2027): a reader in Vietnam who opens an English page
+  lands on the same page under `/vi/` (`worker/index.ts`). The language switch
+  saves their choice in the `lang` cookie for a year, and that choice wins.
 - UI strings: `src/i18n/lang/{en,vi}.ts`. Add a key to `src/i18n/types.ts` first.
 - Frontmatter is validated by `src/content.config.ts`; a wrong field fails the build.
 - New posts start with `draft: true`. Remove it to publish.

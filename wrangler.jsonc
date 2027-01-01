@@ -1,5 +1,6 @@
 /**
- * Static site on Cloudflare Workers (assets only, no Worker code).
+ * Static site on Cloudflare Workers. worker/index.ts runs before the English
+ * pages and sends a reader in Vietnam to /vi/; other files skip it.
  * `pnpm build` writes ./dist; CI runs `wrangler deploy` on every push to main.
  * public/_redirects carries the old Hugo URLs.
  * Pull requests upload a version with a preview alias (pr-<number>) instead.
@@ -8,10 +9,22 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hiimchinh-com",
   "compatibility_date": "2026-10-01",
+  "main": "worker/index.ts",
   "workers_dev": true,
   "preview_urls": true,
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/*",
+      "!/vi/*",
+      "!/_astro/*",
+      "!/admin/*",
+      "!/code/*",
+      "!/logos/*",
+      "!/pagefind/*",
+      "!/projects/*.*",
+    ],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }
